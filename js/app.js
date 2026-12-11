@@ -1,1335 +1,1908 @@
 const CHAPTER_NAMES = {
-      5: "Chapter 5 (Lecture 1) — الأساسيات وبناء الواجهة الأولى",
-      6: "Chapter 6 (Lecture 3) — التنقل، المؤقت، الاختيارات، والقوائم",
-      7: "Chapter 7 (Lecture 4) — الحاويات، التبويبات، ومؤشرات التقدم",
-      8: "Chapter 8 (Lecture 5) — الصور، مربعات الحوار، والملفات"
-    };
+  5: "Chapter 5 (Lecture 1) — الأساسيات وبناء الواجهة الأولى",
+  6: "Chapter 6 (Lecture 3) — التنقل، المؤقت، الاختيارات، والقوائم",
+  7: "Chapter 7 (Lecture 4) — الحاويات، التبويبات، ومؤشرات التقدم",
+  8: "Chapter 8 (Lecture 5) — الصور، مربعات الحوار، والملفات"
+};
 
-    const TOOLS = [
-      {
-        id: 1, ch: 5, name: "Form", ar: "النافذة الرئيسية للبرنامج",
-        what: "هي الإطار الأساسي (Window) اللي بتحط جواه كل الأدوات التانية زي الأزرار ومربعات النص. أول ما تفتح مشروع WinForms بتلاقي Form1 جاهزة.",
-        clarify: "نقطة بتلخبط: خاصية Name هي اسم الفورم جوه الكود، أما Text فهو العنوان الظاهر فوق! وفي السلايدات كان في مثال Check Your Knowledge بيخفي أزرار الإغلاق والتكبير في حدث KeyPress بـ this.ControlBox = false;.",
-        props: ["Name", "BackColor", "BackgroundImage", "BackgroundImageLayout (Stretch/Zoom)", "ControlBox", "Cursor", "Enabled", "Font", "ForeColor", "FormBorderStyle", "Icon (*.ico)", "Locked", "MaximizeBox", "MinimizeBox", "Opacity", "ShowInTaskbar", "Size", "StartPosition (CenterScreen)", "Text", "TopMost", "WindowState"],
-        events: ["Load", "MouseClick", "MouseHover", "MouseLeave", "KeyPress"],
-        methods: ["this.Hide()", "this.Show()", "this.Close()"],
-        codeLines: [
-          { txt: "private void Form1_Click(object sender, EventArgs e) {" },
-          { txt: '    this.Text = "Welcome to IT202";', spot: "wf1-title", tag: "شريط العنوان" },
-          { txt: "    this.BackColor = Color.LightSkyBlue;", spot: "wf1-body", tag: "خلفية الفورم" },
-          { txt: "    this.ControlBox = false; // in KeyPress", spot: "wf1-caps", tag: "أزرار التحكم" },
-          { txt: "}" }
-        ],
-        codeExplain: "مرر الماوس على السطور الزرقاء عشان تشوف كل سطر بيأثر على أنهي جزء في شباك الـ Form! المثال ده من سلايد 54 و 56.",
-        demoType: "form",
-        tray: null,
-        how: "افتح Properties (F4) للفورم واضبط StartPosition = CenterScreen، واضغط دبل كليك عليها لكتابة كود Form_Load.",
-        benefit: "تتحكم في حجم النافذة ولونها ومكان ظهورها وإخفاء أو إظهار أزرار التحكم (ControlBox)."
-      },
-      {
-        id: 2, ch: 5, name: "Button", ar: "زر تنفيذ الأوامر (مثال ألوان السلايد)",
-        what: "الأداة اللي المستخدم بيضغط عليها عشان ينفذ أمر معين. في سلايد 75 كان فيه تطبيق Check Your Knowledge فيه 3 أزرار (Red, Blue, Green) يغيروا لون الفورم!",
-        clarify: "خاصية FlatStyle بتغير شكل الزر (Flat مسطح، Popup، Standard العادي). وعلشان تطلع رسالة تنبيه للمستخدم بتستخدم MessageBox.Show(\"...\").",
-        props: ["BackColor", "BackgroundImage", "FlatStyle (Flat/Popup/Standard/System)", "Font", "ForeColor", "Image", "ImageAlign", "Size", "Text", "TextAlign", "Visible", "Enabled"],
-        events: ["Click", "MouseHover"],
-        methods: ['MessageBox.Show("...")'],
-        codeLines: [
-          { txt: "private void btnRed_Click(object sender, EventArgs e) {" },
-          { txt: "    this.BackColor = Color.IndianRed;", spot: "wf2-body", tag: "لون الفورم" },
-          { txt: '    this.Text = "Red Theme";', spot: "wf2-title", tag: "عنوان الفورم" },
-          { txt: "}" }
-        ],
-        codeExplain: "تطبيق سلايد 75: كل زرار (Red / Blue / Green) بيغير خلفية الفورم للونه. جرب تضغط على الأزرار في شباك الويندوز!",
-        demoType: "button",
-        tray: null,
-        how: "اسحب Button على الفورم، غير Text لـ Red، واعمل Double-Click عليه لفتح حدث Click.",
-        benefit: "المحرك الأساسي لتنفيذ أي أكشن من المستخدم داخل التطبيق."
-      },
-      {
-        id: 3, ch: 5, name: "Label", ar: "عرض النصوص والعناوين (مثال Mini Word)",
-        what: "أداة لعرض نص توضيحي أو عنوان للمستخدم من غير ما يقدر يكتب جواه، لكن الكود يقدر يغير نصه ولونه وخطه (زي تطبيق Mini Word في سلايد 90).",
-        clarify: "لو عايز تغير حجم الخط أو تخليه Bold بالكود، بتعمل كائن Font جديد: label1.Font = new Font(\"Tahoma\", 14, FontStyle.Bold);.",
-        props: ["Text", "Font", "ForeColor", "BackColor", "AutoSize", "TextAlign"],
-        events: ["Click", "MouseHover"],
-        methods: ["lblPreview.Text = ..."],
-        codeLines: [
-          { txt: 'lblPreview.Text = "Visual Programming (C#)";', spot: "wf3-lbl", tag: "نص الـ Label" },
-          { txt: "lblPreview.ForeColor = Color.DarkBlue;", spot: "wf3-lbl", tag: "لون النص" },
-          { txt: 'lblPreview.Font = new Font("Segoe UI", 13, FontStyle.Bold);', spot: "wf3-lbl", tag: "تنسيق الخط" }
-        ],
-        codeExplain: "فكرة مثال Mini Word (سلايد 90): أزرار بتتحكم في تنسيق النص جوه Label (عريض، مائل، لون أزرق، أو إعادة للوضع العادي).",
-        demoType: "label",
-        tray: null,
-        how: "اسحب Label وحطه جنب أي TextBox أو اعرض فيه نتائج الحسابات.",
-        benefit: "عرض العناوين والنتائج وتنسيق النصوص بوضوح بدون تعديل مباشر من المستخدم."
-      },
-      {
-        id: 4, ch: 5, name: "TextBox", ar: "مربع إدخال النصوص (مثال Calculator)",
-        what: "المكان اللي المستخدم بيكتب فيه بياناته. في سلايد 87–89 كان فيه تطبيق Calculator كامل بيجمع ويطرح ويضرب ويقسم رقمين مع زرار RESET!",
-        clarify: "أي قيمة جوه TextBox نوعها string. لازم تحولها بـ int.Parse(txt1.Text) قبل الحساب، وترجع الناتج نص بـ .ToString(). ولو للباسورد فعّل UseSystemPasswordChar = true.",
-        props: ["Text", "UseSystemPasswordChar", "Multiline", "ScrollBars", "ReadOnly"],
-        events: ["TextChanged", "KeyPress"],
-        methods: ["int.Parse(txt.Text)", ".ToString()", "Clear()"],
-        codeLines: [
-          { txt: "int n1 = int.Parse(txtNum1.Text);", spot: "wf4-n1", tag: "مربع الرقم 1" },
-          { txt: "int n2 = int.Parse(txtNum2.Text);", spot: "wf4-n2", tag: "مربع الرقم 2" },
-          { txt: "lblResult.Text = (n1 + n2).ToString();", spot: "wf4-res", tag: "نتيجة العملية" },
-          { txt: "txtNum1.Clear(); txtNum2.Clear(); // RESET", spot: "wf4-reset", tag: "زر RESET" }
-        ],
-        codeExplain: "تطبيق Assignment 1 (سلايد 89): آلة حاسبة كاملة بعمليات (+ - * /) وزرار RESET يمسح المربعات والنتيجة.",
-        demoType: "textbox",
-        tray: null,
-        how: "اسحب 2 TextBox للأرقام و Label للنتيجة وأزرار العمليات، واكتب كود التحويل والحساب في كل زرار.",
-        benefit: "استقبال المدخلات النصية والرقمية وكلمات المرور من المستخدم."
-      },
-      {
-        id: 5, ch: 6, name: "Adding New Forms & Navigation", ar: "إضافة فورم جديدة والتنقل بينها",
-        what: "إضافة شاشة تانية للمشروع (Form2) والتنقل بينها وبين Form1 عبر زرار (مثال بداية Chapter 6).",
-        clarify: "استخدم this.Hide() مش this.Close() لما تسيب الفورم الرئيسية، لأن إغلاق الفورم الرئيسية بيقفل البرنامج بالكامل!",
-        props: ["Form2 (Class Name)"],
-        events: ["Click", "Load"],
-        methods: ["this.Hide()", "Form2 f2 = new Form2();", "f2.Show()"],
-        codeLines: [
-          { txt: "private void btnGoForm2_Click(object sender, EventArgs e) {" },
-          { txt: "    this.Hide();", spot: "wf5-win", tag: "إخفاء Form1" },
-          { txt: "    Form2 f2 = new Form2();", spot: "wf5-win", tag: "إنشاء Form2" },
-          { txt: "    f2.Show();", spot: "wf5-btn", tag: "إظهار Form2" },
-          { txt: "}" }
-        ],
-        codeExplain: "بيخفي Form1، ينشئ نسخة من Form2 ويعرضها. جرب تضغط Go to Form2 وبعدها Back to Form1!",
-        demoType: "nav",
-        tray: null,
-        how: "من قائمة Project اختر Add Windows Form، واكتب سطور الإنشاء والإظهار جوه الزرار.",
-        benefit: "تنظيم البرنامج في شاشات متعددة (Login، شاشة رئيسية، تقارير)."
-      },
-      {
-        id: 6, ch: 6, name: "Timer", ar: "المؤقت الزمني (مثال الانتقال بعد 5 ثواني)",
-        what: "أداة غير مرئية (بتظهر في الـ Component Tray تحت الفورم في Visual Studio) بتنفذ كود كل مدة زمنية محددة.",
-        clarify: "Interval بالملي ثانية (5000 = 5 ثواني). ولازم تكتب timer1.Stop(); في آخر حدث Tick عشان ما يفضلش يفتح Form2 للأبد!",
-        props: ["Enabled", "Interval (ms)"],
-        events: ["Tick"],
-        methods: ["timer1.Start()", "timer1.Stop()"],
-        codeLines: [
-          { txt: "private void Form1_Load(object sender, EventArgs e) {" },
-          { txt: "    timer1.Interval = 1000; timer1.Start();", spot: "wf6-tray", tag: "أداة Timer تحت" },
-          { txt: "}" },
-          { txt: "private void timer1_Tick(object sender, EventArgs e) {" },
-          { txt: "    timer1.Stop(); // مهم عشان ما يكررش للأبد", spot: "wf6-count", tag: "العداد التنازلي" },
-          { txt: "}" }
-        ],
-        codeExplain: "مثال سلايد 16–23: تايمر بيعد تنازلياً لحد ما ينقلك لـ Form2 وبعدين يوقف نفسه بـ Stop().",
-        demoType: "timer",
-        tray: "⏱ timer1",
-        how: "دبل كليك على Timer من Toolbox فينزل تحت الفورم، اضبط Interval، وشغله بـ Start().",
-        benefit: "شاشات الترحيب (Splash Screen)، الساعات الرقمية، وتحريك ProgressBar."
-      },
-      {
-        id: 7, ch: 6, name: "CheckBox", ar: "مربع الاختيار المتعدد",
-        what: "أداة بتسمح للمستخدم يختار خيار أو أكتر في نفس الوقت.",
-        clarify: "الفرق بين Checked (true/false فقط) و CheckState (Unchecked / Checked / Intermediate).",
-        props: ["Checked (bool)", "CheckState (Unchecked/Checked/Intermediate)", "Text"],
-        events: ["CheckedChanged"],
-        methods: ["if (checkBox1.Checked)"],
-        codeLines: [
-          { txt: "private void checkBox1_CheckedChanged(object sender, EventArgs e) {" },
-          { txt: "    if (chkBold.Checked) lblSample.Font = Bold;", spot: "wf7-chk1", tag: "مربع Bold" },
-          { txt: "    if (chkRed.Checked) lblSample.ForeColor = Color.Red;", spot: "wf7-chk2", tag: "مربع Red" },
-          { txt: "}" }
-        ],
-        codeExplain: "المستخدم يقدر يفعل Bold و Red مع بعض في نفس الوقت لأن كل CheckBox مستقل عن التاني.",
-        demoType: "checkbox",
-        tray: null,
-        how: "اسحب CheckBox واكتب الكود في حدث CheckedChanged أو جوه زرار التأكيد.",
-        benefit: "اختيارات متعددة غير حصرية زي التنسيقات أو اللغات أو الصلاحيات."
-      },
-      {
-        id: 8, ch: 6, name: "RadioButton", ar: "زر الاختيار الفردي (مثال 1s / 3s في السلايد)",
-        what: "أداة بتجبر المستخدم يختار خيار واحد فقط. في سلايد 31 (Check Your Knowledge): لو اختار 1 second ينقل لـ Form2 بعد ثانية، ولو 3 seconds ينقل بعد 3 ثواني!",
-        clarify: "لو عايز مجموعتين منفصلتين من الـ RadioButton على نفس الفورم، لازم تحط كل مجموعة جوه GroupBox أو Panel منفصل.",
-        props: ["Checked (bool)", "Text"],
-        events: ["CheckedChanged"],
-        methods: ["if (rb1Sec.Checked)"],
-        codeLines: [
-          { txt: "if (rb1Sec.Checked) timer1.Interval = 1000;", spot: "wf8-rb1", tag: "خيار 1 ثانية" },
-          { txt: "else if (rb3Sec.Checked) timer1.Interval = 3000;", spot: "wf8-rb3", tag: "خيار 3 ثواني" },
-          { txt: "timer1.Start();", spot: "wf8-go", tag: "تشغيل التايمر" }
-        ],
-        codeExplain: "نفس تمرين Check Your Knowledge في سلايد 31: اختر المدة واضغط Start عشان تنتقل لـ Form2 بعد المدة المختارة!",
-        demoType: "radiobutton",
-        tray: "⏱ timer1",
-        how: "حط الأزرار جوه GroupBox واستخدم if / else if عشان تحدد الاختيار الواحد.",
-        benefit: "ضمان اختيار قيمة واحدة فقط من عدة بدائل."
-      },
-      {
-        id: 9, ch: 6, name: "MenuStrip", ar: "شريط القوائم العلوي",
-        what: "شريط القوائم العلوي (زي File, Colors, Help) اللي بيكون ثابت في أعلى شاشة البرنامج.",
-        clarify: "كل عنصر جوه القائمة اسمه ToolStripMenuItem، ودبل كليك عليه بيفتح حدث Click الخاص بيه.",
-        props: ["Items", "Text", "ShortcutKeys"],
-        events: ["Click (ToolStripMenuItem_Click)"],
-        methods: ["Application.Exit()"],
-        codeLines: [
-          { txt: "private void blueToolStripMenuItem_Click(object sender, EventArgs e) {" },
-          { txt: "    this.BackColor = Color.LightBlue;", spot: "wf9-body", tag: "خلفية الفورم" },
-          { txt: "}", spot: "wf9-bar", tag: "شريط MenuStrip" }
-        ],
-        codeExplain: "مثال سلايد 43: قائمة علوية فيها Colors (Red / Blue / Green) و File (Reset / Exit) بتنفذ الأوامر مباشرة.",
-        demoType: "menustrip",
-        tray: "▤ menuStrip1",
-        how: "اسحب MenuStrip على الفورم واكتب أسماء القوائم والاختيارات مباشرة فوق الفورم.",
-        benefit: "تنظيم أوامر البرنامج الرئيسية بشكل احترافي ومألوف."
-      },
-      {
-        id: 10, ch: 6, name: "ContextMenuStrip", ar: "قائمة الكليك يمين (مثال ألوان الزر)",
-        what: "قائمة مختصرة بتظهر لما تضغط كليك يمين على عنصر معين (في سلايد 48–57: كليك يمين على الزرار يغير لونه Red / Green / Blue / Yellow).",
-        clarify: "أهم خطوة: بعد ما تنشئ ContextMenuStrip1، اضغط على الزرار وروح لخاصية ContextMenuStrip واختر ContextMenuStrip1 عشان تربطهم ببعض!",
-        props: ["Items", "ContextMenuStrip (على العنصر الهدف)"],
-        events: ["Click (redToolStripMenuItem_Click)"],
-        methods: ["button1.BackColor = Color.Red;"],
-        codeLines: [
-          { txt: "// الربط: button1.ContextMenuStrip = contextMenuStrip1;", spot: "wf10-btn", tag: "الزر المربوط" },
-          { txt: "private void redToolStripMenuItem_Click(...) {" },
-          { txt: "    button1.BackColor = Color.IndianRed;", spot: "wf10-btn", tag: "تغيير لون الزر" },
-          { txt: "}" }
-        ],
-        codeExplain: "مثال سلايد 52–57: اضغط كليك يمين على الزرار (أو اضغط عليه مباشرة) عشان تفتح قائمة الألوان وتغير لونه.",
-        demoType: "contextmenu",
-        tray: "☰ contextMenuStrip1",
-        how: "أضف ContextMenuStrip، اكتب الألوان، واربطها بخاصية ContextMenuStrip للزرار.",
-        benefit: "توفير اختصارات سريعة بالماوس اليمين على أي عنصر."
-      },
-      {
-        id: 11, ch: 6, name: "ComboBox", ar: "القائمة المنسدلة (مثال Choose a Color)",
-        what: "قائمة منسدلة للاختيار من مجموعة عناصر (زي مثال السلايدات: \"Choose a Color ...\" فيها Red, Blue, Green تغير لون الفورم).",
-        clarify: "DropDownStyle = DropDownList بتمنع الكتابة الحرة وتجبر المستخدم يختار من القائمة بس! و AutoCompleteMode = SuggestAppend بتكمل الكلمة تلقائياً.",
-        props: ["Items", "Text", "AutoCompleteMode (Suggest/Append/SuggestAppend)", "AutoCompleteSource", "DropDownStyle (Simple/DropDown/DropDownList)"],
-        events: ["SelectedIndexChanged"],
-        methods: ['Items.Add("...")', 'Items.Remove("Blue")'],
-        codeLines: [
-          { txt: 'comboBox1.Text = "Choose a Color...";', spot: "wf11-cmb", tag: "القائمة المنسدلة" },
-          { txt: "private void comboBox1_SelectedIndexChanged(...) {" },
-          { txt: '    if (comboBox1.Text == "Blue") this.BackColor = Color.LightBlue;', spot: "wf11-body", tag: "تغيير اللون" },
-          { txt: "}" }
-        ],
-        codeExplain: "مثال سلايد 66–70: اختر لون من القائمة المنسدلة عشان خلفية الفورم تتغير فوراً في حدث SelectedIndexChanged.",
-        demoType: "combobox",
-        tray: null,
-        how: "أضف العناصر من Items في الـ Designer، واكتب الكود في حدث SelectedIndexChanged.",
-        benefit: "توفير مساحة الشاشة مع عرض عشرات الاختيارات بشكل مرتب."
-      },
-      {
-        id: 12, ch: 7, name: "ComboBox (Add & Remove)", ar: "إضافة وحذف عناصر القائمة برمجياً",
-        what: "مراجعة الفصل السابع وتطبيق إضافة عناصر جديدة بالكود بـ Items.Add وحذف عناصر موجودة بـ Items.Remove (سلايد 18–21).",
-        clarify: "اتأكد دايماً إن الـ TextBox مش فاضي قبل الإضافة، وإن فيه عنصر مختار قبل الحذف عشان ما يحصلش خطأ.",
-        props: ["SelectedIndex", "SelectedItem", "Items.Count"],
-        events: ["SelectedIndexChanged"],
-        methods: ['comboBox1.Items.Add("...")', 'comboBox1.Items.Remove("Blue")'],
-        codeLines: [
-          { txt: 'comboBox1.Items.Add(txtNewColor.Text);', spot: "wf12-add", tag: "زر الإضافة" },
-          { txt: 'comboBox1.Items.Remove(comboBox1.SelectedItem);', spot: "wf12-rem", tag: "زر الحذف" }
-        ],
-        codeExplain: "جرب تكتب أي عنصر جديد وتضغط Add، أو تختار عنصر وتضغط Remove من القائمة!",
-        demoType: "combobox2",
-        tray: null,
-        how: "اربط زرار الإضافة بـ Items.Add وزرار الحذف بـ Items.Remove.",
-        benefit: "تحديث محتوى القوائم ديناميكياً أثناء تشغيل التطبيق."
-      },
-      {
-        id: 13, ch: 7, name: "ProgressBar", ar: "شريط التقدم (مثال أيام الأسبوع)",
-        what: "شريط أخضر بيتملي تدريجياً لتوضيح تقدم العملية. في سلايد 34 (Check Your Knowledge): زرار بيضيف أيام الأسبوع للـ ComboBox ويملا الـ ProgressBar مع كل خطوة!",
-        clarify: "خصائص RightToLeft و RightToLeftLayout لو خليتهم true بيتحرك من اليمين للشمال. ودالة PerformStep() بتزوده بمقدار Step تلقائياً.",
-        props: ["Minimum (0)", "Maximum (100)", "Step", "Style (Blocks/Continuous/Marquee)", "RightToLeft", "RightToLeftLayout"],
-        events: ["Click"],
-        methods: ["progressBar1.PerformStep()"],
-        codeLines: [
-          { txt: "progressBar1.Minimum = 0; progressBar1.Maximum = 100;", spot: "wf13-pb", tag: "شريط التقدم" },
-          { txt: "progressBar1.Step = 20;", spot: "wf13-pb", tag: "حجم الخطوة" },
-          { txt: "progressBar1.PerformStep();", spot: "wf13-btn", tag: "تنفيذ الخطوة" }
-        ],
-        codeExplain: "نفس فكرة سلايد 25 و 34: اضغط Add Day عشان يضيف يوم جديد للـ ComboBox ويحرك شريط التقدم الأخضر!",
-        demoType: "progressbar",
-        tray: null,
-        how: "اسحب ProgressBar واضبط Minimum/Maximum/Step، واستدعي PerformStep() في Timer أو Button.",
-        benefit: "إعطاء المستخدم مؤشر بصري واضح إن البرنامج شغال."
-      },
-      {
-        id: 14, ch: 7, name: "ToolTip", ar: "التلميح التوضيحي (Help Balloon)",
-        what: "رسالة مساعدة صغيرة بتظهر لما الماوس يقف على أي عنصر (سلايد 27–33).",
-        clarify: "أداة غير مرئية بتنزل في الـ Tray تحت الفورم. عشان تظهر بشكل بالونة جميلة ومعاها أيقونة وعنوان اضبط IsBalloon = true و ToolTipIcon = Info و ToolTipTitle = \"Help:\".",
-        props: ["IsBalloon (True/False)", "ToolTipIcon (None/Info/Warning/Error)", "ToolTipTitle"],
-        events: ["Popup"],
-        methods: ['toolTip1.SetToolTip(Control, "text")'],
-        codeLines: [
-          { txt: "toolTip1.IsBalloon = true;", spot: "wf14-tray", tag: "أداة ToolTip" },
-          { txt: 'toolTip1.ToolTipTitle = "Help:";', spot: "wf14-tip", tag: "عنوان التلميح" },
-          { txt: 'toolTip1.SetToolTip(btnSave, "Click to save data");', spot: "wf14-btn", tag: "الزر المستهدف" }
-        ],
-        codeExplain: "قف بالماوس على زرار Save جوه نافذة الويندوز عشان تشوف بالونة الـ ToolTip بتظهر فوقه!",
-        demoType: "tooltip",
-        tray: "💬 toolTip1",
-        how: "اسحب ToolTip على الفورم، واكتب toolTip1.SetToolTip(btn, \"...\") في Form_Load.",
-        benefit: "شرح وظائف الأزرار والأدوات للمستخدم من غير زحمة في التصميم."
-      },
-      {
-        id: 15, ch: 7, name: "Panel", ar: "إطار تجميع العناصر",
-        what: "حاوية بتجمع جواها مجموعة عناصر عشان تتحكم فيهم كلهم بسطر كود واحد (زي تعطيلهم أو إخفائهم معاً).",
-        clarify: "لو عملت panel1.Enabled = false; كل الأزرار والمربعات اللي جوه الـ Panel بتتقفل فوراً مرة واحدة.",
-        props: ["Enabled", "Visible", "BorderStyle", "BackColor", "AutoScroll"],
-        events: ["Click"],
-        methods: ["panel1.Enabled = false;"],
-        codeLines: [
-          { txt: "panel1.Enabled = chkEnablePanel.Checked;", spot: "wf15-panel", tag: "حاوية Panel" }
-        ],
-        codeExplain: "جرب تشيل العلامة من Enable Panel عشان تشوف كل العناصر اللي جوه الـ Panel بتتعطل مع بعض!",
-        demoType: "panel",
-        tray: null,
-        how: "اسحب Panel الأول على الفورم، وبعدين اسحب جواها الأدوات اللي عايز تجمعها.",
-        benefit: "التحكم الجماعي في مجموعات العناصر وتنظيم الشاشة مع AutoScroll."
-      },
-      {
-        id: 16, ch: 7, name: "GroupBox", ar: "إطار تجميع بعنوان",
-        what: "حاوية بإطار وعنوان ظاهر فوقها (Text)، وأهم استخدام ليها عزل مجموعات الـ RadioButton عن بعضها.",
-        clarify: "الفرق بين GroupBox و Panel: الـ GroupBox له عنوان (Text) على الإطار وما فيهوش AutoScroll، والـ Panel العكس.",
-        props: ["Text", "Enabled", "Visible", "ForeColor"],
-        events: ["Enter"],
-        methods: ['groupBox1.Text = "Payment Method";'],
-        codeLines: [
-          { txt: 'grpGender.Text = "Gender";', spot: "wf16-g1", tag: "مجموعة 1" },
-          { txt: 'grpPay.Text = "Payment";', spot: "wf16-g2", tag: "مجموعة 2" }
-        ],
-        codeExplain: "لاحظ إنك تقدر تختار RadioButton من المجموعة الأولى وواحد تاني من المجموعة التانية بحرية تامة لأنهم معزولين في GroupBox.",
-        demoType: "groupbox",
-        tray: null,
-        how: "اسحب GroupBox، غير Text للعنوان، وحط جواها الـ RadioButtons.",
-        benefit: "تنظيم الشاشة وفصل مجموعات الاختيارات الفردية عن بعضها."
-      },
-      {
-        id: 17, ch: 7, name: "TabControl", ar: "التبويبات المتعددة",
-        what: "أداة بتقسم الشاشة لعدة تبويبات (TabPages) زي المتصفح، كل تبويب شايل أدوات مختلفة.",
-        clarify: "اضبط Dock = DockStyle.Fill عشان يملا الفورم كلها، واستخدم TabPages لإضافة أو حذف الصفحات وتعديل ألوانها.",
-        props: ["Dock (Top/Bottom/Left/Right/Fill/None)", "TabPages (Add/Remove/Text/BackColor/ForeColor/Font)", "SelectedIndex"],
-        events: ["SelectedIndexChanged"],
-        methods: ['tabControl1.TabPages.Add("Reports")', "tabControl1.TabPages.Remove(...)"],
-        codeLines: [
-          { txt: "tabControl1.Dock = DockStyle.Fill;", spot: "wf17-tabs", tag: "أداة TabControl" },
-          { txt: 'tabControl1.TabPages.Add("Reports");', spot: "wf17-tabs", tag: "إضافة تبويب" }
-        ],
-        codeExplain: "جرب التنقل بين تبويبات Books / Members / Reports داخل نافذة الويندوز، أو اضغط Add Tab!",
-        demoType: "tabcontrol",
-        tray: null,
-        how: "اسحب TabControl، افتح TabPages من Properties، واضبط Dock = Fill.",
-        benefit: "جمع وظائف كتير في نافذة واحدة منظمة بدل فتح نوافذ كتير."
-      },
-      {
-        id: 18, ch: 8, name: "OpenFileDialog", ar: "مربع حوار فتح الملفات (Browse + Filter)",
-        what: "نافذة الويندوز الجاهزة لاختيار ملف من الجهاز (سلايد 5–14: زرار Browse بيفتح النافذة ويعرض مسار الملف في Label، ولو ضغط Cancel يعرض \"No file selected\").",
-        clarify: "صيغة الـ Filter بتفصل بين الوصف والامتدادات بـ | وبين الامتدادات بـ ; زي: \"Image Files | *.bmp; *.jpg | PDF Files | *.pdf\". ولازم تفحص DialogResult.OK!",
-        props: ["Filter", "FileName", "Title", "InitialDirectory"],
-        events: ["FileOk"],
-        methods: ["ShowDialog() == DialogResult.OK"],
-        codeLines: [
-          { txt: 'openFileDialog1.Filter = "PDF Files|*.pdf|Image Files|*.bmp;*.jpg";', spot: "wf18-tray", tag: "تحديد الفلتر" },
-          { txt: "if (openFileDialog1.ShowDialog() == DialogResult.OK)", spot: "wf18-btn", tag: "زر Browse" },
-          { txt: "    lblPath.Text = openFileDialog1.FileName;", spot: "wf18-lbl", tag: "عرض المسار" },
-          { txt: 'else lblPath.Text = "No file selected!";', spot: "wf18-lbl", tag: "حالة Cancel" }
-        ],
-        codeExplain: "مثال سلايد 9–13: جرب تضغط Browse واختر ملف أو اضغط Cancel عشان تشوف الفرق!",
-        demoType: "openfile",
-        tray: "📂 openFileDialog1",
-        how: "اسحب OpenFileDialog (تنزل في الـ Tray)، اضبط Filter، واستدعي ShowDialog() جوه if.",
-        benefit: "اختيار الملفات من جهاز المستخدم بأمان مع فلترة الامتدادات المطلوبة."
-      },
-      {
-        id: 19, ch: 8, name: "SaveFileDialog", ar: "مربع حوار حفظ الملفات",
-        what: "نافذة الويندوز الجاهزة لاختيار مكان واسم الملف المراد حفظه (سلايد 17–23: حفظ خلفية الفورم بـ BackgroundImage.Save).",
-        clarify: "نفس فكرة OpenFileDialog في Filter و DialogResult.OK، بس FileName هنا هو مسار الحفظ الجديد.",
-        props: ["Filter", "FileName", "DefaultExt"],
-        events: ["FileOk"],
-        methods: ["ShowDialog() == DialogResult.OK", "BackgroundImage.Save(...)"],
-        codeLines: [
-          { txt: 'saveFileDialog1.Filter = "JPEG Image|*.jpg|Bitmap|*.bmp";', spot: "wf19-tray", tag: "أداة SaveDialog" },
-          { txt: "if (saveFileDialog1.ShowDialog() == DialogResult.OK)", spot: "wf19-btn", tag: "زر Save" },
-          { txt: "    this.BackgroundImage.Save(saveFileDialog1.FileName);", spot: "wf19-out", tag: "رسالة الحفظ" }
-        ],
-        codeExplain: "مثال سلايد 18–23: اضغط Save Image لتجربة اختيار اسم الملف وحفظ الصورة.",
-        demoType: "savefile",
-        tray: "💾 saveFileDialog1",
-        how: "اسحب SaveFileDialog، اضبط Filter، واحفظ الملف على المسار saveFileDialog1.FileName.",
-        benefit: "السماح للمستخدم بحفظ ملفاته أو صوره في المكان اللي يختاره."
-      },
-      {
-        id: 20, ch: 8, name: "PictureBox", ar: "عارض الصور (مثال ImageViewer)",
-        what: "أداة عرض الصور داخل الفورم. في سلايد 30 (Check Your Knowledge): تطبيق ImageViewer بيعرض الصورة ويتحكم في SizeMode و BorderStyle!",
-        clarify: "أهم فروق SizeMode: وضع Normal (حجمها الأصلي)، StretchImage (يمطها تملا الإطار)، AutoSize (يكبر الإطار على قدها)، CenterImage (في النص)، و Zoom (يكبرها ويصغرها بتناسب من غير ما تتمط).",
-        props: ["BorderStyle (None/FixedSingle/Fixed3D)", "Image", "SizeMode (Normal/StretchImage/AutoSize/CenterImage/Zoom)"],
-        events: ["Click"],
-        methods: ["Image.FromFile(path)"],
-        codeLines: [
-          { txt: "pictureBox1.BorderStyle = BorderStyle.Fixed3D;", spot: "wf20-box", tag: "إطار الصورة" },
-          { txt: "pictureBox1.SizeMode = PictureBoxSizeMode.Zoom;", spot: "wf20-modes", tag: "تغيير SizeMode" },
-          { txt: "pictureBox1.Image = Image.FromFile(path);", spot: "wf20-box", tag: "تحميل الصورة" }
-        ],
-        codeExplain: "تطبيق ImageViewer (سلايد 30): جرب تبدل بين Normal و Stretch و Zoom وشوف شكل الصورة بيتغير إزاي جوه الإطار!",
-        demoType: "picturebox",
-        tray: null,
-        how: "اسحب PictureBox، اضبط SizeMode = Zoom، وحمل الصورة بـ Image.FromFile().",
-        benefit: "عرض الصور والرسومات بأبعاد متناسقة وإطار أنيق داخل الفورم."
-      },
-      {
-        id: 21, ch: 8, name: "Files Read/Write (System.IO)", ar: "القراءة والكتابة في الملفات النصية",
-        what: "فتح ملف نصي لقراءة محتواه في TextBox أو كتابة نص جديد وحفظه باستخدام FileStream و StreamReader و StreamWriter (سلايد 35–43).",
-        clarify: "أهم تنبيه في المحاضرة (سلايد 35): Don't Forget to CLOSE! لازم تقفل sr.Close(); fs.Close(); بعد القراءة، و sw.Close(); fs.Close(); بعد الكتابة وإلا الملف هيفضل مقفول في الذاكرة.",
-        props: ["FileMode (Open/Create/Append/CreateNew/OpenOrCreate/Truncate)", "FileAccess (Read/Write/ReadWrite)"],
-        events: ["— (مكتبة System.IO)"],
-        methods: ["FileStream", "StreamReader.ReadToEnd()", "StreamWriter.Write(...)", "Close()"],
-        codeLines: [
-          { txt: 'FileStream fs = new FileStream("note.txt", FileMode.Open, FileAccess.Read);', spot: "wf21-read", tag: "فتح للقراءة" },
-          { txt: "StreamReader sr = new StreamReader(fs);", spot: "wf21-txt", tag: "مربع النص" },
-          { txt: "txtEditor.Text = sr.ReadToEnd();", spot: "wf21-txt", tag: "قراءة النص كله" },
-          { txt: "sr.Close(); fs.Close(); // Don't forget!", spot: "wf21-status", tag: "إغلاق الـ Stream" }
-        ],
-        codeExplain: "مثال سلايد 35–42: اكتب نص واضغط Write (StreamWriter) لحفظه، وبعدين امسحه واضغط ReadToEnd() لاسترجاعه!",
-        demoType: "fileio",
-        tray: null,
-        how: "أضف using System.IO; في أعلى الملف، ثم افتح FileStream مع Reader أو Writer ولا تنسَ Close().",
-        benefit: "تخزين وقراءة الملفات النصية الدائمة على جهاز المستخدم."
-      }
-    ];
+const GLOSSARY = {
+  "Name": "الاسم البرمجي للعنصر جوه الكود (مثلاً btnSave أو txtName)، ولا يظهر للمستخدم.",
+  "BackColor": "لون خلفية العنصر أو الفورم (مثلاً Color.LightBlue).",
+  "BackgroundImage": "صورة توضع كخلفية للفورم أو الزر.",
+  "BackgroundImageLayout": "طريقة عرض صورة الخلفية: Stretch تمطها، Zoom تحافظ على أبعادها، Tile تكررها، Center في المنتصف.",
+  "ControlBox": "لو false بتخفي أزرار الإغلاق والتكبير والتصغير (× □ —) من شريط الفورم.",
+  "Cursor": "شكل مؤشر الماوس لما يقف على العنصر (زي شكل اليد Hand أو السهم).",
+  "Enabled": "لو false العنصر يظهر باهت وما يقبلش ضغط أو كتابة من المستخدم.",
+  "Font": "نوع وحجم ونمط الخط (عريض Bold، مائل Italic).",
+  "ForeColor": "لون النص المكتوب داخل العنصر.",
+  "FormBorderStyle": "شكل إطار الفورم وهل يقبل تغيير الحجم أم لا (FixedSingle, None, Sizable).",
+  "Icon": "الأيقونة الصغيرة اللي بتظهر جنب عنوان الفورم في الشريط العلوي (امتدادها .ico).",
+  "Locked": "تثبيت العنصر في الـ Designer عشان ما يتحركش بالغلط أثناء التصميم.",
+  "MaximizeBox": "إظهار أو إخفاء زر التكبير في أعلى الفورم.",
+  "MinimizeBox": "إظهار أو إخفاء زر التصغير في أعلى الفورم.",
+  "Opacity": "درجة شفافية الفورم: في الـ Designer من 0% لـ 100%، وفي الكود من 0.0 لـ 1.0.",
+  "ShowInTaskbar": "تحديد ما إذا كانت أيقونة الفورم تظهر في شريط المهام أسفل الشاشة أم لا.",
+  "Size": "عرض وارتفاع العنصر بالبيكسل (Width, Height).",
+  "StartPosition": "مكان ظهور الفورم أول ما يشتغل البرنامج (CenterScreen بتخليه في نص الشاشة).",
+  "Text": "النص الظاهر للمستخدم على العنصر أو عنوان الفورم فوق.",
+  "TopMost": "عند تفعيلها (true) تظل الفورم دائماً فوق جميع النوافذ الأخرى المفتوحة.",
+  "WindowState": "حالة الفورم عند الفتح: Normal عادي، Minimized مصغر، Maximized ملء الشاشة.",
+  "Load": "حدث يتنفذ تلقائياً مرة واحدة لحظة فتح الفورم قبل ما تظهر للمستخدم.",
+  "MouseClick": "حدث يتنفذ لما المستخدم يضغط بالماوس على الفورم أو العنصر.",
+  "MouseHover": "حدث يتنفذ لما مؤشر الماوس يقف فوق العنصر.",
+  "MouseLeave": "حدث يتنفذ لما مؤشر الماوس يخرج من فوق العنصر.",
+  "KeyPress": "حدث يتنفذ لما المستخدم يضغط على أي مفتاح في الكيبورد.",
+  "FlatStyle": "شكل الزر: Flat مسطح، Popup يبرز عند المرور، Standard العادي، System بشكل الويندوز.",
+  "Image": "صورة تعرض داخل الزر أو داخل PictureBox.",
+  "ImageAlign": "محاذاة الصورة جوه الزر (يمين، شمال، منتصف).",
+  "TextAlign": "محاذاة النص داخل الزر أو الليبل.",
+  "Visible": "إظهار (true) أو إخفاء (false) العنصر من على الشاشة.",
+  "Click": "الحدث الأساسي اللي بيتنفذ عند الضغط على الزر أو عنصر القائمة.",
+  "AutoSize": "لو true حجم الليبل بيتظبط تلقائياً على قد الكلام المكتوب جواه.",
+  "UseSystemPasswordChar": "لو true بتحول الكلام اللي بيتكتب جوه TextBox لنقط (•••) عشان الباسورد.",
+  "Multiline": "لو true بتسمح بكتابة أكتر من سطر جوه TextBox.",
+  "ScrollBars": "إضافة شريط تمرير (رأسي أو أفقي) لـ TextBox متعدد الأسطر.",
+  "ReadOnly": "تخلي المستخدم يقرأ الكلام جوه TextBox أو ينسخه بس ما يقدرش يعدل فيه.",
+  "TextChanged": "حدث يتنفذ تلقائياً مع كل حرف بيتكتب أو يتمسح جوه TextBox.",
+  "Interval": "المدة الزمنية بين كل Tick والتانية في الـ Timer بالملي ثانية (1000 = 1 ثانية).",
+  "Tick": "الحدث الوحيد للـ Timer، وبيتكرر تلقائياً كل مدة Interval طول ما التايمر شغال.",
+  "Checked": "قيمة true أو false تحدد هل الـ CheckBox أو RadioButton متعلم عليه ولا لأ.",
+  "CheckState": "حالة الـ CheckBox وتأخذ 3 قيم: Checked (متعلم ✓)، Unchecked (فاضي)، Indeterminate (وسطي / غير محدد ▣ عند تفعيل ThreeState).",
+  "CheckedChanged": "حدث يتنفذ أول ما المستخدم يعلم أو يشيل العلامة من CheckBox أو RadioButton.",
+  "Items": "مجموعة العناصر الموجودة جوه القائمة (ComboBox أو MenuStrip).",
+  "ShortcutKeys": "اختصار كيبورد لعنصر في القائمة العلوية زي Ctrl+S.",
+  "ContextMenuStrip": "خاصية موجودة في أي عنصر بتربطه بقائمة الكليك يمين الخاصة بيه.",
+  "AutoCompleteMode": "الإكمال التلقائي أثناء الكتابة في ComboBox: Suggest يقترح، Append يكمل، SuggestAppend الاتنين معاً.",
+  "AutoCompleteSource": "المصدر اللي ComboBox بيجيب منه اقتراحات الإكمال التلقائي (زي ListItems).",
+  "DropDownStyle": "شكل القائمة المنسدلة: DropDown يكتب ويختار، DropDownList يختار فقط بدون كتابة، Simple مفتوحة دايماً.",
+  "SelectedIndexChanged": "حدث يتنفذ أول ما المستخدم يغير اختياره في ComboBox أو TabControl.",
+  "SelectedIndex": "رقم (Index) العنصر المختار حالياً ويبدأ من 0، ولو مفيش اختيار بيبقى -1.",
+  "SelectedItem": "قيمة العنصر المختار حالياً من القائمة.",
+  "Minimum": "أقل قيمة يبدأ منها شريط التقدم ProgressBar (عادة 0).",
+  "Maximum": "أعلى قيمة ينتهي عندها شريط التقدم ProgressBar (عادة 100).",
+  "Step": "المقدار اللي بيزيد بيه شريط التقدم كل مرة تنادي PerformStep().",
+  "Value": "القيمة الحالية المملوءة في شريط التقدم.",
+  "Style": "شكل حركة الـ ProgressBar: Blocks مربعات، Continuous متصل، Marquee متحرك مستمر.",
+  "RightToLeft": "عكس اتجاه عرض الأداة ليبدأ من اليمين إلى اليسار (مناسب للواجهات العربية).",
+  "RightToLeftLayout": "مع تفعيل RightToLeft تجعل شريط التقدم ProgressBar يمتلئ من اليمين إلى اليسار.",
+  "IsBalloon": "لو true بيظهر تلميح ToolTip على شكل بالونة بدل مستطيل عادي.",
+  "ToolTipIcon": "الأيقونة اللي بتظهر جنب عنوان التلميح: Info أو Warning أو Error أو None.",
+  "ToolTipTitle": "العنوان العريض اللي بيظهر فوق نص التلميح (مثلاً Help:).",
+  "Popup": "حدث يتنفذ لحظة ظهور التلميح ToolTip.",
+  "BorderStyle": "شكل إطار العنصر: None بدون إطار، FixedSingle خط رفيع، Fixed3D مجسم.",
+  "AutoScroll": "لو true بيظهر شريط تمرير للـ Panel لما العناصر جواها تزيد عن حجمها.",
+  "Enter": "حدث يتنفذ لما التركيز (Focus) يدخل على الحاوية أو العنصر.",
+  "Dock": "تثبيت الأداة في حافة من الفورم أو ملء الفورم كلها (DockStyle.Fill).",
+  "TabPages": "مجموعة الصفحات (التبويبات) الموجودة داخل TabControl.",
+  "Filter": "تحديد أنواع الملفات المسموح ظهورها في نافذة الفتح أو الحفظ بصيغة: الوصف | الامتداد.",
+  "FileName": "المسار الكامل للملف اللي اختاره المستخدم (مثلاً C:\\Docs\\file.pdf).",
+  "Title": "العنوان اللي بيظهر فوق نافذة OpenFileDialog أو SaveFileDialog.",
+  "InitialDirectory": "المجلد الافتراضي اللي بتفتح عليه نافذة اختيار الملف أول مرة.",
+  "FileOk": "حدث يتنفذ لما المستخدم يضغط OK بعد اختيار الملف.",
+  "DefaultExt": "الامتداد الافتراضي اللي بيتضاف للملف لو المستخدم ما كتبش امتداد في SaveFileDialog.",
+  "SizeMode": "طريقة عرض الصورة في PictureBox: Normal أصلية، StretchImage مط، Zoom متناسب، CenterImage في النص، AutoSize تكبير الإطار.",
+  "FileMode": "وضع فتح الملف في FileStream: Open فتح موجود، Create إنشاء جديد، Append إضافة في النهاية، OpenOrCreate.",
+  "FileAccess": "صلاحية التعامل مع الملف: Read قراءة، Write كتابة، ReadWrite قراءة وكتابة.",
+  "this.Hide()": "إخفاء الفورم الحالية بدون قفل البرنامج.",
+  "this.Show()": "إظهار الفورم على الشاشة.",
+  "this.Close()": "إغلاق الفورم الحالية (لو هي الرئيسية بتقفل البرنامج كله).",
+  "MessageBox.Show": "عرض نافذة رسالة منبثقة للمستخدم.",
+  "int.Parse": "تحويل النص المكتوب في TextBox إلى رقم صحيح int لإجراء عمليات حسابية.",
+  ".ToString()": "تحويل الرقم أو الناتج إلى نص string لعرضه في TextBox أو Label.",
+  "Clear()": "مسح النص الموجود داخل TextBox.",
+  "timer1.Start()": "بدء تشغيل المؤقت الزمني ليعمل حدث Tick.",
+  "timer1.Stop()": "إيقاف المؤقت الزمني فوراً.",
+  "Application.Exit()": "إغلاق البرنامج بالكامل بجميع نوافذه.",
+  "Items.Add": "إضافة عنصر جديد داخل ComboBox بالكود.",
+  "Items.Remove": "حذف عنصر معين من ComboBox بالكود.",
+  "PerformStep()": "تحريك شريط ProgressBar خطوة واحدة بمقدار Step.",
+  "SetToolTip": "ربط رسالة تلميح بعنصر معين بالكود: toolTip1.SetToolTip(Control, \"text\").",
+  "ShowDialog()": "فتح نافذة الحوار وإرجاع DialogResult.OK إذا اختار المستخدم ملفاً وضغط موافق.",
+  "Image.FromFile": "تحميل صورة من مسارها على الجهاز لعرضها في PictureBox أو خلفية الفورم.",
+  "ReadToEnd()": "قراءة كل النص الموجود داخل الملف مرة واحدة عبر StreamReader.",
+  "Write": "كتابة النص داخل الملف عبر StreamWriter.",
+  "Close()": "إغلاق الـ StreamReader أو StreamWriter والـ FileStream لتحرير الملف من الذاكرة.",
+  "TabPages.Add": "إضافة صفحة تبويب (TabPage) جديدة داخل الـ TabControl بالكود.",
+  "if (chk.Checked)": "شرط برمجي يتحقق هل الـ CheckBox متعلم عليه (true) أم لا قبل تنفيذ الكود.",
+  "BackColor = Color.Red": "تغيير لون خلفية العنصر أو الفورم برمجياً عند اختيار عنصر من القائمة.",
+  "panel1.Enabled = false": "تعطيل الـ Panel وكل الأدوات الموجودة بداخله بسطر كود واحد.",
+  "groupBox1.Text = \"...\"": "تغيير العنوان المكتوب أعلى إطار الـ GroupBox برمجياً."
+};
 
-    const QUIZ_QUESTIONS = [
-      { id: 1, ch: 5, type: "slide", q: "Which Form property changes the title text displayed in the top bar?", code: "", opts: ["Name", "Text", "Title", "Caption"], ans: 1, explain: "خاصية Text بتغير العنوان الظاهر للمستخدم، بينما Name هو الاسم البرمجي في الكود." },
-      { id: 2, ch: 5, type: "slide", q: "From Ch05 Check Your Knowledge: Which line hides the Form's minimize, maximize, and close buttons on KeyPress?", code: "private void Form1_KeyPress(object sender, KeyPressEventArgs e)\n{\n    ???\n}", opts: ["this.MaximizeBox = false;", "this.ControlBox = false;", "this.Visible = false;", "this.FormBorderStyle = None;"], ans: 1, explain: "مثال سلايد 54: خاصية this.ControlBox = false; بتخفي أزرار التحكم التلاتة في شريط النافذة." },
-      { id: 3, ch: 5, type: "extra", q: "What is the valid range of Form.Opacity when written in C# code?", code: "this.Opacity = ???;", opts: ["0 to 100", "0.0 to 1.0", "1 to 10", "-1.0 to 1.0"], ans: 1, explain: "في الكود بتكون من 0.0 إلى 1.0 (مثلاً 0.5 لشفافية 50%)." },
-      { id: 4, ch: 5, type: "slide", q: "In the Ch05 Calculator app, what happens if txtA has '5' and txtB has '3'?", code: "int x = int.Parse(txtA.Text);\nint y = int.Parse(txtB.Text);\nlblResult.Text = (x + y).ToString();", opts: ["Displays '53'", "Displays '8'", "Compile error", "Displays 'x + y'"], ans: 1, explain: "int.Parse بتحول النص لأرقام فبيجمعهم حسابياً (8) وبعدين ToString تحول النتيجة لنص." },
-      { id: 5, ch: 6, type: "slide", q: "In Ch06 Check Your Knowledge: If '3 seconds' RadioButton is checked, what must timer1.Interval be?", code: "if (rb3Sec.Checked)\n    timer1.Interval = ???;", opts: ["3", "30", "300", "3000"], ans: 3, explain: "Interval بالملي ثانية (ms)، يعني 3 ثواني = 3000 ملي ثانية." },
-      { id: 6, ch: 6, type: "slide", q: "Why must we add timer1.Stop() inside timer1_Tick when moving from Form1 to Form2?", code: "private void timer1_Tick(object sender, EventArgs e)\n{\n    timer1.Stop();\n    Form2 f2 = new Form2();\n    f2.Show();\n}", opts: ["To close Form2", "Otherwise the timer runs forever and keeps opening Form2", "Because Show() fails without Stop()", "To reset Interval to 0"], ans: 1, explain: "سلايد 21: لو ما وقفتش التايمر بـ Stop() هيفضل شغال للأبد ويفتح نسخ جديدة من Form2 كل شوية." },
-      { id: 7, ch: 6, type: "extra", q: "Why do we call this.Hide() instead of this.Close() on the main startup Form1 when moving to Form2?", code: "", opts: ["Close() doesn't exist on Form", "Closing the startup Form exits the entire application", "Hide() deletes Form1", "Show() requires Hide()"], ans: 1, explain: "قفل الفورم الرئيسية اللي بدأ بيها البرنامج بـ Close() بيقفل التطبيق كله!" },
-      { id: 8, ch: 6, type: "extra", q: "What is the key difference between CheckBox and RadioButton?", code: "", opts: ["CheckBox allows only one choice", "RadioButton allows multiple choices", "CheckBox allows multiple choices; RadioButton allows one per container", "Both work identically"], ans: 2, explain: "الـ CheckBox للاختيارات المتعددة، والـ RadioButton لاختيار واحد فقط داخل نفس الحاوية." },
-      { id: 9, ch: 6, type: "slide", q: "From Ch06 Slide 48: How do you link contextMenuStrip1 to button1?", code: "", opts: ["Set button1.MenuStrip = contextMenuStrip1", "Set button1.ContextMenuStrip = contextMenuStrip1", "Call contextMenuStrip1.Add(button1)", "Double-click Form1"], ans: 1, explain: "من خصائص button1 بنختار خاصية ContextMenuStrip ونربطها بـ contextMenuStrip1." },
-      { id: 10, ch: 6, type: "extra", q: "Which ComboBox DropDownStyle prevents typing custom text and allows picking from the list only?", code: "comboBox1.DropDownStyle = ???;", opts: ["Simple", "DropDown", "DropDownList", "SuggestAppend"], ans: 2, explain: "وضع DropDownList بيجبر المستخدم يختار من القائمة فقط ويمنع الكتابة." },
-      { id: 11, ch: 7, type: "slide", q: "Which method removes the item 'Blue' from comboBox1 in C# code?", code: 'comboBox1.Items.???("Blue");', opts: ["Delete", "Remove", "Erase", "Pop"], ans: 1, explain: "سلايد 20 (Ch07): بنستخدم comboBox1.Items.Remove(\"Blue\"); لحذف عنصر معين." },
-      { id: 12, ch: 7, type: "slide", q: "Which method advances a ProgressBar by its Step value?", code: "progressBar1.Step = 10;\nprogressBar1.???();", opts: ["NextStep()", "PerformStep()", "MoveStep()", "Advance()"], ans: 1, explain: "دالة PerformStep() هي اللي بتحرك الشريط بمقدار خاصية Step." },
-      { id: 13, ch: 7, type: "slide", q: "What does toolTip1.SetToolTip(btnSave, \"Help text\") do?", code: "", opts: ["Changes btnSave.Text", "Displays 'Help text' popup when hovering over btnSave", "Disables btnSave", "Renames btnSave"], ans: 1, explain: "سلايد 32 (Ch07): بتربط رسالة التلميح بالعنصر عشان تظهر عند الوقوف بالماوس عليه." },
-      { id: 14, ch: 7, type: "extra", q: "What happens to controls inside panel1 when you execute panel1.Enabled = false?", code: "panel1.Enabled = false;", opts: ["Only panel1 border disappears", "All controls inside panel1 become disabled together", "Inner controls stay enabled", "Inner controls are deleted"], ans: 1, explain: "تعطيل الـ Panel بيعطل تلقائياً كل الأدوات اللي جواها بسطر واحد." },
-      { id: 15, ch: 7, type: "extra", q: "Which TabControl property makes it automatically fill the entire Form?", code: "tabControl1.Dock = ???;", opts: ["DockStyle.Top", "DockStyle.Center", "DockStyle.Fill", "DockStyle.Full"], ans: 2, explain: "DockStyle.Fill بتخلي الـ TabControl يملا مساحة الفورم كلها ويتمدد معها." },
-      { id: 16, ch: 8, type: "slide", q: "From Ch08 Slide 9: What is the correct Filter format for BMP and JPG images in OpenFileDialog?", code: "openFileDialog1.Filter = ???;", opts: ["Image Files (*.bmp, *.jpg)", "Image Files | *.bmp; *.jpg", "*.bmp / *.jpg", "Images: bmp;jpg"], ans: 1, explain: "بنفصل بين الوصف والامتدادات بعلامة | وبين كل امتداد والتاني بفاصلة منقوطة ;." },
-      { id: 17, ch: 8, type: "slide", q: "Why should we check (openFileDialog1.ShowDialog() == DialogResult.OK) before using FileName?", code: "", opts: ["To speed up loading", "To avoid errors if the user clicks Cancel without choosing a file", "To automatically save the file", "It has no effect"], ans: 1, explain: "لو المستخدم ضغط Cancel، خاصية FileName بتبقى فاضية وممكن تسبب Exception لو ما اتأكدناش من OK." },
-      { id: 18, ch: 8, type: "extra", q: "Which PictureBox.SizeMode scales an image to fit the box WITHOUT stretching or distorting it?", code: "pictureBox1.SizeMode = ???;", opts: ["Normal", "StretchImage", "Zoom", "AutoSize"], ans: 2, explain: "وضع Zoom بيحافظ على نسبة الطول للعرض (Aspect Ratio) عكس StretchImage اللي بيمط الصورة." },
-      { id: 19, ch: 8, type: "slide", q: "From Ch08 Slide 35: What happens if you forget sr.Close() and fs.Close() after reading a file?", code: "StreamReader sr = new StreamReader(fs);\ntxt.Text = sr.ReadToEnd();\n// Missing Close()!", opts: ["Nothing happens", "The file stays locked in memory and may cause errors on next access", "The file is deleted", "Text is reversed"], ans: 1, explain: "لازم تقفل الـ StreamReader/StreamWriter والـ FileStream وإلا الملف هيفضل محجوز." },
-      { id: 20, ch: 8, type: "extra", q: "Which FileMode adds new text to the end of an existing file without deleting its old content?", code: 'new FileStream("log.txt", FileMode.???, FileAccess.Write);', opts: ["Create", "Truncate", "Append", "CreateNew"], ans: 2, explain: "FileMode.Append بيكتب في نهاية الملف مع الاحتفاظ بالمحتوى القديم." }
-    ];
+const TOOLS = [
+  {
+    id: 1, ch: 5, name: "Form", ar: "النافذة الرئيسية للبرنامج",
+    what: "هي الإطار الأساسي (Window) اللي بتحط جواه كل الأدوات التانية زي الأزرار ومربعات النص. أول ما تنشئ مشروع WinForms بتلاقي Form1 جاهزة.",
+    clarify: "نقطة بتلخبط: خاصية Name هي اسم الفورم جوه الكود، أما Text فهو العنوان الظاهر فوق! وفي حدث KeyPress تقدر تخفي أزرار الإغلاق والتكبير بـ this.ControlBox = false;.",
+    props: ["Name", "BackColor", "BackgroundImage", "BackgroundImageLayout", "ControlBox", "Cursor", "Enabled", "Font", "ForeColor", "FormBorderStyle", "Icon", "Locked", "MaximizeBox", "MinimizeBox", "Opacity", "ShowInTaskbar", "Size", "StartPosition", "Text", "TopMost", "WindowState"],
+    events: ["Load", "MouseClick", "MouseHover", "MouseLeave", "KeyPress"],
+    methods: ["this.Hide()", "this.Show()", "this.Close()"],
+    designProps: { Name: "Form1", Text: "Form1", BackColor: "Control", StartPosition: "CenterScreen", ControlBox: "True", Opacity: "100%" },
+    codeLines: [
+      { txt: "private void Form1_Click(object sender, EventArgs e) {", spot: "wf1-btn", tag: "زر التنفيذ" },
+      { txt: '    this.Text = "Welcome to IT202";', spot: "wf1-title-text", tag: "نص عنوان الفورم" },
+      { txt: "    this.BackColor = Color.LightSkyBlue;", spot: "wf1-body", tag: "خلفية الفورم" },
+      { txt: "    this.ControlBox = false; // in KeyPress", spot: "wf1-caps", tag: "أزرار التحكم" },
+      { txt: "}" }
+    ],
+    codeExplain: "عند الضغط على الفورم يتغير عنوانها ولون خلفيتها، وفي حدث KeyPress يمكن إخفاء أزرار التحكم عبر ControlBox.",
+    demoType: "form",
+    tray: null,
+    how: "افتح نافذة Properties (F4) للفورم واضبط StartPosition = CenterScreen، ودبل كليك عليها لكتابة كود حدث Load.",
+    benefit: "التحكم الكامل في شكل النافذة وحجمها ومكان ظهورها وأزرار الإغلاق والتكبير."
+  },
+  {
+    id: 2, ch: 5, name: "Button", ar: "زر تنفيذ الأوامر",
+    what: "الأداة الأساسية اللي المستخدم بيضغط عليها لتنفيذ أمر معين (زي تغيير لون الفورم، الحفظ، أو تسجيل الدخول).",
+    clarify: "خاصية FlatStyle بتغير شكل الزر (Flat مسطح، Popup، Standard العادي). وعرض رسائل التنبيه بيتم عبر MessageBox.Show(\"...\").",
+    props: ["BackColor", "BackgroundImage", "FlatStyle", "Font", "ForeColor", "Image", "ImageAlign", "Size", "Text", "TextAlign", "Visible", "Enabled"],
+    events: ["Click", "MouseHover"],
+    methods: ["MessageBox.Show"],
+    designProps: { Name: "btnRed", Text: "Red", FlatStyle: "Standard", BackColor: "Control", Enabled: "True", Visible: "True" },
+    codeLines: [
+      { txt: "private void btnRed_Click(object sender, EventArgs e) {", spot: "wf2-red", tag: "زر اللون الأحمر" },
+      { txt: "    this.BackColor = Color.IndianRed;", spot: "wf2-body", tag: "لون الفورم" },
+      { txt: '    this.Text = "Red Theme";', spot: "wf2-title-text", tag: "نص عنوان الفورم" },
+      { txt: "}" }
+    ],
+    codeExplain: "كل زرار (Red / Blue / Green) يغير خلفية الفورم وعنوانها عند الضغط عليه في حدث Click.",
+    demoType: "button",
+    tray: null,
+    how: "اسحب Button على الفورم، غير خاصية Text، واضغط Double-Click عليه لفتح حدث Click.",
+    benefit: "المحرك الأساسي لتنفيذ الأوامر والتفاعل مع المستخدم."
+  },
+  {
+    id: 3, ch: 5, name: "Label", ar: "عرض النصوص والعناوين",
+    what: "أداة لعرض نص توضيحي أو عنوان للمستخدم بدون إمكانية الكتابة المباشرة فيه، مع إمكانية تغيير نصه وتنسيقه بالكود (زي تطبيق Mini Word).",
+    clarify: "لتغيير الخط بالكود بننشئ كائن Font جديد: label1.Font = new Font(\"Tahoma\", 14, FontStyle.Bold);.",
+    props: ["Text", "Font", "ForeColor", "BackColor", "AutoSize", "TextAlign"],
+    events: ["Click", "MouseHover"],
+    methods: [".ToString()"],
+    designProps: { Name: "lblPreview", Text: "Visual Programming", ForeColor: "ControlText", AutoSize: "True" },
+    codeLines: [
+      { txt: 'lblPreview.Text = "Visual Programming (C#)";', spot: "wf3-lbl", tag: "نص الـ Label" },
+      { txt: "lblPreview.ForeColor = Color.DarkBlue;", spot: "wf3-lbl", tag: "لون النص" },
+      { txt: 'lblPreview.Font = new Font("Segoe UI", 13, FontStyle.Bold);', spot: "wf3-lbl", tag: "تنسيق الخط" }
+    ],
+    codeExplain: "أزرار Mini Word تتحكم في خصائص Font و ForeColor الخاصة بالـ Label فوراً.",
+    demoType: "label",
+    tray: null,
+    how: "اسحب Label بجانب أي TextBox لتوضيح المطلوب إدخاله أو لعرض النتيجة.",
+    benefit: "عرض العناوين والرسائل ونتائج الحسابات بشكل مرتب."
+  },
+  {
+    id: 4, ch: 5, name: "TextBox", ar: "مربع إدخال النصوص",
+    what: "المكان المخصص لكتابة بيانات المستخدم (نصوص، أرقام، كلمات مرور)، ومثاله العملي تطبيق الآلة الحاسبة (+ - * /) مع زر RESET.",
+    clarify: "أي قيمة داخل TextBox نوعها string. لازم تحولها لرقم بـ int.Parse(txt1.Text) قبل الحساب، وترجع الناتج لنص بـ .ToString(). وللباسورد فعّل UseSystemPasswordChar = true.",
+    props: ["Text", "UseSystemPasswordChar", "Multiline", "ScrollBars", "ReadOnly"],
+    events: ["TextChanged", "KeyPress"],
+    methods: ["int.Parse", ".ToString()", "Clear()"],
+    designProps: { Name: "txtNum1", Text: "12", Multiline: "False", ReadOnly: "False", UseSystemPasswordChar: "False" },
+    codeLines: [
+      { txt: "int n1 = int.Parse(txtNum1.Text);", spot: "wf4-n1", tag: "مربع الرقم 1" },
+      { txt: "int n2 = int.Parse(txtNum2.Text);", spot: "wf4-n2", tag: "مربع الرقم 2" },
+      { txt: "lblResult.Text = (n1 + n2).ToString();", spot: "wf4-res", tag: "نتيجة العملية" },
+      { txt: "txtNum1.Clear(); txtNum2.Clear();", spot: "wf4-reset", tag: "زر RESET" }
+    ],
+    codeExplain: "يقرأ الرقمين، يحولهما إلى int، ينفذ العملية الحسابية، ويعرض الناتج نصياً، وزر RESET يمسح المربعات بـ Clear().",
+    demoType: "textbox",
+    tray: null,
+    how: "اسحب TextBox للأرقام و Label للنتيجة وأزرار العمليات، واكتب كود الحساب في حدث Click لكل زر.",
+    benefit: "استقبال المدخلات النصية والرقمية وكلمات المرور من المستخدم."
+  },
+  {
+    id: 5, ch: 6, name: "Adding New Forms & Navigation", ar: "إضافة فورم جديدة والتنقل بينها",
+    what: "إضافة نافذة ثانية (Form2) والتنقل بينها وبين Form1 باستخدام كود إنشاء كائن جديد من الفورم وإظهاره.",
+    clarify: "استخدم this.Hide() بدلاً من this.Close() عند مغادرة الفورم الرئيسية، لأن إغلاق الفورم الرئيسية يغلق البرنامج بالكامل.",
+    props: ["Name", "Text"],
+    events: ["Click", "Load"],
+    methods: ["this.Hide()", "this.Show()"],
+    designProps: { Name: "Form1", NextForm: "Form2", Action: "Hide() -> Show()" },
+    codeLines: [
+      { txt: "private void btnGoForm2_Click(object sender, EventArgs e) {", spot: "wf5-btn", tag: "زر الانتقال" },
+      { txt: "    this.Hide();", spot: "wf5-win", tag: "إخفاء Form1" },
+      { txt: "    Form2 f2 = new Form2();", spot: "wf5-title-text", tag: "عنوان الفورم الجديدة" },
+      { txt: "    f2.Show();", spot: "wf5-lbl", tag: "الشاشة المعروضة" },
+      { txt: "}" }
+    ],
+    codeExplain: "يخفي الشاشة الحالية ثم ينشئ نسخة جديدة من Form2 ويعرضها على الشاشة.",
+    demoType: "nav",
+    tray: null,
+    how: "من قائمة Project اختر Add Windows Form، ثم اكتب سطور Hide و Show داخل زر الانتقال.",
+    benefit: "تقسيم البرنامج إلى شاشات منظمة (تسجيل دخول، شاشة رئيسية، تقارير)."
+  },
+  {
+    id: 6, ch: 6, name: "Timer", ar: "المؤقت الزمني",
+    what: "أداة غير مرئية تنزل في الـ Component Tray أسفل الفورم، وتنفذ كود حدث Tick تلقائياً كل مدة زمنية محددة.",
+    clarify: "خاصية Interval تقاس بالملي ثانية (1000 = 1 ثانية، 5000 = 5 ثواني). ولازم تكتب timer1.Stop(); داخل حدث Tick لو عايزه ينفذ مرة واحدة وما يفضلش شغال للأبد.",
+    props: ["Enabled", "Interval"],
+    events: ["Tick"],
+    methods: ["timer1.Start()", "timer1.Stop()"],
+    designProps: { Name: "timer1", Enabled: "False", Interval: "1000 (ms)", Event: "timer1_Tick" },
+    codeLines: [
+      { txt: "int seconds = 5;", spot: "wf6-count", tag: "العدّاد التنازلي" },
+      { txt: "private void Form1_Load(object sender, EventArgs e) {", spot: "wf6-win", tag: "نافذة الفورم" },
+      { txt: "    timer1.Interval = 1000; timer1.Start();", spot: "wf6-tray", tag: "أداة Timer أسفل الفورم" },
+      { txt: "}" },
+      { txt: "private void timer1_Tick(object sender, EventArgs e) {", spot: "wf6-count", tag: "حدث Tick كل ثانية" },
+      { txt: '    seconds--; lblTimer.Text = "Countdown: " + seconds + " sec";', spot: "wf6-count", tag: "تحديث النص" },
+      { txt: "    if (seconds == 0) { timer1.Stop(); }", spot: "wf6-stop", tag: "إيقاف التايمر" },
+      { txt: "}" }
+    ],
+    codeExplain: "التايمر يعمل كل ثانية (1000ms) وينقّص المتغير seconds بمقدار 1 مع تحديث النص، وعند الوصول للصفر يستدعي timer1.Stop() ليتوقف تلقائياً.",
+    demoType: "timer",
+    tray: "⏱ timer1",
+    how: "دبل كليك على Timer من Toolbox فينزل تحت الفورم، اضبط Interval، وشغله بـ Start().",
+    benefit: "عمل شاشات الترحيب (Splash Screen)، الساعات الرقمية، وتحريك ProgressBar."
+  },
+  {
+    id: 7, ch: 6, name: "CheckBox", ar: "مربع الاختيار المتعدد",
+    what: "أداة تسمح للمستخدم باختيار خيار واحد أو أكثر في نفس الوقت بدون تعارض بينها.",
+    clarify: "الفرق بين Checked (بترجع true أو false فقط في الكود) و CheckState (فيها 3 حالات: Checked، Unchecked، و Indeterminate).",
+    props: ["Checked", "CheckState", "Text"],
+    events: ["CheckedChanged"],
+    methods: ["if (chk.Checked)"],
+    designProps: { Name: "chkBold", Text: "Bold", Checked: "False", CheckState: "Unchecked" },
+    codeLines: [
+      { txt: "private void checkBox1_CheckedChanged(object sender, EventArgs e) {", spot: "wf7-preview", tag: "النص المتأثر" },
+      { txt: "    if (chkBold.Checked) lblSample.Font = Bold;", spot: "wf7-chk1", tag: "مربع Bold" },
+      { txt: "    if (chkRed.Checked) lblSample.ForeColor = Color.Red;", spot: "wf7-chk2", tag: "مربع Red" },
+      { txt: "}" }
+    ],
+    codeExplain: "حدث CheckedChanged يفحص حالة كل CheckBox بشكل مستقل لتطبيق أكثر من تنسيق في نفس اللحظة.",
+    demoType: "checkbox",
+    tray: null,
+    how: "اسحب CheckBox واكتب الكود داخل حدث CheckedChanged أو داخل زر التنفيذ.",
+    benefit: "الاختيارات المتعددة غير الحصرية مثل التنسيقات والهوايات والصلاحيات."
+  },
+  {
+    id: 8, ch: 6, name: "RadioButton", ar: "زر الاختيار الفردي",
+    what: "أداة تتيح للمستخدم اختيار خيار واحد فقط من بين مجموعة بدائل (مثل اختيار النوع أو طريقة الدفع أو مدة المؤقت).",
+    clarify: "كل أزرار RadioButton الموضوعة مباشرة على الفورم تعتبر مجموعة واحدة؛ لفصل مجموعتين عن بعضهما ضع كل مجموعة داخل GroupBox أو Panel.",
+    props: ["Checked", "Text"],
+    events: ["CheckedChanged"],
+    methods: ["timer1.Start()"],
+    designProps: { Name: "rb1Sec", Text: "1 second", Checked: "True", Event: "CheckedChanged" },
+    codeLines: [
+      { txt: "if (rb1Sec.Checked) timer1.Interval = 1000;", spot: "wf8-rb1", tag: "خيار 1 ثانية" },
+      { txt: "else if (rb3Sec.Checked) timer1.Interval = 3000;", spot: "wf8-rb3", tag: "خيار 3 ثواني" },
+      { txt: "timer1.Start();", spot: "wf8-tray", tag: "أداة Timer أسفل الفورم" }
+    ],
+    codeExplain: "يحدد قيمة Interval حسب الـ RadioButton المختار ثم يشغل التايمر للانتقال إلى Form2.",
+    demoType: "radiobutton",
+    tray: "⏱ timer1",
+    how: "ضع مجموعة الخيارات داخل GroupBox واستخدم if / else if لفحص خاصية Checked.",
+    benefit: "ضمان اختيار قيمة واحدة فقط من عدة خيارات متعارضة."
+  },
+  {
+    id: 9, ch: 6, name: "MenuStrip", ar: "شريط القوائم العلوي",
+    what: "شريط القوائم الثابت في أعلى النافذة (مثل File و Colors و Help) لتنظيم أوامر التطبيق.",
+    clarify: "كل عنصر داخل القائمة هو ToolStripMenuItem، والضغط المزدوج عليه يفتح حدث Click الخاص به.",
+    props: ["Items", "Text", "ShortcutKeys"],
+    events: ["Click"],
+    methods: ["Application.Exit()"],
+    designProps: { Name: "menuStrip1", Dock: "Top", Items: "Red, Blue, Green, Reset" },
+    codeLines: [
+      { txt: "private void blueToolStripMenuItem_Click(object sender, EventArgs e) {", spot: "wf9-blue", tag: "عنصر Blue في القائمة" },
+      { txt: "    this.BackColor = Color.LightBlue;", spot: "wf9-body", tag: "خلفية الفورم" },
+      { txt: "}" }
+    ],
+    codeExplain: "عند اختيار أي لون من القائمة العلوية يتنفذ حدث Click الخاص به ويغير خلفية الفورم.",
+    demoType: "menustrip",
+    tray: "▤ menuStrip1",
+    how: "اسحب MenuStrip على الفورم واكتب أسماء القوائم والأوامر مباشرة في المربعات العلوية.",
+    benefit: "تنظيم أوامر البرنامج الرئيسية بشكل احترافي وسهل الوصول."
+  },
+  {
+    id: 10, ch: 6, name: "ContextMenuStrip", ar: "قائمة الكليك يمين",
+    what: "قائمة مختصرة تظهر عند الضغط بالزر الأيمن للماوس (Right-Click) على عنصر معين لتغيير لونه أو تنفيذ أمر سريع.",
+    clarify: "خطوة مهمة لا تنساها: بعد إنشاء ContextMenuStrip1، اضغط على الزر المستهدف (مثلاً btnColorTarget) وحدد خاصيته ContextMenuStrip لتشير إلى ContextMenuStrip1.",
+    props: ["Items", "ContextMenuStrip"],
+    events: ["Click"],
+    methods: ["BackColor = Color.Red"],
+    designProps: { Name: "contextMenuStrip1", LinkedTo: "button1", Items: "Red, Green, Blue, Yellow" },
+    codeLines: [
+      { txt: "btnColorTarget.ContextMenuStrip = contextMenuStrip1;", spot: "wf10-tray", tag: "أداة ContextMenuStrip" },
+      { txt: "private void redToolStripMenuItem_Click(...) {", spot: "wf10-menu", tag: "القائمة المنبثقة" },
+      { txt: "    btnColorTarget.BackColor = Color.IndianRed;", spot: "wf10-btn", tag: "تغيير لون الزر" },
+      { txt: "}" }
+    ],
+    codeExplain: "بمجرد ربط القائمة بالزر، الضغط كليك يمين يفتح قائمة الألوان ويغير لون الزر فوراً.",
+    demoType: "contextmenu",
+    tray: "☰ contextMenuStrip1",
+    how: "أضف ContextMenuStrip، اكتب أوامرها، واربطها بخاصية ContextMenuStrip للعنصر المطلوب.",
+    benefit: "توفير اختصارات سريعة بالزر الأيمن للماوس على أي أداة."
+  },
+  {
+    id: 11, ch: 6, name: "ComboBox", ar: "القائمة المنسدلة",
+    what: "قائمة منسدلة للاختيار من بين عناصر متعددة في مساحة سطر واحد، مع دعم الإكمال التلقائي.",
+    clarify: "وضع DropDownList يمنع الكتابة الحرة ويجبر المستخدم على الاختيار من القائمة فقط، بينما AutoCompleteMode = SuggestAppend يكمل الكلمة أثناء الكتابة.",
+    props: ["Items", "Text", "AutoCompleteMode", "AutoCompleteSource", "DropDownStyle"],
+    events: ["SelectedIndexChanged"],
+    methods: ["Items.Add", "Items.Remove"],
+    designProps: { Name: "comboBox1", Text: "Choose a Color...", DropDownStyle: "DropDownList", AutoCompleteMode: "SuggestAppend" },
+    codeLines: [
+      { txt: 'comboBox1.Text = "Choose a Color...";', spot: "wf11-cmb", tag: "نص البداية" },
+      { txt: "private void comboBox1_SelectedIndexChanged(...) {", spot: "wf11-cmb", tag: "القائمة المنسدلة" },
+      { txt: '    if (comboBox1.Text == "Blue") this.BackColor = Color.LightBlue;', spot: "wf11-body", tag: "لون الخلفية" },
+      { txt: "}" }
+    ],
+    codeExplain: "حدث SelectedIndexChanged يعمل تلقائياً عند تغيير الاختيار فيغير لون الفورم مباشرة.",
+    demoType: "combobox",
+    tray: null,
+    how: "أضف العناصر من خاصية Items، واضبط DropDownStyle، واكتب الكود في SelectedIndexChanged.",
+    benefit: "عرض عشرات الخيارات في مساحة صغيرة مع دعم البحث السريع."
+  },
+  {
+    id: 12, ch: 7, name: "ComboBox (Add & Remove)", ar: "إضافة وحذف عناصر القائمة برمجياً",
+    what: "التحكم في عناصر القائمة أثناء تشغيل البرنامج عبر إضافة عناصر جديدة من TextBox وحذف العنصر المختار.",
+    clarify: "تحقق دائماً من أن مربع النص غير فارغ قبل الإضافة، وأن SelectedIndex != -1 قبل الحذف لتجنب الأخطاء.",
+    props: ["SelectedIndex", "SelectedItem", "Items"],
+    events: ["SelectedIndexChanged"],
+    methods: ["Items.Add", "Items.Remove"],
+    designProps: { Name: "comboBox1", ItemsCount: "3", Methods: "Add() / Remove()" },
+    codeLines: [
+      { txt: "comboBox1.Items.Add(txtNewItem.Text);", spot: "wf12-add", tag: "زر الإضافة" },
+      { txt: "comboBox1.Items.Remove(comboBox1.SelectedItem);", spot: "wf12-rem", tag: "زر الحذف" }
+    ],
+    codeExplain: "زر Add يضيف النص الجديد إلى القائمة وزر Remove يحذف العنصر المحدد حالياً.",
+    demoType: "combobox2",
+    tray: null,
+    how: "اربط زر الإضافة بـ Items.Add وزر الحذف بـ Items.Remove.",
+    benefit: "تحديث قوائم البرنامج ديناميكياً بناءً على مدخلات المستخدم."
+  },
+  {
+    id: 13, ch: 7, name: "ProgressBar", ar: "شريط التقدم",
+    what: "شريط يمتلئ تدريجياً لعرض نسبة اكتمال مهمة معينة خطوة بخطوة.",
+    clarify: "خصائص RightToLeft و RightToLeftLayout لو خليتهم true يتحرك الشريط من اليمين لليسار. ودالة PerformStep() تزوده بمقدار Step تلقائياً.",
+    props: ["Minimum", "Maximum", "Step", "Value", "Style", "RightToLeft", "RightToLeftLayout"],
+    events: ["Click"],
+    methods: ["PerformStep()"],
+    designProps: { Name: "progressBar1", Minimum: "0", Maximum: "100", Step: "15", Style: "Blocks" },
+    codeLines: [
+      { txt: "progressBar1.Minimum = 0; progressBar1.Maximum = 7;", spot: "wf13-pb", tag: "حدود الشريط (7 أيام)" },
+      { txt: "progressBar1.Step = 1;", spot: "wf13-counter", tag: "خطوة واحدة لكل يوم" },
+      { txt: "progressBar1.PerformStep();", spot: "wf13-btn", tag: "تنفيذ الخطوة" }
+    ],
+    codeExplain: "لأن أيام الأسبوع 7 أيام، نضبط Maximum = 7 و Step = 1، ومع كل ضغطة يضاف يوم للقائمة ويتقدم الشريط خطوة واحدة بـ PerformStep().",
+    demoType: "progressbar",
+    tray: null,
+    how: "اسحب ProgressBar واضبط Minimum و Maximum و Step، واستدعِ PerformStep() مع كل خطوة.",
+    benefit: "إعطاء مؤشر بصري واضح للمستخدم على تقدم العمليات الطويلة."
+  },
+  {
+    id: 14, ch: 7, name: "ToolTip", ar: "التلميح التوضيحي",
+    what: "رسالة إرشادية صغيرة تظهر تلقائياً عند وقوف الماوس على أي أداة لتوضيح وظيفتها.",
+    clarify: "أداة غير مرئية تنزل في الـ Tray أسفل الفورم. لضبط شكلها كبالونة مع أيقونة وعنوان استخدم IsBalloon = true و ToolTipIcon و ToolTipTitle.",
+    props: ["IsBalloon", "ToolTipIcon", "ToolTipTitle"],
+    events: ["Popup"],
+    methods: ["SetToolTip"],
+    designProps: { Name: "toolTip1", IsBalloon: "True", ToolTipIcon: "Info", ToolTipTitle: "Help:" },
+    codeLines: [
+      { txt: "toolTip1.IsBalloon = true;", spot: "wf14-tray", tag: "أداة ToolTip أسفل الفورم" },
+      { txt: 'toolTip1.ToolTipTitle = "Help:";', spot: "wf14-tip", tag: "عنوان البالونة" },
+      { txt: 'toolTip1.SetToolTip(btnSave, "Click to save data");', spot: "wf14-btn", tag: "الزر المستهدف" }
+    ],
+    codeExplain: "يربط رسالة مساعدة بزر الحفظ فتظهر في شكل بالونة عند الوقوف بالماوس عليه.",
+    demoType: "tooltip",
+    tray: "💬 toolTip1",
+    how: "اسحب ToolTip على الفورم واستدعِ SetToolTip في Form_Load أو اضبطها من Properties.",
+    benefit: "شرح وظائف الأزرار والأيقونات بدون ازدحام النصوص على الواجهة."
+  },
+  {
+    id: 15, ch: 7, name: "Panel", ar: "إطار تجميع العناصر",
+    what: "حاوية تجمع مجموعة من الأدوات معاً للتحكم فيها ككتلة واحدة (تعطيل، إخفاء، أو تحريك جماعي).",
+    clarify: "بسطر واحد panel1.Enabled = false; يتم تعطيل كل الأزرار والمربعات الموجودة داخل الـ Panel مرة واحدة، كما يدعم شريط التمرير التلقائي AutoScroll.",
+    props: ["Enabled", "Visible", "BorderStyle", "BackColor", "AutoScroll"],
+    events: ["Click"],
+    methods: ["panel1.Enabled = false"],
+    designProps: { Name: "panel1", Enabled: "True", BorderStyle: "FixedSingle", AutoScroll: "False" },
+    codeLines: [
+      { txt: "panel1.Enabled = chkEnablePanel.Checked;", spot: "wf15-panel", tag: "حاوية Panel" }
+    ],
+    codeExplain: "تغيير حالة Enabled للـ Panel يتحكم فوراً في تفعيل أو تعطيل كل العناصر بداخلها.",
+    demoType: "panel",
+    tray: null,
+    how: "اسحب Panel أولاً ثم اسحب بداخلها الأدوات التي تريد تجميعها.",
+    benefit: "التحكم الجماعي في مجموعات العناصر وتنظيم الواجهات الكبيرة."
+  },
+  {
+    id: 16, ch: 7, name: "GroupBox", ar: "إطار تجميع بعنوان",
+    what: "حاوية ذات إطار وعنوان واضح (Text)، وأهم وظيفة لها عزل مجموعات الـ RadioButton عن بعضها.",
+    clarify: "الفرق الجوهري بين GroupBox و Panel: الـ GroupBox له خاصية Text تظهر كعنوان على الإطار ولا يدعم AutoScroll، بينما الـ Panel بدون عنوان ويدعم AutoScroll.",
+    props: ["Text", "Enabled", "Visible", "ForeColor"],
+    events: ["Enter"],
+    methods: ['groupBox1.Text = "..."'],
+    designProps: { Name: "grpGender", Text: "Gender", Enabled: "True", ForeColor: "ControlText" },
+    codeLines: [
+      { txt: 'grpGender.Text = "Gender";', spot: "wf16-g1-title", tag: "عنوان المجموعة 1" },
+      { txt: 'grpPay.Text = "Payment";', spot: "wf16-g2-title", tag: "عنوان المجموعة 2" }
+    ],
+    codeExplain: "بفضل GroupBox يمكنك اختيار خيار من Gender وخيار آخر من Payment بشكل مستقل تماماً.",
+    demoType: "groupbox",
+    tray: null,
+    how: "اسحب GroupBox، اكتب عنوانها في Text، ثم ضع بداخلها أزرار RadioButton.",
+    benefit: "تنظيم الشاشة وفصل مجموعات الاختيارات الفردية."
+  },
+  {
+    id: 17, ch: 7, name: "TabControl", ar: "التبويبات المتعددة",
+    what: "أداة تقسم الفورم إلى عدة صفحات (TabPages) يمكنك التنقل بينها من الأعلى مثل المتصفح.",
+    clarify: "اضبط Dock = DockStyle.Fill ليمتلئ التبويب بكامل مساحة الفورم، ويمكنك إضافة أو حذف الصفحات من خاصية TabPages.",
+    props: ["Dock", "TabPages", "SelectedIndex"],
+    events: ["SelectedIndexChanged"],
+    methods: ["TabPages.Add"],
+    designProps: { Name: "tabControl1", Dock: "Fill", TabCount: "3", SelectedIndex: "0" },
+    codeLines: [
+      { txt: "tabControl1.Dock = DockStyle.Fill;", spot: "wf17-tabs", tag: "تمدد التبويبات" },
+      { txt: 'tabControl1.TabPages.Add("Reports");', spot: "wf17-tab-reports", tag: "تبويب Reports" }
+    ],
+    codeExplain: "يملأ الفورم بالكامل ويعرض صفحات متعددة (Books / Members / Reports) داخل نافذة واحدة.",
+    demoType: "tabcontrol",
+    tray: null,
+    how: "اسحب TabControl، اضبط Dock = Fill، وعدل الصفحات من خاصية TabPages.",
+    benefit: "جمع شاشات متعددة داخل نافذة واحدة منظمة."
+  },
+  {
+    id: 18, ch: 8, name: "OpenFileDialog", ar: "مربع حوار فتح الملفات",
+    what: "نافذة الويندوز الجاهزة لاختيار ملف من الجهاز مع تحديد الامتدادات المسموحة وقراءة مساره الكامل.",
+    clarify: "صيغة Filter تفصل الوصف عن الامتداد بعلامة | وبين الامتدادات بـ ; مثل \"Image Files | *.bmp; *.jpg\". ولازم تفحص DialogResult.OK عشان لو المستخدم ضغط Cancel ما يحصلش خطأ.",
+    props: ["Filter", "FileName", "Title", "InitialDirectory"],
+    events: ["FileOk"],
+    methods: ["ShowDialog()"],
+    designProps: { Name: "openFileDialog1", Filter: "PDF|*.pdf|Images|*.jpg", FileName: "(None)" },
+    codeLines: [
+      { txt: 'openFileDialog1.Filter = "PDF Files|*.pdf|Image Files|*.bmp;*.jpg";', spot: "wf18-tray", tag: "أداة OpenFileDialog" },
+      { txt: "if (openFileDialog1.ShowDialog() == DialogResult.OK)", spot: "wf18-btn", tag: "زر Browse" },
+      { txt: "    lblPath.Text = openFileDialog1.FileName;", spot: "wf18-lbl", tag: "عرض المسار" },
+      { txt: 'else lblPath.Text = "No file selected!";', spot: "wf18-cancel", tag: "زر الإلغاء" }
+    ],
+    codeExplain: "يعرض مسار الملف المختار عند الضغط على OK، ويعرض رسالة عدم الاختيار عند الضغط على Cancel.",
+    demoType: "openfile",
+    tray: "📂 openFileDialog1",
+    how: "اسحب OpenFileDialog (تنزل في الـ Tray)، اضبط Filter، واستدعِ ShowDialog() داخل if.",
+    benefit: "السماح للمستخدم باختيار الملفات من جهازه بأمان وسهولة."
+  },
+  {
+    id: 19, ch: 8, name: "SaveFileDialog", ar: "مربع حوار حفظ الملفات",
+    what: "نافذة الويندوز الجاهزة لاختيار مكان واسم الملف الجديد المراد حفظه على الجهاز.",
+    clarify: "تعمل بنفس أسلوب OpenFileDialog مع Filter و DialogResult.OK، وتستخدم FileName كمسار الحفظ في دالة Save().",
+    props: ["Filter", "FileName", "DefaultExt"],
+    events: ["FileOk"],
+    methods: ["ShowDialog()"],
+    designProps: { Name: "saveFileDialog1", Filter: "JPEG|*.jpg|BMP|*.bmp", DefaultExt: "jpg" },
+    codeLines: [
+      { txt: 'saveFileDialog1.Filter = "JPEG Image|*.jpg|Bitmap|*.bmp";', spot: "wf19-tray", tag: "أداة SaveFileDialog" },
+      { txt: "if (saveFileDialog1.ShowDialog() == DialogResult.OK)", spot: "wf19-btn", tag: "زر Save" },
+      { txt: "    this.BackgroundImage.Save(saveFileDialog1.FileName);", spot: "wf19-out", tag: "مسار الحفظ" }
+    ],
+    codeExplain: "بعد اختيار اسم الملف والضغط على Save، يحفظ صورة الخلفية في المسار الذي حدده المستخدم.",
+    demoType: "savefile",
+    tray: "💾 saveFileDialog1",
+    how: "اسحب SaveFileDialog، اضبط Filter، واحفظ الملف على المسار saveFileDialog1.FileName.",
+    benefit: "تمكين المستخدم من حفظ الصور أو الملفات في أي مجلد يختاره."
+  },
+  {
+    id: 20, ch: 8, name: "PictureBox", ar: "عارض الصور",
+    what: "إطار مخصص لعرض الصور داخل الفورم مع التحكم الكامل في الإطار وطريقة احتواء الصورة.",
+    clarify: "أهم قيم SizeMode: وضع Normal (بالحجم الأصلي)، StretchImage (يمط الصورة)، AutoSize (يكبر الإطار على قدها)، CenterImage (في المنتصف)، و Zoom (يحافظ على أبعاد الصورة بدون تشويه).",
+    props: ["BorderStyle", "Image", "SizeMode"],
+    events: ["Click"],
+    methods: ["Image.FromFile"],
+    designProps: { Name: "pictureBox1", BorderStyle: "Fixed3D", SizeMode: "Zoom" },
+    codeLines: [
+      { txt: "pictureBox1.BorderStyle = BorderStyle.Fixed3D;", spot: "wf20-box", tag: "شكل الإطار" },
+      { txt: "pictureBox1.SizeMode = PictureBoxSizeMode.Zoom;", spot: "wf20-zoom", tag: "زر وضع Zoom" },
+      { txt: "pictureBox1.Image = Image.FromFile(path);", spot: "wf20-svg", tag: "الصورة المعروضة" }
+    ],
+    codeExplain: "يعرض الصورة داخل إطار مجسم ويتيح التبديل بين Normal و Zoom و StretchImage.",
+    demoType: "picturebox",
+    tray: null,
+    how: "اسحب PictureBox واضبط SizeMode = Zoom، وحمل الصورة من Properties أو بـ Image.FromFile().",
+    benefit: "عرض الصور والشعارات بأبعاد متناسقة داخل الواجهة."
+  },
+  {
+    id: 21, ch: 8, name: "Files Read/Write (System.IO)", ar: "القراءة والكتابة في الملفات النصية",
+    what: "قراءة محتوى ملف نصي وعرضه في TextBox أو كتابة نص وحفظه على القرص الصلب عبر FileStream و StreamReader و StreamWriter.",
+    clarify: "قاعدة ذهبية: لا تنسَ أبداً إغلاق الـ Stream بعد الانتهاء بـ sr.Close(); fs.Close(); وإلا سيبقى الملف محجوزاً في الذاكرة وقد يسبب خطأ عند فتحه مرة أخرى.",
+    props: ["FileMode", "FileAccess"],
+    events: ["Click"],
+    methods: ["ReadToEnd()", "Write", "Close()"],
+    designProps: { Namespace: "System.IO", Stream: "FileStream", Reader: "StreamReader", Writer: "StreamWriter" },
+    codeLines: [
+      { txt: 'FileStream fs = new FileStream("note.txt", FileMode.Open, FileAccess.Read);', spot: "wf21-read", tag: "فتح الملف" },
+      { txt: "StreamReader sr = new StreamReader(fs);", spot: "wf21-txt", tag: "قارئ النص" },
+      { txt: "txtEditor.Text = sr.ReadToEnd();", spot: "wf21-txt", tag: "قراءة الكل" },
+      { txt: "sr.Close(); fs.Close();", spot: "wf21-status", tag: "إغلاق الـ Stream" }
+    ],
+    codeExplain: "يفتح الملف للقراءة، ينسخ محتواه بالكامل إلى TextBox باستخدام ReadToEnd()، ثم يغلق الـ Reader والـ FileStream.",
+    demoType: "fileio",
+    tray: null,
+    how: "أضف using System.IO; في أعلى الملف، ثم افتح FileStream مع Reader أو Writer ولا تنسَ Close().",
+    benefit: "حفظ واسترجاع البيانات النصية الدائمة على جهاز المستخدم."
+  }
+];
 
-    const state = {
-      chFilter: "all",
-      search: "",
-      qType: "all",
-      qCh: "all",
-      answered: {},
-      demo: {
-        timerHandle: null,
-        timerSec: 5,
-        rbTimerHandle: null,
-        pbVal: 20,
-        pbDays: ["Saturday", "Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
-        pbDayIdx: 0,
-        comboItems: ["Red", "Blue", "Green"],
-        fileText: "Hello IT202!\nSaved using System.IO StreamWriter."
-      }
-    };
+const QUIZ_QUESTIONS = [
+  { id: 1, set: 1, ch: 5, kind: "mcq", q: "Which Form property changes the title text displayed in the top window bar?", opts: ["Name", "Text", "Title", "Caption"], ans: 1, explain: "خاصية Text تغير العنوان الظاهر للمستخدم، أما Name فهو الاسم البرمجي داخل الكود." },
+  { id: 2, set: 1, ch: 5, kind: "design", q: "Look at this WinForm title bar where the Minimize, Maximize, and Close buttons disappeared. Which property was set to false?", designHtml: `<div class="winform-window" style="max-width:260px;"><div class="wf-win-bar"><span class="wf-win-title">Form1</span><span style="font-size:0.7rem;color:#E11D48;font-weight:700;">[Hidden]</span></div><div class="wf-body" style="min-height:46px;padding:8px;font-size:0.8rem;">Control buttons removed!</div></div>`, opts: ["MaximizeBox", "ControlBox", "ShowInTaskbar", "TopMost"], ans: 1, explain: "تعيين ControlBox = false يخفي أزرار التحكم التلاتة (الإغلاق والتكبير والتصغير) معاً." },
+  { id: 3, set: 1, ch: 5, kind: "tf", q: "True or False: In C# code, Form.Opacity accepts values from 0 to 100.", opts: ["True", "False"], ans: 1, explain: "خطأ (False) — في الكود تقبل قيماً من 0.0 إلى 1.0 فقط، بينما النسبة المئوية تكون في نافذة Properties." },
+  { id: 4, set: 1, ch: 5, kind: "fill", q: "Complete the line to convert txtNum1.Text into an integer:", code: "int n1 = ___(txtNum1.Text);", answerText: ["int.Parse", "Int32.Parse", "Convert.ToInt32", "System.Convert.ToInt32", "System.Int32.Parse"], placeholder: "اكتب الإجابة هنا...", explain: "نستخدم int.Parse(txtNum1.Text) لتحويل النص إلى رقم صحيح int." },
+  { id: 5, set: 1, ch: 5, kind: "mcq", q: "Which TextBox property turns typed characters into password dots (•••)?", opts: ["ReadOnly", "Multiline", "UseSystemPasswordChar", "PasswordMode"], ans: 2, explain: "خاصية UseSystemPasswordChar = true تخفي الحروف وتحولها إلى نقط لحماية كلمة المرور." },
+  { id: 6, set: 1, ch: 5, kind: "mcq", q: "What is the default event created when you double-click a Button in Visual Studio?", opts: ["MouseHover", "Load", "Click", "KeyPress"], ans: 2, explain: "الحدث الافتراضي للزر هو Click، ويُفتح تلقائياً عند الضغط المزدوج عليه." },
+  { id: 7, set: 1, ch: 5, kind: "tf", q: "True or False: A user can directly type text inside a Label control while the program is running.", opts: ["True", "False"], ans: 1, explain: "خطأ (False) — الـ Label للعرض فقط ولا يقبل الكتابة المباشرة من المستخدم، عكس TextBox." },
+  { id: 8, set: 1, ch: 5, kind: "mcq", q: "Which property centers the Form automatically in the middle of the screen on startup?", opts: ["WindowState = Center", "StartPosition = CenterScreen", "Location = Middle", "Dock = Center"], ans: 1, explain: "ضبط StartPosition = CenterScreen يجعل الفورم تفتح في منتصف الشاشة." },
+  { id: 9, set: 1, ch: 6, kind: "mcq", q: "To move from Form1 to Form2 without closing the entire app, which method should be called on Form1?", opts: ["this.Close()", "this.Hide()", "this.Dispose()", "Application.Exit()"], ans: 1, explain: "استخدام this.Hide() يخفي Form1 بدون إنهاء التطبيق، بينما Close() على الفورم الرئيسية يغلق البرنامج كله." },
+  { id: 10, set: 1, ch: 6, kind: "fill", q: "Complete the Timer Interval value to trigger every 3 seconds:", code: "timer1.Interval = ___;", answerText: ["3000", "3000ms", "3*1000"], placeholder: "اكتب الإجابة هنا...", explain: "كل ثانية = 1000 ملي ثانية، إذن 3 ثواني = 3000." },
+  { id: 11, set: 1, ch: 6, kind: "mcq", q: "What is the only event of the Timer control?", opts: ["Timer_Start", "Timer_Run", "Tick", "IntervalChanged"], ans: 2, explain: "الـ Timer له حدث واحد فقط هو Tick، ويتكرر كل مدة Interval." },
+  { id: 12, set: 1, ch: 6, kind: "tf", q: "True or False: If you omit timer1.Stop() inside timer1_Tick when opening Form2, the timer will keep opening Form2 repeatedly.", opts: ["True", "False"], ans: 0, explain: "صحيح (True) — لأن التايمر يكرر حدث Tick باستمرار حتى تستدعي timer1.Stop()." },
+  { id: 13, set: 1, ch: 6, kind: "mcq", q: "Which CheckBox property supports three states (Checked, Unchecked, Indeterminate)?", opts: ["Checked", "CheckState", "ThreeStateMode", "Status"], ans: 1, explain: "خاصية CheckState تدعم الحالات الثلاث، بينما Checked ترجع true أو false فقط." },
+  { id: 14, set: 1, ch: 6, kind: "design", q: "You want the user to pick ONE Gender AND ONE Payment method independently on the same Form. What control must wrap each group?", designHtml: `<div style="display:flex;gap:10px;direction:ltr;background:#F0F0F0;padding:8px;border:1px solid #999;"><fieldset style="border:1px solid #666;padding:4px 8px;margin:0;font-size:0.78rem;"><legend>Gender</legend>● Male ○ Female</fieldset><fieldset style="border:1px solid #666;padding:4px 8px;margin:0;font-size:0.78rem;"><legend>Payment</legend>● Cash ○ Card</fieldset></div>`, opts: ["Label", "GroupBox", "MenuStrip", "ToolTip"], ans: 1, explain: "الـ GroupBox (أو Panel) يعزل كل مجموعة RadioButton عن الأخرى ليمكن اختيار قيمة من كل مجموعة." },
+  { id: 15, set: 1, ch: 6, kind: "mcq", q: "How do you link a ContextMenuStrip to a specific Button?", opts: ["Set Button.MenuStrip", "Set Button.ContextMenuStrip", "Call Menu.Attach(Button)", "Set Form.TopMost"], ans: 1, explain: "من خصائص الزر نختار خاصية ContextMenuStrip ونربطها بالقائمة المطلوبة." },
+  { id: 21, set: 2, ch: 7, kind: "fill", q: "Complete the statement to add 'Green' to comboBox1 at runtime:", code: 'comboBox1.Items.___("Green");', answerText: ["Add", "Items.Add"], placeholder: "اكتب الإجابة هنا...", explain: "نستخدم comboBox1.Items.Add(\"Green\"); لإضافة عنصر جديد برمجياً." },
+  { id: 22, set: 2, ch: 7, kind: "mcq", q: "Which statement removes 'Blue' from comboBox1?", opts: ['comboBox1.Delete("Blue");', 'comboBox1.Items.Remove("Blue");', 'comboBox1.RemoveItem("Blue");', 'comboBox1.Clear("Blue");'], ans: 1, explain: "دالة Items.Remove(\"Blue\") تحذف العنصر المحدد من القائمة." },
+  { id: 23, set: 2, ch: 7, kind: "fill", q: "Complete the method name that advances a ProgressBar by its Step value:", code: "progressBar1.___();", answerText: ["PerformStep", "progressBar1.PerformStep"], placeholder: "اكتب الإجابة هنا...", explain: "دالة PerformStep() تحرك شريط التقدم بمقدار خاصية Step." },
+  { id: 24, set: 2, ch: 7, kind: "design", q: "To make this ProgressBar fill from Right to Left in an Arabic interface, which two properties must be set to true?", designHtml: `<div style="width:220px;height:20px;background:#E6E6E6;border:1px solid #999;display:flex;justify-content:flex-end;"><div style="width:65%;height:100%;background:#06B025;"></div></div>`, opts: ["RightToLeft & RightToLeftLayout", "Dock & Anchor", "Reverse & Mirror", "Style & Step"], ans: 0, explain: "تفعيل RightToLeft مع RightToLeftLayout يجعل الشريط يمتلئ من اليمين إلى اليسار." },
+  { id: 25, set: 2, ch: 7, kind: "mcq", q: "Which ToolTip property displays the hint inside a rounded speech balloon?", opts: ["ShowBalloon", "IsBalloon", "BalloonStyle", "ToolTipStyle"], ans: 1, explain: "خاصية IsBalloon = true تغير شكل الـ ToolTip من مستطيل عادي إلى بالونة." },
+  { id: 26, set: 2, ch: 7, kind: "fill", q: "Complete the method call to attach a hint to btnSave:", code: 'toolTip1.___(btnSave, "Click to save");', answerText: ["SetToolTip", "toolTip1.SetToolTip"], placeholder: "اكتب الإجابة هنا...", explain: "دالة SetToolTip(Control, \"text\") تربط نص التلميح بالعنصر." },
+  { id: 27, set: 2, ch: 7, kind: "tf", q: "True or False: Setting panel1.Enabled = false disables all Buttons and TextBoxes placed inside panel1.", opts: ["True", "False"], ans: 0, explain: "صحيح (True) — تعطيل أو إخفاء الـ Panel ينطبق تلقائياً على جميع الأدوات بداخله." },
+  { id: 28, set: 2, ch: 7, kind: "mcq", q: "Which property makes a TabControl expand to fill the entire Form automatically?", opts: ["Dock = DockStyle.Fill", "SizeMode = Zoom", "WindowState = Maximized", "AutoSize = true"], ans: 0, explain: "خاصية Dock = DockStyle.Fill تجعل التبويبات تملأ مساحة الفورم بالكامل." },
+  { id: 29, set: 2, ch: 8, kind: "mcq", q: "What is the correct Filter format to show only BMP and JPG files in OpenFileDialog?", opts: ["Image Files (*.bmp, *.jpg)", "Image Files | *.bmp; *.jpg", "*.bmp / *.jpg", "Images: bmp;jpg"], ans: 1, explain: "الفلتر يفصل الوصف عن الامتدادات بعلامة | وبين كل امتداد وآخر بفاصلة منقوطة ;." },
+  { id: 30, set: 2, ch: 8, kind: "fill", q: "Complete the condition to verify the user clicked OK in OpenFileDialog:", code: "if (openFileDialog1.ShowDialog() == DialogResult.___)", answerText: ["OK", "DialogResult.OK"], placeholder: "اكتب الإجابة هنا...", explain: "نفحص DialogResult.OK للتأكد من أن المستخدم اختار ملفاً ولم يضغط Cancel." },
+  { id: 31, set: 2, ch: 8, kind: "design", q: "You want an image inside PictureBox to fit cleanly WITHOUT stretching or distorting its proportions. Which SizeMode should you pick?", designHtml: `<div style="width:140px;height:70px;border:2px inset #888;background:#FFF;display:flex;align-items:center;justify-content:center;"><div style="width:82px;height:56px;background:#DBEAFE;border:1px solid #2563EB;display:flex;align-items:center;justify-content:center;font-size:0.74rem;font-weight:700;">Proportional</div></div>`, opts: ["StretchImage", "Normal", "Zoom", "AutoSize"], ans: 2, explain: "وضع Zoom يحافظ على نسبة الطول للعرض (Aspect Ratio) عكس StretchImage الذي يمط الصورة." },
+  { id: 32, set: 2, ch: 8, kind: "mcq", q: "Which method loads an image from a disk path into pictureBox1.Image?", opts: ["Image.Open(path)", "Image.FromFile(path)", "PictureBox.LoadPath(path)", "File.ReadImage(path)"], ans: 1, explain: "نستخدم Image.FromFile(path) لتحميل الصورة من مسارها." },
+  { id: 33, set: 2, ch: 8, kind: "mcq", q: "Which namespace must be imported to use FileStream, StreamReader, and StreamWriter?", opts: ["System.Files", "System.Data", "System.IO", "System.Drawing"], ans: 2, explain: "كلاسات التعامل مع الملفات موجودة داخل مكتبة using System.IO;." },
+  { id: 34, set: 2, ch: 8, kind: "fill", q: "Complete the StreamReader method that reads the entire text file at once:", code: "txtContent.Text = sr.___();", answerText: ["ReadToEnd", "sr.ReadToEnd"], placeholder: "اكتب الإجابة هنا...", explain: "دالة ReadToEnd() تقرأ كل النص الموجود في الملف دفعة واحدة." },
+  { id: 35, set: 2, ch: 8, kind: "tf", q: "True or False: Forgetting sr.Close() and fs.Close() after reading a file can leave the file locked in memory.", opts: ["True", "False"], ans: 0, explain: "صحيح (True) — إغلاق الـ StreamReader والـ FileStream ضروري لتحرير الملف من الذاكرة." }
+];
 
-    function showToast(msg) {
-      const t = document.getElementById("toast");
-      t.textContent = msg;
-      t.classList.add("show");
-      clearTimeout(t._timer);
-      t._timer = setTimeout(() => t.classList.remove("show"), 2200);
-    }
+const EXAMS = {
+  1: {
+    title: "الامتحان الشامل الأول (Chapters 5–8)",
+    questions: [
+      { id: 101, ch: 5, kind: "mcq", q: "Which Form property controls whether the window appears in the Windows taskbar at the bottom of the screen?", opts: ["TopMost", "ShowInTaskbar", "ControlBox", "WindowState"], ans: 1, explain: "خاصية ShowInTaskbar تتحكم في ظهور أو إخفاء أيقونة الفورم من شريط المهام (Taskbar)." },
+      { id: 102, ch: 5, kind: "mcq", q: "Which Form property determines whether a Form opens as Normal, Minimized, or Maximized?", opts: ["StartPosition", "FormBorderStyle", "WindowState", "Dock"], ans: 2, explain: "خاصية WindowState تحدد حالة حجم النافذة عند التشغيل (Normal أو Minimized أو Maximized)." },
+      { id: 103, ch: 5, kind: "tf", q: "True or False: Setting this.BackColor = Color.LightBlue inside Form1_Load changes the Form's background color as it opens.", opts: ["True", "False"], ans: 0, explain: "صحيح (True) — حدث Form_Load يُنفذ تلقائياً قبل عرض الفورم للمستخدم مباشرة." },
+      { id: 104, ch: 5, kind: "fill", q: "Complete the C# statement to change the text color of lblMsg to Red:", code: "lblMsg.___ = Color.Red;", answerText: ["ForeColor", "lblMsg.ForeColor"], placeholder: "اكتب الإجابة هنا...", explain: "خاصية ForeColor تغير لون الخط (النص)، أما BackColor فتغير لون الخلفية." },
+      { id: 105, ch: 5, kind: "design", q: "Look at this TextBox displaying several paragraphs with a vertical scrollbar. Which property must be set to true first to allow multiple lines?", designHtml: `<div style="width:210px;height:64px;background:#FFF;border:1px solid #7A7A7A;padding:5px 8px;font-size:0.76rem;text-align:left;direction:ltr;overflow-y:scroll;line-height:1.4;">Line 1: Welcome to IT202<br/>Line 2: C# WinForms<br/>Line 3: TextBox Notes</div>`, opts: ["WordWrap", "Multiline", "ReadOnly", "AutoSize"], ans: 1, explain: "تفعيل Multiline = true هو الشرط الأساسي لكتابة أكثر من سطر داخل الـ TextBox." },
+      { id: 106, ch: 6, kind: "mcq", q: "What is the key difference between f2.Show() and f2.ShowDialog() when opening a second Form?", opts: ["Show() closes Form1 automatically", "ShowDialog() blocks interacting with Form1 until Form2 closes", "ShowDialog() hides Form2 in the taskbar", "There is no difference between them"], ans: 1, explain: "دالة ShowDialog() تفتح الفورم الثانية كنافذة مستقلة (Modal) تمنع الرجوع للفورم الأولى حتى تُغلق." },
+      { id: 107, ch: 6, kind: "mcq", q: "Which Timer property controls whether the timer is currently active or paused?", opts: ["Running", "Active", "Enabled", "Visible"], ans: 2, explain: "خاصية Enabled = true تشغل التايمر، و Enabled = false توقفه مؤقتاً." },
+      { id: 108, ch: 6, kind: "fill", q: "Complete the method call that stops timer1 from firing further Tick events:", code: "timer1.___();", answerText: ["Stop", "timer1.Stop"], placeholder: "اكتب الإجابة هنا...", explain: "دالة timer1.Stop() توقف التايمر فوراً وتمنع تكرار حدث Tick." },
+      { id: 109, ch: 6, kind: "tf", q: "True or False: If two RadioButtons are placed directly on the same Form without a GroupBox, the user can select both at the same time.", opts: ["True", "False"], ans: 1, explain: "خطأ (False) — كل الـ RadioButtons الموجودة في نفس الحاوية تكون مجموعة واحدة لا يُختار منها إلا زر واحد فقط." },
+      { id: 110, ch: 6, kind: "mcq", q: "Which event fires automatically whenever a CheckBox changes between checked and unchecked?", opts: ["TextChanged", "CheckedChanged", "SelectedIndexChanged", "ValueChanged"], ans: 1, explain: "حدث CheckedChanged يعمل كلما تغيرت حالة الاختيار في CheckBox أو RadioButton." },
+      { id: 111, ch: 7, kind: "mcq", q: "Which ComboBox expression returns the total number of items currently stored in its list?", opts: ["comboBox1.Length", "comboBox1.Items.Count", "comboBox1.Count", "comboBox1.Size"], ans: 1, explain: "خاصية Items.Count ترجع العدد الإجمالي للعناصر الموجودة داخل الـ ComboBox." },
+      { id: 112, ch: 7, kind: "fill", q: "Complete the method name to delete the item at index 0 from comboBox1:", code: "comboBox1.Items.___(0);", answerText: ["RemoveAt", "Items.RemoveAt"], placeholder: "اكتب الإجابة هنا...", explain: "دالة Items.RemoveAt(index) تحذف العنصر حسب رقمه الترتيبي، عكس Remove التي تحذف بالقيمة." },
+      { id: 113, ch: 7, kind: "mcq", q: "Which ProgressBar property defines how much Value increases each time PerformStep() is called?", opts: ["Increment", "Step", "Interval", "Maximum"], ans: 1, explain: "خاصية Step تحدد مقدار الزيادة في كل مرة يتم فيها استدعاء PerformStep()." },
+      { id: 114, ch: 7, kind: "design", q: "Look at this TabControl with three tabs. Which property stores the collection of pages (TabPage) inside it?", designHtml: `<div style="width:230px;direction:ltr;font-family:'Segoe UI',sans-serif;font-size:0.75rem;"><div style="display:flex;gap:2px;"><span style="background:#FFF;border:1px solid #888;border-bottom:none;padding:3px 10px;font-weight:700;">Home</span><span style="background:#E2E8F0;border:1px solid #999;padding:3px 10px;">Profile</span><span style="background:#E2E8F0;border:1px solid #999;padding:3px 10px;">Settings</span></div><div style="background:#FFF;border:1px solid #888;padding:10px;text-align:left;">Active TabPage Content</div></div>`, opts: ["Items", "TabPages", "ControlsList", "Panels"], ans: 1, explain: "خاصية TabPages هي المجموعة التي تحتوي على جميع صفحات التبويبات داخل الـ TabControl." },
+      { id: 115, ch: 8, kind: "mcq", q: "Which OpenFileDialog property allows the user to pick multiple files at once?", opts: ["AllowMultiple", "Multiselect", "MultiFile", "SelectAll"], ans: 1, explain: "تفعيل Multiselect = true يسمح باختيار أكثر من ملف، وتقرأ المسارات من خاصية FileNames." },
+      { id: 116, ch: 8, kind: "tf", q: "True or False: SaveFileDialog automatically writes and saves the file to disk as soon as the user clicks Save, without needing any C# saving code.", opts: ["True", "False"], ans: 1, explain: "خطأ (False) — الـ SaveFileDialog يحدد المسار والاسم فقط في FileName، ولازم تكتب كود الحفظ بنفسك." },
+      { id: 117, ch: 8, kind: "fill", q: "Complete the method name to save the image displayed in pictureBox1 to a file path:", code: "pictureBox1.Image.___(saveFileDialog1.FileName);", answerText: ["Save", "Image.Save"], placeholder: "اكتب الإجابة هنا...", explain: "دالة Image.Save(path) تحفظ الصورة الموجودة في الـ PictureBox على المسار المختار." },
+      { id: 118, ch: 8, kind: "mcq", q: "Which FileAccess value opens a FileStream strictly for writing data to a file?", opts: ["FileAccess.Output", "FileAccess.Write", "FileAccess.Save", "FileAccess.Modify"], ans: 1, explain: "FileAccess.Write يفتح الـ FileStream للكتابة فقط، و FileAccess.Read للقراءة فقط." },
+      { id: 16, ch: 6, kind: "mcq", q: "Which ComboBox DropDownStyle prevents typing custom text and forces choosing from the list only?", opts: ["Simple", "DropDown", "DropDownList", "ReadOnly"], ans: 2, explain: "وضع DropDownList يمنع الكتابة الحرة ويجبر المستخدم على الاختيار من القائمة فقط." },
+      { id: 17, ch: 6, kind: "fill", q: "Write the event name that fires when the user picks a different item in a ComboBox:", code: "private void comboBox1____(object sender, EventArgs e)", answerText: ["SelectedIndexChanged", "comboBox1_SelectedIndexChanged"], placeholder: "اكتب الإجابة هنا...", explain: "الحدث الافتراضي للـ ComboBox هو SelectedIndexChanged." },
+      { id: 18, ch: 6, kind: "tf", q: "True or False: MenuStrip items use the Click event (ToolStripMenuItem_Click) to run code.", opts: ["True", "False"], ans: 0, explain: "صحيح (True) — كل عنصر في MenuStrip أو ContextMenuStrip ينفذ كوده عبر حدث Click." },
+      { id: 19, ch: 5, kind: "mcq", q: "Which Button property controls whether the button looks flat, popup, or standard?", opts: ["BorderStyle", "FlatStyle", "ButtonMode", "Appearance"], ans: 1, explain: "خاصية FlatStyle تتحكم في شكل الزر (Flat, Popup, Standard, System)." },
+      { id: 20, ch: 6, kind: "mcq", q: "Which AutoCompleteMode both shows a dropdown suggestion list AND appends matching text while typing?", opts: ["Suggest", "Append", "SuggestAppend", "AutoFill"], ans: 2, explain: "SuggestAppend يجمع بين إظهار القائمة المقترحة وإكمال النص تلقائياً." },
+      { id: 36, ch: 8, kind: "mcq", q: "Which FileMode adds new text to the end of an existing file without erasing its previous content?", opts: ["FileMode.Create", "FileMode.Truncate", "FileMode.Append", "FileMode.CreateNew"], ans: 2, explain: "FileMode.Append يضيف البيانات الجديدة في نهاية الملف مع الإبقاء على المحتوى القديم." },
+      { id: 42, ch: 7, kind: "mcq", q: "Which ComboBox property returns the zero-based position of the currently selected item (-1 if nothing is selected)?", opts: ["SelectedItem", "SelectedIndex", "Text", "Items.Count"], ans: 1, explain: "خاصية SelectedIndex ترجع رقم ترتيب العنصر المختار بدءاً من 0، وترجع -1 لو مفيش حاجة متعلمة." },
+      { id: 43, ch: 7, kind: "tf", q: "True or False: Calling comboBox1.Items.Clear() deletes all items from the ComboBox at once.", opts: ["True", "False"], ans: 0, explain: "صحيح (True) — دالة Items.Clear() تمسح كل العناصر الموجودة داخل القائمة دفعة واحدة." },
+      { id: 44, ch: 7, kind: "mcq", q: "What is the default Maximum value of a ProgressBar when first dragged onto a Form?", opts: ["10", "50", "100", "1000"], ans: 2, explain: "القيمة الافتراضية لـ Minimum هي 0 ولـ Maximum هي 100." },
+      { id: 45, ch: 7, kind: "mcq", q: "Which ProgressBar Style displays a continuously scrolling green block when the exact duration is unknown?", opts: ["Blocks", "Continuous", "Marquee", "Infinite"], ans: 2, explain: "وضع Marquee يعرض حركة مستمرة بدون نسبة محددة، مناسب لعمليات التحميل غير معروفة المدة." },
+      { id: 137, ch: 6, kind: "mcq", q: "Which CheckBox property must be set to true so clicking it cycles through Checked, Unchecked, and Indeterminate?", opts: ["CheckState", "ThreeState", "AllowIndeterminate", "MultiState"], ans: 1, explain: "تفعيل ThreeState = true يسمح للمستخدم بالتبديل بين الحالات الثلاث عند الضغط على الـ CheckBox." },
+      { id: 138, ch: 8, kind: "tf", q: "True or False: Setting OpenFileDialog.Title changes the text shown in the top title bar of the file chooser dialog.", opts: ["True", "False"], ans: 0, explain: "صحيح (True) — خاصية Title تحدد العنوان الظاهر أعلى نافذة اختيار الملفات." }
+    ]
+  },
+  2: {
+    title: "الامتحان الشامل الثاني (Chapters 5–8)",
+    questions: [
+      { id: 119, ch: 5, kind: "mcq", q: "Which TextBox property limits the maximum number of characters a user is allowed to type?", opts: ["CharacterLimit", "MaxLength", "TextSize", "MaxChars"], ans: 1, explain: "خاصية MaxLength تحدد الحد الأقصى لعدد الحروف المسموح بكتابتها داخل الـ TextBox." },
+      { id: 120, ch: 5, kind: "fill", q: "Write the default event name that fires every time the user types or edits text inside textBox1:", code: "private void textBox1____(object sender, EventArgs e)", answerText: ["TextChanged", "textBox1_TextChanged"], placeholder: "اكتب الإجابة هنا...", explain: "الحدث الافتراضي للـ TextBox هو TextChanged، ويعمل مع أي تغيير في النص." },
+      { id: 121, ch: 5, kind: "tf", q: "True or False: Setting Label.AutoSize = false lets you manually resize the Label's width and height on the Form.", opts: ["True", "False"], ans: 0, explain: "صحيح (True) — عندما يكون AutoSize = true يتغير حجم الـ Label تلقائياً حسب طول النص ولا يمكنك تعديل حجمه يدوياً." },
+      { id: 122, ch: 5, kind: "design", q: "Look at this grayed-out Submit button that ignores user clicks. Which property was set to false?", designHtml: `<div style="padding:10px;background:#F0F0F0;border:1px solid #CCC;display:inline-block;"><button type="button" disabled style="padding:5px 16px;font-family:'Segoe UI',sans-serif;font-size:0.82rem;opacity:0.5;cursor:not-allowed;">Submit Order</button></div>`, opts: ["Visible", "Enabled", "ReadOnly", "Locked"], ans: 1, explain: "خاصية Enabled = false تعطل الزر وتجعله باهتاً غير قابل للضغط مع بقائه ظاهراً على الشاشة." },
+      { id: 123, ch: 6, kind: "mcq", q: "Which method completely shuts down the entire Windows Forms application even if hidden forms remain open?", opts: ["this.Hide()", "Form.Stop()", "Application.Exit()", "Environment.Hide()"], ans: 2, explain: "دالة Application.Exit() تغلق كل الفورمات المفتوحة والمخفية وتنهي البرنامج بالكامل." },
+      { id: 124, ch: 6, kind: "mcq", q: "Which Form property changes the window frame style (e.g., FixedSingle or None) to prevent the user from resizing it?", opts: ["FlatStyle", "FormBorderStyle", "WindowStyle", "SizeMode"], ans: 1, explain: "خاصية FormBorderStyle تتحكم في شكل حدود الفورم وإمكانية تغيير حجمها." },
+      { id: 125, ch: 6, kind: "fill", q: "Complete the method call that starts timer1 running:", code: "timer1.___();", answerText: ["Start", "timer1.Start"], placeholder: "اكتب الإجابة هنا...", explain: "دالة timer1.Start() تبدأ تشغيل التايمر (وتكافئ تعيين timer1.Enabled = true)." },
+      { id: 126, ch: 6, kind: "mcq", q: "Which AutoCompleteSource option makes a ComboBox suggest matches directly from its own Items list?", opts: ["CustomSource", "ListItems", "AllUrl", "FileSystem"], ans: 1, explain: "تعيين AutoCompleteSource = ListItems يجعل الإكمال التلقائي يقرأ من عناصر القائمة نفسها." },
+      { id: 127, ch: 6, kind: "tf", q: "True or False: A ContextMenuStrip automatically docks as a permanent top menu bar at the top edge of the Form.", opts: ["True", "False"], ans: 1, explain: "خطأ (False) — الـ MenuStrip هو شريط القوائم العلوي، أما ContextMenuStrip فهي قائمة تظهر عند الضغط كليك يمين." },
+      { id: 128, ch: 7, kind: "mcq", q: "Which ProgressBar property holds the current progress level between Minimum and Maximum?", opts: ["Step", "Progress", "Value", "Position"], ans: 2, explain: "خاصية Value تخزن القيمة الحالية للتقدم داخل شريط الـ ProgressBar." },
+      { id: 129, ch: 7, kind: "mcq", q: "What is the main difference between GroupBox and Panel as container controls?", opts: ["Panel cannot contain RadioButtons", "GroupBox has a visible title caption, while Panel has no title and supports AutoScroll", "GroupBox cannot be hidden", "Panel only holds one control"], ans: 1, explain: "الـ GroupBox يظهر بإطار وعنوان نصي (Text)، بينما الـ Panel بدون عنوان ويدعم أشرطة التمرير عبر AutoScroll." },
+      { id: 130, ch: 7, kind: "fill", q: "Complete the ToolTip property that displays a bold heading at the top of the tooltip popup:", code: 'toolTip1.___ = "Quick Tip";', answerText: ["ToolTipTitle", "toolTip1.ToolTipTitle"], placeholder: "اكتب الإجابة هنا...", explain: "خاصية ToolTipTitle تضيف عنواناً بارزاً أعلى نص التلميح." },
+      { id: 131, ch: 7, kind: "design", q: "In this TabControl, the second tab (Settings) is currently active. What is the value of tabControl1.SelectedIndex?", designHtml: `<div style="width:230px;direction:ltr;font-family:'Segoe UI',sans-serif;font-size:0.75rem;"><div style="display:flex;gap:2px;"><span style="background:#E2E8F0;border:1px solid #999;padding:3px 10px;">General</span><span style="background:#FFF;border:1px solid #2563EB;border-bottom:none;padding:3px 10px;font-weight:700;color:#2563EB;">Settings</span><span style="background:#E2E8F0;border:1px solid #999;padding:3px 10px;">About</span></div><div style="background:#FFF;border:1px solid #2563EB;padding:10px;text-align:left;">Settings Tab Active</div></div>`, opts: ["0", "1", "2", "3"], ans: 1, explain: "الترقيم في SelectedIndex يبدأ من صفر (0 للأول، 1 للثاني، 2 للثالث)." },
+      { id: 132, ch: 7, kind: "tf", q: "True or False: Calling progressBar1.Increment(10) increases the ProgressBar's current Value by 10.", opts: ["True", "False"], ans: 0, explain: "صحيح (True) — دالة Increment(n) تزيد قيمة الـ ProgressBar بالمقدار الممرر لها مباشرة." },
+      { id: 133, ch: 8, kind: "mcq", q: "Which PictureBox SizeMode automatically resizes the PictureBox itself to match the image's exact width and height?", opts: ["Zoom", "StretchImage", "AutoSize", "CenterImage"], ans: 2, explain: "وضع AutoSize يغيّر حجم أداة الـ PictureBox نفسها لتطابق الأبعاد الأصلية للصورة." },
+      { id: 134, ch: 8, kind: "mcq", q: "Which StreamReader method reads only a single line of text from a file on each call?", opts: ["ReadToEnd()", "ReadLine()", "ReadChar()", "GetLine()"], ans: 1, explain: "دالة ReadLine() تقرأ سطراً واحداً فقط في كل مرة، بينما ReadToEnd() تقرأ الملف كله." },
+      { id: 135, ch: 8, kind: "fill", q: "Complete the FileMode option that opens an existing file for reading (and throws an error if it does not exist):", code: "FileStream fs = new FileStream(path, FileMode.___, FileAccess.Read);", answerText: ["Open", "FileMode.Open"], placeholder: "اكتب الإجابة هنا...", explain: "FileMode.Open يفتح ملفاً موجوداً بالفعل فقط." },
+      { id: 136, ch: 8, kind: "tf", q: "True or False: Opening a FileStream with FileMode.Create overwrites the file if a file with the same name already exists.", opts: ["True", "False"], ans: 0, explain: "صحيح (True) — FileMode.Create ينشئ ملفاً جديداً ويمسح محتوى الملف القديم لو كان موجوداً بنفس الاسم." },
+      { id: 37, ch: 5, kind: "mcq", q: "Which Form property makes a window stay always on top of all other windows?", opts: ["StartPosition", "TopMost", "ShowInTaskbar", "WindowState"], ans: 1, explain: "خاصية TopMost = true تجعل الفورم تظل فوق كل النوافذ الأخرى دائماً." },
+      { id: 38, ch: 5, kind: "fill", q: "Complete the C# statement to display the integer variable sum inside lblResult:", code: "lblResult.Text = sum.___();", answerText: ["ToString", "Convert.ToString"], placeholder: "اكتب الإجابة هنا...", explain: "دالة ToString() تحول الرقم إلى نص ليتم عرضه داخل خاصية Text الخاصة بالـ Label." },
+      { id: 39, ch: 5, kind: "tf", q: "True or False: Setting TextBox.ReadOnly = true allows the user to copy the text but prevents editing it.", opts: ["True", "False"], ans: 0, explain: "صحيح (True) — خاصية ReadOnly تمنع التعديل لكنها تتيح للمستخدم تحديد ونسخ النص عادي." },
+      { id: 40, ch: 6, kind: "mcq", q: "Which MenuStrip feature lets the user trigger a menu item using a keyboard combination like Ctrl+S?", opts: ["Text", "ShortcutKeys", "CheckOnClick", "ToolTipText"], ans: 1, explain: "خاصية ShortcutKeys تربط عنصر القائمة باختصار لوحة مفاتيح مثل Ctrl+S أو Ctrl+O." },
+      { id: 41, ch: 6, kind: "design", q: "A Timer is added to Form1 with Interval = 500 and Enabled = true. How many times will the Tick event fire in 2 seconds?", designHtml: `<div style="display:inline-flex;align-items:center;gap:8px;padding:6px 12px;background:#FFF;border:1.5px solid #2563EB;border-radius:4px;font-family:'JetBrains Mono',monospace;font-size:0.78rem;direction:ltr;"><span>⏱ timer1</span><span style="color:#059669;font-weight:700;">Interval = 500 ms</span></div>`, opts: ["2 times", "4 times", "5 times", "500 times"], ans: 1, explain: "كل 500 ملي ثانية = نصف ثانية، إذن في ثانيتين (2000ms) يتكرر حدث Tick عدد 4 مرات." },
+      { id: 46, ch: 7, kind: "fill", q: "Complete the property name that sets the delay (in ms) before a ToolTip appears:", code: "toolTip1.___ = 500;", answerText: ["InitialDelay", "toolTip1.InitialDelay"], placeholder: "اكتب الإجابة هنا...", explain: "خاصية InitialDelay تحدد مدة الانتظار بالملي ثانية قبل ظهور التلميح عند الوقوف بالماوس." },
+      { id: 47, ch: 7, kind: "mcq", q: "Which Panel property automatically shows scrollbars when inner controls exceed the Panel's visible size?", opts: ["AutoSize", "AutoScroll", "Dock", "BorderStyle"], ans: 1, explain: "تفعيل AutoScroll = true يظهر أشرطة التمرير تلقائياً لو العناصر جوه الـ Panel أكبر من مساحته." },
+      { id: 48, ch: 8, kind: "mcq", q: "Which OpenFileDialog property returns the full path of the single file selected by the user?", opts: ["FilePath", "FileName", "SelectedFile", "FullPath"], ans: 1, explain: "خاصية FileName ترجع المسار الكامل للملف المختار مثل C:\\Images\\pic.jpg." },
+      { id: 49, ch: 8, kind: "design", q: "Look at this SaveFileDialog setup. Which property sets the folder that opens first when ShowDialog() is called?", designHtml: `<div style="background:#FFF;border:1px solid #94A3B8;padding:6px 10px;border-radius:3px;font-family:'JetBrains Mono',monospace;font-size:0.76rem;direction:ltr;">📁 C:\Users\Student\Documents</div>`, opts: ["Filter", "InitialDirectory", "FileName", "DefaultExt"], ans: 1, explain: "خاصية InitialDirectory تحدد المجلد الافتراضي الذي تفتح عليه نافذة اختيار أو حفظ الملف." },
+      { id: 50, ch: 8, kind: "fill", q: "Complete the StreamWriter method that writes a line of text followed by a newline:", code: 'sw.___("Hello IT202");', answerText: ["WriteLine", "sw.WriteLine"], placeholder: "اكتب الإجابة هنا...", explain: "دالة WriteLine() تكتب النص وتنزل سطراً جديداً داخل الملف." },
+      { id: 139, ch: 5, kind: "mcq", q: "Which Button property hides the button completely from the Form while keeping it in memory?", opts: ["Enabled = false", "Visible = false", "Opacity = 0", "HideBox = true"], ans: 1, explain: "تعيين Visible = false يخفي الزر تماماً عن المستخدم، ويمكن إظهاره مرة أخرى بـ Visible = true." },
+      { id: 140, ch: 7, kind: "mcq", q: "Which ComboBox property returns the actual object/value of the item currently selected by the user?", opts: ["SelectedIndex", "SelectedItem", "Items.Count", "DropDownStyle"], ans: 1, explain: "خاصية SelectedItem ترجع العنصر المختار نفسه، بينما SelectedIndex ترجع رقمه الترتيبي." }
+    ]
+  }
+};
 
-    function copyCode(id) {
-      const tool = TOOLS.find(x => x.id === id);
-      if (!tool) return;
-      const raw = tool.codeLines.map(l => l.txt).join("\n");
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(raw).then(() => showToast("تم نسخ الكود بنجاح")).catch(() => fallbackCopy(raw));
-      } else {
-        fallbackCopy(raw);
-      }
-    }
+const state = {
+  chFilter: "all",
+  search: "",
+  qSet: "1",
+  qKind: "all",
+  answered: {},
+  fillDrafts: {},
+  selectedExamId: 1,
+  examUseTimer: true,
+  examMins: 25,
+  examRunning: false,
+  examSubmitted: false,
+  examTimerHandle: null,
+  examSecondsLeft: 1500,
+  examAnswers: {},
+  demo: {
+    timerHandle: null,
+    timerSec: 5,
+    rbTimerHandle: null,
+    pbDays: ["Saturday", "Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+    pbDayIdx: 0,
+    comboItems: ["Red", "Blue", "Green"],
+    fileText: "Hello IT202!\nSaved using System.IO StreamWriter."
+  }
+};
 
-    function fallbackCopy(text) {
-      const ta = document.createElement("textarea");
-      ta.value = text;
-      document.body.appendChild(ta);
-      ta.select();
-      try {
-        document.execCommand("copy");
-        showToast("تم نسخ الكود بنجاح");
-      } catch (e) {
-        showToast("تعذر النسخ التلقائي");
-      }
-      document.body.removeChild(ta);
-    }
+function showToast(msg) {
+  const t = document.getElementById("toast");
+  t.textContent = msg;
+  t.classList.add("show");
+  clearTimeout(t._timer);
+  t._timer = setTimeout(() => t.classList.remove("show"), 2200);
+}
 
-    function escapeHtml(str) {
-      return str.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
-    }
+function escapeHtml(str) {
+  return String(str)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
+}
 
-    function buildWinFormBody(t) {
-      switch (t.demoType) {
-        case "form":
-          return {
-            title: "Form1",
-            titleId: "wf1-title",
-            capsId: "wf1-caps",
-            bodyId: "wf1-body",
-            body: `
-              <div style="font-size:0.84rem;color:#333;text-align:center;">اضغط على الزرار أو جرب إخفاء الـ ControlBox</div>
-              <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center;">
-                <button type="button" class="wf-ctrl-btn" data-demo="f1-click">Form1_Click<span class="design-badge">this</span></button>
-                <button type="button" class="wf-ctrl-btn" data-demo="f1-ctrlbox">Toggle ControlBox</button>
-              </div>
-            `,
-            status: "مثال سلايد 54 & 56: تغيير خصائص الفورم"
-          };
-        case "button":
-          return {
-            title: "Color Changer (Slide 75)",
-            titleId: "wf2-title",
-            bodyId: "wf2-body",
-            body: `
-              <div style="font-size:0.82rem;color:#222;">اختر لون خلفية الفورم:</div>
-              <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center;">
-                <button type="button" class="wf-ctrl-btn" data-demo="btn-col" data-col="#FCA5A5" data-name="Red Theme">Red<span class="design-badge">btnRed</span></button>
-                <button type="button" class="wf-ctrl-btn" data-demo="btn-col" data-col="#93C5FD" data-name="Blue Theme">Blue<span class="design-badge">btnBlue</span></button>
-                <button type="button" class="wf-ctrl-btn" data-demo="btn-col" data-col="#86EFAC" data-name="Green Theme">Green<span class="design-badge">btnGreen</span></button>
-              </div>
-            `,
-            status: "تطبيق Check Your Knowledge (سلايد 75)"
-          };
-        case "label":
-          return {
-            title: "Mini Word (Slide 90)",
-            body: `
-              <div id="wf3-lbl" style="font-size:1rem;padding:8px 14px;background:#FFF;border:1px solid #CCC;">Visual Programming (C#)<span class="design-badge">lblPreview</span></div>
-              <div style="display:flex;gap:6px;flex-wrap:wrap;justify-content:center;">
-                <button type="button" class="wf-ctrl-btn" data-demo="lbl-bold"><strong>B</strong> Bold</button>
-                <button type="button" class="wf-ctrl-btn" data-demo="lbl-italic"><em>I</em> Italic</button>
-                <button type="button" class="wf-ctrl-btn" data-demo="lbl-blue">Blue</button>
-                <button type="button" class="wf-ctrl-btn" data-demo="lbl-reset">Reset</button>
-              </div>
-            `,
-            status: "تطبيق Mini Word لتنسيق Label"
-          };
-        case "textbox":
-          return {
-            title: "Calculator (Slide 87–89)",
-            body: `
-              <div style="display:flex;gap:6px;align-items:center;direction:ltr;">
-                <input type="number" id="wf4-n1" class="wf-ctrl-input" value="12" style="width:68px;" aria-label="الرقم الأول" />
-                <input type="number" id="wf4-n2" class="wf-ctrl-input" value="4" style="width:68px;" aria-label="الرقم الثاني" />
-                <span id="wf4-res" style="padding:4px 10px;background:#DBEAFE;border:1px solid #0078D7;font-weight:700;min-width:54px;text-align:center;">= 16</span>
-              </div>
-              <div style="display:flex;gap:5px;flex-wrap:wrap;justify-content:center;direction:ltr;">
-                <button type="button" class="wf-ctrl-btn" data-demo="calc" data-op="+">+</button>
-                <button type="button" class="wf-ctrl-btn" data-demo="calc" data-op="-">-</button>
-                <button type="button" class="wf-ctrl-btn" data-demo="calc" data-op="*">×</button>
-                <button type="button" class="wf-ctrl-btn" data-demo="calc" data-op="/">÷</button>
-                <button type="button" id="wf4-reset" class="wf-ctrl-btn" data-demo="calc" data-op="reset">RESET</button>
-              </div>
-            `,
-            status: "تطبيق Calculator + RESET (Assignment 1)"
-          };
-        case "nav":
-          return {
-            title: "Form1",
-            titleId: "wf5-title",
-            winId: "wf5-win",
-            bodyId: "wf5-body",
-            body: `
-              <div id="wf5-lbl" style="font-weight:700;font-size:0.95rem;">الشاشة الحالية: Form1</div>
-              <button type="button" id="wf5-btn" class="wf-ctrl-btn" data-demo="nav-switch">Go to Form2 (Hide &amp; Show)<span class="design-badge">btnNext</span></button>
-            `,
-            status: "التنقل بين Form1 و Form2"
-          };
-        case "timer":
-          return {
-            title: "Splash Screen Timer (Slide 16)",
-            body: `
-              <div id="wf6-count" class="ltr" style="font-size:1.35rem;font-weight:700;color:#0078D7;">Moving in: 5s</div>
-              <div style="display:flex;gap:8px;">
-                <button type="button" class="wf-ctrl-btn" data-demo="t-start">timer1.Start()</button>
-                <button type="button" class="wf-ctrl-btn" data-demo="t-stop">timer1.Stop()</button>
-              </div>
-            `,
-            trayId: "wf6-tray",
-            status: "مثال الانتقال التلقائي بعد 5 ثواني"
-          };
-        case "checkbox":
-          return {
-            title: "CheckBox Demo",
-            body: `
-              <div id="wf7-preview" style="font-size:0.95rem;padding:6px 12px;background:#FFF;border:1px solid #CCC;">Sample Text</div>
-              <div style="display:flex;gap:14px;direction:ltr;">
-                <label id="wf7-chk1" style="cursor:pointer;"><input type="checkbox" id="wf7-c1" /> Bold<span class="design-badge">chkBold</span></label>
-                <label id="wf7-chk2" style="cursor:pointer;"><input type="checkbox" id="wf7-c2" /> Red Color<span class="design-badge">chkRed</span></label>
-              </div>
-            `,
-            status: "اختيار متعدد في نفس الوقت"
-          };
-        case "radiobutton":
-          return {
-            title: "Check Your Knowledge (Slide 31)",
-            body: `
-              <div style="display:flex;gap:14px;direction:ltr;">
-                <label id="wf8-rb1" style="cursor:pointer;"><input type="radio" name="wf8-r" value="1" checked /> 1 second</label>
-                <label id="wf8-rb3" style="cursor:pointer;"><input type="radio" name="wf8-r" value="3" /> 3 seconds</label>
-              </div>
-              <button type="button" id="wf8-go" class="wf-ctrl-btn" data-demo="rb-go">Start Timer → Form2</button>
-              <div id="wf8-msg" style="font-size:0.8rem;color:#059669;font-weight:700;">اختر المدة واضغط Start</div>
-            `,
-            status: "تمرين سلايد 31: RadioButton + Timer"
-          };
-        case "menustrip":
-          return {
-            title: "MenuStrip App (Slide 43)",
-            bodyId: "wf9-body",
-            body: `
-              <div id="wf9-bar" style="position:absolute;top:0;left:0;right:0;background:#F8F9FA;border-bottom:1px solid #CCC;display:flex;gap:2px;padding:2px 6px;direction:ltr;">
-                <button type="button" class="wf-ctrl-btn" style="padding:2px 8px;border:none;background:transparent;" data-demo="ms-col" data-col="#FCA5A5">Red</button>
-                <button type="button" class="wf-ctrl-btn" style="padding:2px 8px;border:none;background:transparent;" data-demo="ms-col" data-col="#93C5FD">Blue</button>
-                <button type="button" class="wf-ctrl-btn" style="padding:2px 8px;border:none;background:transparent;" data-demo="ms-col" data-col="#86EFAC">Green</button>
-                <button type="button" class="wf-ctrl-btn" style="padding:2px 8px;border:none;background:transparent;" data-demo="ms-col" data-col="#F0F0F0">Reset</button>
-              </div>
-              <div style="margin-top:22px;font-size:0.84rem;color:#333;">اضغط على عناصر القائمة العلوية لتغيير لون الفورم</div>
-            `,
-            status: "شريط القوائم العلوي MenuStrip"
-          };
-        case "contextmenu":
-          return {
-            title: "ContextMenuStrip (Slide 52)",
-            body: `
-              <button type="button" id="wf10-btn" class="wf-ctrl-btn" data-demo="ctx-open">button1 (اضغط كليك يمين أو عادي)<span class="design-badge">button1</span></button>
-              <div id="wf10-menu" style="display:none;background:#FFF;border:1px solid #666;box-shadow:3px 3px 8px rgba(0,0,0,0.2);padding:3px;direction:ltr;min-width:130px;">
-                <button type="button" class="wf-ctrl-btn" style="display:block;width:100%;text-align:left;border:none;background:#FFF;" data-demo="ctx-col" data-col="#EF4444">Red</button>
-                <button type="button" class="wf-ctrl-btn" style="display:block;width:100%;text-align:left;border:none;background:#FFF;" data-demo="ctx-col" data-col="#22C55E">Green</button>
-                <button type="button" class="wf-ctrl-btn" style="display:block;width:100%;text-align:left;border:none;background:#FFF;" data-demo="ctx-col" data-col="#3B82F6">Blue</button>
-                <button type="button" class="wf-ctrl-btn" style="display:block;width:100%;text-align:left;border:none;background:#FFF;" data-demo="ctx-col" data-col="#FACC15">Yellow</button>
-              </div>
-            `,
-            status: "تمرين سلايد 52–57: قائمة الكليك يمين"
-          };
-        case "combobox":
-          return {
-            title: "Choose a Color (Slide 70)",
-            bodyId: "wf11-body",
-            body: `
-              <select id="wf11-cmb" class="wf-ctrl-select" style="width:82%;direction:ltr;">
-                <option value="#F0F0F0">Choose a Color...</option>
-                <option value="#FCA5A5">Red</option>
-                <option value="#93C5FD">Blue</option>
-                <option value="#86EFAC">Green</option>
-                <option value="#FDE047">Yellow</option>
-              </select>
-              <div style="font-size:0.8rem;color:#333;">SelectedIndexChanged يغير لون الفورم فوراً</div>
-            `,
-            status: "مثال سلايد 66–70: ComboBox Colors"
-          };
-        case "combobox2":
-          return {
-            title: "ComboBox Add/Remove (Ch07)",
-            body: `
-              <select id="wf12-cmb" class="wf-ctrl-select" style="width:82%;direction:ltr;">
-                ${state.demo.comboItems.map(x => `<option value="${x}">${x}</option>`).join("")}
-              </select>
-              <div style="display:flex;gap:6px;direction:ltr;">
-                <input type="text" id="wf12-inp" class="wf-ctrl-input" placeholder="New item..." style="width:115px;" />
-                <button type="button" id="wf12-add" class="wf-ctrl-btn" data-demo="c12-add">Add</button>
-                <button type="button" id="wf12-rem" class="wf-ctrl-btn" data-demo="c12-rem">Remove</button>
-              </div>
-            `,
-            status: "إضافة وحذف عناصر القائمة برمجياً"
-          };
-        case "progressbar":
-          return {
-            title: "Days & ProgressBar (Slide 34)",
-            body: `
-              <div id="wf13-pb" style="width:86%;height:20px;background:#E6E6E6;border:1px solid #BCBCBC;overflow:hidden;direction:ltr;">
-                <div id="wf13-fill" style="width:0%;height:100%;background:var(--wf-green);transition:width 0.25s ease;"></div>
-              </div>
-              <div style="display:flex;gap:8px;align-items:center;direction:ltr;">
-                <select id="wf13-cmb" class="wf-ctrl-select" style="width:130px;"><option>Days...</option></select>
-                <button type="button" id="wf13-btn" class="wf-ctrl-btn" data-demo="pb-add">Add Day + Step</button>
-              </div>
-            `,
-            status: "تمرين سلايد 34: إضافة أيام الأسبوع + PerformStep()"
-          };
-        case "tooltip":
-          return {
-            title: "ToolTip Balloon (Slide 33)",
-            body: `
-              <div id="wf14-tip" style="display:none;background:#FFFFE1;border:1px solid #767676;border-radius:6px;padding:6px 10px;font-size:0.78rem;box-shadow:2px 2px 6px rgba(0,0,0,0.18);direction:ltr;">
-                <strong>ℹ️ Help:</strong> Click to save your changes
-              </div>
-              <button type="button" id="wf14-btn" class="wf-ctrl-btn" data-demo="tip-btn">Hover / Click Save<span class="design-badge">btnSave</span></button>
-            `,
-            trayId: "wf14-tray",
-            status: "بالونة ToolTip مع أيقونة وعنوان"
-          };
-        case "panel":
-          return {
-            title: "Panel Container",
-            body: `
-              <div id="wf15-panel" style="border:1px solid #888;padding:10px 14px;background:#FFF;display:flex;gap:8px;align-items:center;">
-                <button type="button" id="wf15-b1" class="wf-ctrl-btn">Save</button>
-                <button type="button" id="wf15-b2" class="wf-ctrl-btn">Edit</button>
-                <input type="text" id="wf15-t1" class="wf-ctrl-input" value="Data" style="width:70px;" aria-label="حقل تجريبي" />
-              </div>
-              <label style="font-size:0.82rem;cursor:pointer;direction:ltr;"><input type="checkbox" id="wf15-chk" checked /> panel1.Enabled</label>
-            `,
-            status: "التحكم الجماعي في عناصر الـ Panel"
-          };
-        case "groupbox":
-          return {
-            title: "GroupBox Separation",
-            body: `
-              <div style="display:flex;gap:10px;width:100%;justify-content:center;direction:ltr;">
-                <fieldset id="wf16-g1" style="border:1px solid #999;padding:6px 10px;margin:0;">
-                  <legend style="font-size:0.76rem;color:#0046D5;">Gender</legend>
-                  <label style="display:block;font-size:0.8rem;"><input type="radio" name="g16" checked /> Male</label>
-                  <label style="display:block;font-size:0.8rem;"><input type="radio" name="g16" /> Female</label>
-                </fieldset>
-                <fieldset id="wf16-g2" style="border:1px solid #999;padding:6px 10px;margin:0;">
-                  <legend style="font-size:0.76rem;color:#0046D5;">Payment</legend>
-                  <label style="display:block;font-size:0.8rem;"><input type="radio" name="p16" checked /> Cash</label>
-                  <label style="display:block;font-size:0.8rem;"><input type="radio" name="p16" /> Card</label>
-                </fieldset>
-              </div>
-            `,
-            status: "فصل مجموعات RadioButton داخل GroupBox"
-          };
-        case "tabcontrol":
-          return {
-            title: "TabControl (Dock = Fill)",
-            body: `
-              <div id="wf17-tabs" style="width:100%;direction:ltr;">
-                <div style="display:flex;gap:2px;border-bottom:1px solid #888;">
-                  <button type="button" class="wf-ctrl-btn" style="border-bottom:none;background:#FFF;" data-demo="tc-tab" data-idx="0">Books</button>
-                  <button type="button" class="wf-ctrl-btn" style="border-bottom:none;" data-demo="tc-tab" data-idx="1">Members</button>
-                  <button type="button" class="wf-ctrl-btn" style="border-bottom:none;" data-demo="tc-tab" data-idx="2">Reports</button>
-                </div>
-                <div id="wf17-pane" style="background:#FFF;border:1px solid #888;border-top:none;padding:14px;font-size:0.84rem;direction:rtl;">
-                  صفحة 1: إدارة الكتب (إضافة / تعديل / بحث)
-                </div>
-              </div>
-            `,
-            status: "التنقل بين TabPages داخل نفس النافذة"
-          };
-        case "openfile":
-          return {
-            title: "OpenFileDialog (Slide 9–13)",
-            body: `
-              <div style="display:flex;gap:8px;direction:ltr;">
-                <button type="button" id="wf18-btn" class="wf-ctrl-btn" data-demo="ofd-ok">Browse (OK)</button>
-                <button type="button" class="wf-ctrl-btn" data-demo="ofd-cancel">Browse (Cancel)</button>
-              </div>
-              <div id="wf18-lbl" class="ltr" style="font-size:0.78rem;padding:6px 10px;background:#FFF;border:1px solid #CCC;width:92%;text-align:center;">Waiting for Browse...</div>
-            `,
-            trayId: "wf18-tray",
-            status: "تجربة حالتي DialogResult.OK و Cancel"
-          };
-        case "savefile":
-          return {
-            title: "SaveFileDialog (Slide 18)",
-            body: `
-              <button type="button" id="wf19-btn" class="wf-ctrl-btn" data-demo="sfd-save">Save Background Image...</button>
-              <div id="wf19-out" class="ltr" style="font-size:0.78rem;color:#059669;font-weight:700;text-align:center;">Filter: JPEG (*.jpg) | BMP (*.bmp)</div>
-            `,
-            trayId: "wf19-tray",
-            status: "حفظ الملف على مسار saveFileDialog1.FileName"
-          };
-        case "picturebox":
-          return {
-            title: "ImageViewer (Slide 30)",
-            body: `
-              <div id="wf20-box" style="width:156px;height:82px;border:2px inset #999;background:#FFF;display:flex;align-items:center;justify-content:center;overflow:hidden;">
-                <svg id="wf20-svg" width="84" height="52" viewBox="0 0 84 52" style="transition:transform 0.25s ease;">
-                  <rect width="84" height="52" fill="#DBEAFE"></rect>
-                  <circle cx="22" cy="17" r="7" fill="#F59E0B"></circle>
-                  <polygon points="4,50 32,22 52,40 66,28 82,50" fill="#059669"></polygon>
-                </svg>
-              </div>
-              <div id="wf20-modes" style="display:flex;gap:5px;direction:ltr;">
-                <button type="button" class="wf-ctrl-btn" data-demo="pb-mode" data-m="Normal">Normal</button>
-                <button type="button" class="wf-ctrl-btn" data-demo="pb-mode" data-m="Zoom">Zoom</button>
-                <button type="button" class="wf-ctrl-btn" data-demo="pb-mode" data-m="StretchImage">Stretch</button>
-              </div>
-            `,
-            status: "تطبيق ImageViewer وتجربة SizeMode"
-          };
-        case "fileio":
-          return {
-            title: "File Read/Write (Slide 35)",
-            body: `
-              <textarea id="wf21-txt" class="wf-ctrl-input" rows="2" style="width:92%;resize:none;" aria-label="محتوى الملف النصي">${state.demo.fileText}</textarea>
-              <div style="display:flex;gap:6px;direction:ltr;">
-                <button type="button" class="wf-ctrl-btn" data-demo="io-w">Write (Save)</button>
-                <button type="button" class="wf-ctrl-btn" data-demo="io-clear">Clear Box</button>
-                <button type="button" id="wf21-read" class="wf-ctrl-btn" data-demo="io-r">ReadToEnd()</button>
-              </div>
-              <div id="wf21-status" class="ltr" style="font-size:0.75rem;color:#059669;font-weight:700;">sr.Close(); fs.Close(); ✓</div>
-            `,
-            status: "القراءة والكتابة عبر FileStream"
-          };
-        default:
-          return { title: t.name, body: "Preview", status: "" };
-      }
-    }
+function copyCode(id) {
+  const tool = TOOLS.find(x => x.id === id);
+  if (!tool) return;
+  const raw = tool.codeLines.map(l => l.txt).join("\n");
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(raw).then(() => showToast("تم نسخ الكود بنجاح")).catch(() => fallbackCopy(raw));
+  } else {
+    fallbackCopy(raw);
+  }
+}
 
-    function renderTools() {
-      const container = document.getElementById("toolsContainer");
-      const q = state.search.trim().toLowerCase();
-      const filtered = TOOLS.filter(t => {
-        const chOk = state.chFilter === "all" || t.ch === Number(state.chFilter);
-        if (!chOk) return false;
-        if (!q) return true;
-        const hay = `${t.name} ${t.ar} ${t.what} ${t.clarify} ${t.props.join(" ")} ${t.events.join(" ")} ${t.methods.join(" ")}`.toLowerCase();
-        return hay.includes(q);
-      });
+function fallbackCopy(text) {
+  const ta = document.createElement("textarea");
+  ta.value = text;
+  document.body.appendChild(ta);
+  ta.select();
+  try {
+    document.execCommand("copy");
+    showToast("تم نسخ الكود بنجاح");
+  } catch (e) {
+    showToast("تعذر النسخ التلقائي");
+  }
+  document.body.removeChild(ta);
+}
 
-      if (!filtered.length) {
-        container.innerHTML = `<div class="tool-card" style="padding:28px;text-align:center;">لا توجد نتائج مطابقة. جرب البحث بـ <code class="ltr">Timer</code> أو <code class="ltr">Zoom</code> أو <code class="ltr">Filter</code>.</div>`;
-        return;
-      }
+function lookupGlossary(term) {
+  if (GLOSSARY[term]) return GLOSSARY[term];
+  const base = term.split("(")[0].trim();
+  return GLOSSARY[base] || "خاصية أو دالة أساسية للتحكم في سلوك الأداة داخل WinForms.";
+}
 
-      let html = "";
-      let currentCh = null;
-
-      filtered.forEach(t => {
-        if (t.ch !== currentCh) {
-          currentCh = t.ch;
-          html += `
-            <div class="chapter-banner ch-${currentCh}">
-              <h2>${CHAPTER_NAMES[currentCh]}</h2>
-              <span class="chapter-pill">CHAPTER 0${currentCh}</span>
-            </div>
-          `;
-        }
-
-        const wf = buildWinFormBody(t);
-        html += `
-          <article class="tool-card ch-${t.ch}" data-tool-id="${t.id}">
-            <div class="tool-header">
-              <div class="tool-title-wrap">
-                <span class="tool-num">${String(t.id).padStart(2, "0")}</span>
-                <div>
-                  <h3 class="tool-name">${t.name}</h3>
-                  <div class="tool-ar-name">${t.ar}</div>
-                </div>
-              </div>
-              <span class="chapter-tag">Chapter ${t.ch}</span>
-            </div>
-
-            <div class="tool-content">
-              <div class="explain-grid">
-                <div class="explain-box">
-                  <h4>💡 بتعمل إيه باختصار؟</h4>
-                  <p>${t.what}</p>
-                </div>
-                <div class="explain-box clarify">
-                  <h4>⚠️ حتة مهمة / توضيح من السلايدات</h4>
-                  <p>${t.clarify}</p>
-                </div>
-              </div>
-
-              <div class="specs-wrap">
-                <div class="spec-row">
-                  <span class="spec-label prop">Properties</span>
-                  ${t.props.map(p => `<span class="token-chip">${p}</span>`).join("")}
-                </div>
-                <div class="spec-row">
-                  <span class="spec-label ev">Events</span>
-                  ${t.events.map(e => `<span class="token-chip">${e}</span>`).join("")}
-                </div>
-                <div class="spec-row">
-                  <span class="spec-label fn">Methods</span>
-                  ${t.methods.map(m => `<span class="token-chip">${m}</span>`).join("")}
-                </div>
-              </div>
-
-              <div class="studio-split">
-                <div class="code-panel">
-                  <div class="panel-bar">
-                    <span class="vs-file-tab"><span class="vs-cs-dot"></span>Form1.cs — C# Code</span>
-                    <button type="button" class="copy-btn" data-copy-id="${t.id}">نسخ الكود</button>
-                  </div>
-                  <div class="code-lines">
-                    ${t.codeLines.map((line, i) => `
-                      <div class="code-line ${line.spot ? "mapped" : ""}" ${line.spot ? `data-spot="${line.spot}"` : ""}>
-                        <span class="ln">${i + 1}</span>
-                        <span>${escapeHtml(line.txt)}</span>
-                        ${line.tag ? `<span class="line-tag">${line.tag}</span>` : ""}
-                      </div>
-                    `).join("")}
-                  </div>
-                  <div class="code-explain"><strong>الكود ده بيعمل إيه؟</strong> ${t.codeExplain}</div>
-                </div>
-
-                <div class="vs-designer-shell" id="vs-shell-${t.id}">
-                  <div class="vs-top-chrome">
-                    <span>Form1.cs [WinForms]</span>
-                    <div class="mode-switch">
-                      <button type="button" class="mode-btn active" data-mode="run" data-shell="${t.id}">▶ Run</button>
-                      <button type="button" class="mode-btn" data-mode="design" data-shell="${t.id}">❖ Design</button>
-                    </div>
-                  </div>
-                  <div class="vs-stage">
-                    <div class="winform-window" ${wf.winId ? `id="${wf.winId}"` : ""}>
-                      <div class="wf-win-bar">
-                        <div class="wf-win-title" ${wf.titleId ? `id="${wf.titleId}"` : ""}>
-                          <span class="wf-app-icon"><i></i><i></i><i></i><i></i></span>
-                          <span>${wf.title}</span>
-                        </div>
-                        <div class="wf-caption-btns" ${wf.capsId ? `id="${wf.capsId}"` : ""}>
-                          <span class="wf-cap">—</span>
-                          <span class="wf-cap">□</span>
-                          <span class="wf-cap x">×</span>
-                        </div>
-                      </div>
-                      <div class="wf-body" ${wf.bodyId ? `id="${wf.bodyId}"` : ""}>
-                        ${wf.body}
-                      </div>
-                    </div>
-                    ${t.tray ? `<div class="vs-tray" ${wf.trayId ? `id="${wf.trayId}"` : ""}><span class="tray-chip">${t.tray}</span><span style="color:#64748B;">Component Tray</span></div>` : ""}
-                  </div>
-                  <div class="wf-status-bar">
-                    <span>${wf.status}</span>
-                    <span class="wf-pill">WinForms UI</span>
-                  </div>
-                </div>
-              </div>
-
-              <div class="tool-takeaway">
-                <div>
-                  <strong>🛠️ أعملها إزاي في Visual Studio؟</strong>
-                  <span>${t.how}</span>
-                </div>
-                <div>
-                  <strong>🎯 بتفيدني في إيه؟</strong>
-                  <span>${t.benefit}</span>
-                </div>
-              </div>
-            </div>
-          </article>
-        `;
-      });
-
-      container.innerHTML = html;
-      attachAllInteractions();
-    }
-
-    function attachAllInteractions() {
-
-      document.querySelectorAll("[data-copy-id]").forEach(btn => {
-        btn.addEventListener("click", () => copyCode(Number(btn.dataset.copyId)));
-      });
-
-      document.querySelectorAll(".mode-btn").forEach(btn => {
-        btn.addEventListener("click", () => {
-          const shell = document.getElementById(`vs-shell-${btn.dataset.shell}`);
-          if (!shell) return;
-          shell.querySelectorAll(".mode-btn").forEach(b => b.classList.remove("active"));
-          btn.classList.add("active");
-          shell.classList.toggle("design-mode", btn.dataset.mode === "design");
-        });
-      });
-
-      document.querySelectorAll(".code-line.mapped").forEach(line => {
-        const targetId = line.dataset.spot;
-        const toggleSpot = (on) => {
-          line.classList.toggle("active-line", on);
-          const el = document.getElementById(targetId);
-          if (el) el.classList.toggle("spot-highlight", on);
-        };
-        line.addEventListener("mouseenter", () => toggleSpot(true));
-        line.addEventListener("mouseleave", () => toggleSpot(false));
-        line.addEventListener("click", () => {
-          const el = document.getElementById(targetId);
-          if (el) {
-            el.classList.add("spot-highlight");
-            setTimeout(() => el.classList.remove("spot-highlight"), 1400);
-          }
-        });
-      });
-
-      const f1Click = document.querySelector('[data-demo="f1-click"]');
-      if (f1Click) {
-        f1Click.addEventListener("click", () => {
-          document.getElementById("wf1-body").style.background = "#BAE6FD";
-          document.getElementById("wf1-title").querySelector("span:last-child").textContent = "Welcome to IT202";
-        });
-      }
-      const f1Ctrl = document.querySelector('[data-demo="f1-ctrlbox"]');
-      if (f1Ctrl) {
-        f1Ctrl.addEventListener("click", () => {
-          const caps = document.getElementById("wf1-caps");
-          caps.style.visibility = caps.style.visibility === "hidden" ? "visible" : "hidden";
-        });
-      }
-
-      document.querySelectorAll('[data-demo="btn-col"]').forEach(b => {
-        b.addEventListener("click", () => {
-          document.getElementById("wf2-body").style.background = b.dataset.col;
-          document.getElementById("wf2-title").querySelector("span:last-child").textContent = b.dataset.name;
-        });
-      });
-
-      const lbl3 = document.getElementById("wf3-lbl");
-      if (lbl3) {
-        document.querySelector('[data-demo="lbl-bold"]').addEventListener("click", () => { lbl3.style.fontWeight = lbl3.style.fontWeight === "700" ? "400" : "700"; });
-        document.querySelector('[data-demo="lbl-italic"]').addEventListener("click", () => { lbl3.style.fontStyle = lbl3.style.fontStyle === "italic" ? "normal" : "italic"; });
-        document.querySelector('[data-demo="lbl-blue"]').addEventListener("click", () => { lbl3.style.color = "#1D4ED8"; });
-        document.querySelector('[data-demo="lbl-reset"]').addEventListener("click", () => { lbl3.style.fontWeight = "400"; lbl3.style.fontStyle = "normal"; lbl3.style.color = "#000"; });
-      }
-
-      document.querySelectorAll('[data-demo="calc"]').forEach(btn => {
-        btn.addEventListener("click", () => {
-          const op = btn.dataset.op;
-          const n1El = document.getElementById("wf4-n1");
-          const n2El = document.getElementById("wf4-n2");
-          const resEl = document.getElementById("wf4-res");
-          if (op === "reset") { n1El.value = ""; n2El.value = ""; resEl.textContent = "= 0"; return; }
-          const a = parseFloat(n1El.value || "0");
-          const b = parseFloat(n2El.value || "0");
-          let r = 0;
-          if (op === "+") r = a + b;
-          else if (op === "-") r = a - b;
-          else if (op === "*") r = a * b;
-          else if (op === "/") r = b !== 0 ? +(a / b).toFixed(2) : "Err";
-          resEl.textContent = "= " + r;
-        });
-      });
-
-      const navBtn = document.querySelector('[data-demo="nav-switch"]');
-      if (navBtn) {
-        navBtn.addEventListener("click", () => {
-          const tEl = document.getElementById("wf5-title").querySelector("span:last-child");
-          const lbl = document.getElementById("wf5-lbl");
-          const body = document.getElementById("wf5-body");
-          const isF2 = tEl.textContent === "Form2";
-          tEl.textContent = isF2 ? "Form1" : "Form2";
-          lbl.textContent = isF2 ? "الشاشة الحالية: Form1" : "الشاشة الحالية: Form2 (Form1 Hidden)";
-          body.style.background = isF2 ? "#F0F0F0" : "#D1FAE5";
-          navBtn.textContent = isF2 ? "Go to Form2 (Hide & Show)" : "Back to Form1";
-        });
-      }
-
-      const tStart = document.querySelector('[data-demo="t-start"]');
-      const tStop = document.querySelector('[data-demo="t-stop"]');
-      if (tStart && tStop) {
-        tStart.addEventListener("click", () => {
-          clearInterval(state.demo.timerHandle);
-          state.demo.timerSec = 5;
-          const el = document.getElementById("wf6-count");
-          el.textContent = "Moving in: 5s";
-          state.demo.timerHandle = setInterval(() => {
-            state.demo.timerSec -= 1;
-            if (state.demo.timerSec <= 0) {
-              clearInterval(state.demo.timerHandle);
-              el.textContent = "Opened Form2! (timer1.Stop())";
-            } else {
-              el.textContent = `Moving in: ${state.demo.timerSec}s`;
-            }
-          }, 1000);
-        });
-        tStop.addEventListener("click", () => {
-          clearInterval(state.demo.timerHandle);
-          document.getElementById("wf6-count").textContent = "Timer Stopped";
-        });
-      }
-
-      const c1 = document.getElementById("wf7-c1");
-      const c2 = document.getElementById("wf7-c2");
-      if (c1 && c2) {
-        const upd = () => {
-          const p = document.getElementById("wf7-preview");
-          p.style.fontWeight = c1.checked ? "700" : "400";
-          p.style.color = c2.checked ? "#DC2626" : "#000";
-        };
-        c1.addEventListener("change", upd);
-        c2.addEventListener("change", upd);
-      }
-
-      const rbGo = document.querySelector('[data-demo="rb-go"]');
-      if (rbGo) {
-        rbGo.addEventListener("click", () => {
-          clearTimeout(state.demo.rbTimerHandle);
-          const sel = document.querySelector('input[name="wf8-r"]:checked').value;
-          const msg = document.getElementById("wf8-msg");
-          msg.textContent = `انتظار ${sel} ثانية (Interval = ${Number(sel) * 1000}ms)...`;
-          state.demo.rbTimerHandle = setTimeout(() => {
-            msg.textContent = `تم الانتقال إلى Form2 بعد ${sel} ثانية ✓`;
-          }, Number(sel) * 1000);
-        });
-      }
-
-      document.querySelectorAll('[data-demo="ms-col"]').forEach(b => {
-        b.addEventListener("click", () => {
-          document.getElementById("wf9-body").style.background = b.dataset.col;
-        });
-      });
-
-      const ctxBtn = document.querySelector('[data-demo="ctx-open"]');
-      const ctxMenu = document.getElementById("wf10-menu");
-      if (ctxBtn && ctxMenu) {
-        const openM = (e) => { e.preventDefault(); ctxMenu.style.display = ctxMenu.style.display === "none" ? "block" : "none"; };
-        ctxBtn.addEventListener("contextmenu", openM);
-        ctxBtn.addEventListener("click", openM);
-        document.querySelectorAll('[data-demo="ctx-col"]').forEach(c => {
-          c.addEventListener("click", () => {
-            ctxBtn.style.background = c.dataset.col;
-            ctxBtn.style.color = c.dataset.col === "#FACC15" ? "#000" : "#FFF";
-            ctxMenu.style.display = "none";
-          });
-        });
-      }
-
-      const cmb11 = document.getElementById("wf11-cmb");
-      if (cmb11) {
-        cmb11.addEventListener("change", () => {
-          document.getElementById("wf11-body").style.background = cmb11.value;
-        });
-      }
-
-      const c12Add = document.querySelector('[data-demo="c12-add"]');
-      const c12Rem = document.querySelector('[data-demo="c12-rem"]');
-      if (c12Add && c12Rem) {
-        c12Add.addEventListener("click", () => {
-          const inp = document.getElementById("wf12-inp");
-          const sel = document.getElementById("wf12-cmb");
-          const v = inp.value.trim();
-          if (!v) { showToast("اكتب اسم العنصر الأول"); return; }
-          const o = document.createElement("option");
-          o.value = v; o.textContent = v;
-          sel.appendChild(o); sel.value = v; inp.value = "";
-        });
-        c12Rem.addEventListener("click", () => {
-          const sel = document.getElementById("wf12-cmb");
-          if (sel.selectedIndex >= 0) sel.remove(sel.selectedIndex);
-        });
-      }
-
-      const pbAdd = document.querySelector('[data-demo="pb-add"]');
-      if (pbAdd) {
-        pbAdd.addEventListener("click", () => {
-          const cmb = document.getElementById("wf13-cmb");
-          const fill = document.getElementById("wf13-fill");
-          if (state.demo.pbDayIdx >= state.demo.pbDays.length) {
-            state.demo.pbDayIdx = 0;
-            cmb.innerHTML = "<option>Days...</option>";
-            fill.style.width = "0%";
-            return;
-          }
-          const day = state.demo.pbDays[state.demo.pbDayIdx++];
-          const opt = document.createElement("option");
-          opt.textContent = day; cmb.appendChild(opt); cmb.value = day;
-          fill.style.width = Math.round((state.demo.pbDayIdx / state.demo.pbDays.length) * 100) + "%";
-        });
-      }
-
-      const tipBtn = document.querySelector('[data-demo="tip-btn"]');
-      const tipEl = document.getElementById("wf14-tip");
-      if (tipBtn && tipEl) {
-        tipBtn.addEventListener("mouseenter", () => { tipEl.style.display = "block"; });
-        tipBtn.addEventListener("mouseleave", () => { tipEl.style.display = "none"; });
-        tipBtn.addEventListener("click", () => { tipEl.style.display = tipEl.style.display === "none" ? "block" : "none"; });
-      }
-
-      const pChk = document.getElementById("wf15-chk");
-      if (pChk) {
-        pChk.addEventListener("change", () => {
-          const en = pChk.checked;
-          ["wf15-b1", "wf15-b2", "wf15-t1"].forEach(id => { document.getElementById(id).disabled = !en; });
-          document.getElementById("wf15-panel").style.opacity = en ? "1" : "0.45";
-        });
-      }
-
-      const tcTexts = [
-        "صفحة 1: إدارة الكتب (إضافة / تعديل / بحث)",
-        "صفحة 2: بيانات الطلاب والمستعيرين",
-        "صفحة 3: تقارير الكتب المتأخرة والغرامات"
-      ];
-      document.querySelectorAll('[data-demo="tc-tab"]').forEach(b => {
-        b.addEventListener("click", () => {
-          document.querySelectorAll('[data-demo="tc-tab"]').forEach(x => { x.style.background = "#E1E1E1"; });
-          b.style.background = "#FFFFFF";
-          document.getElementById("wf17-pane").textContent = tcTexts[Number(b.dataset.idx)];
-        });
-      });
-
-      const ofdOk = document.querySelector('[data-demo="ofd-ok"]');
-      const ofdCancel = document.querySelector('[data-demo="ofd-cancel"]');
-      if (ofdOk && ofdCancel) {
-        ofdOk.addEventListener("click", () => { document.getElementById("wf18-lbl").textContent = "C:\\Projects\\IT202\\Lecture_Notes.pdf"; });
-        ofdCancel.addEventListener("click", () => { document.getElementById("wf18-lbl").textContent = "No file selected!"; });
-      }
-
-      const sfdBtn = document.querySelector('[data-demo="sfd-save"]');
-      if (sfdBtn) {
-        sfdBtn.addEventListener("click", () => { document.getElementById("wf19-out").textContent = "Saved -> C:\\Projects\\IT202\\form_bg.jpg ✓"; });
-      }
-
-      document.querySelectorAll('[data-demo="pb-mode"]').forEach(b => {
-        b.addEventListener("click", () => {
-          const svg = document.getElementById("wf20-svg");
-          if (b.dataset.m === "Normal") svg.style.transform = "scale(0.85)";
-          else if (b.dataset.m === "Zoom") svg.style.transform = "scale(1.35)";
-          else svg.style.transform = "scale(1.9, 1.55)";
-        });
-      });
-
-      const ioW = document.querySelector('[data-demo="io-w"]');
-      const ioC = document.querySelector('[data-demo="io-clear"]');
-      const ioR = document.querySelector('[data-demo="io-r"]');
-      if (ioW && ioC && ioR) {
-        ioW.addEventListener("click", () => {
-          state.demo.fileText = document.getElementById("wf21-txt").value;
-          document.getElementById("wf21-status").textContent = "StreamWriter.Write() & Close() ✓";
-          showToast("تم الحفظ في المحاكاة وإغلاق الـ Stream");
-        });
-        ioC.addEventListener("click", () => { document.getElementById("wf21-txt").value = ""; });
-        ioR.addEventListener("click", () => {
-          document.getElementById("wf21-txt").value = state.demo.fileText;
-          document.getElementById("wf21-status").textContent = "StreamReader.ReadToEnd() & Close() ✓";
-        });
-      }
-    }
-
-    function renderQuiz() {
-      const container = document.getElementById("quizContainer");
-      const filtered = QUIZ_QUESTIONS.filter(q => {
-        const tOk = state.qType === "all" || q.type === state.qType;
-        const cOk = state.qCh === "all" || q.ch === Number(state.qCh);
-        return tOk && cOk;
-      });
-
-      document.getElementById("quizTotal").textContent = filtered.length;
-      let score = 0;
-      let answeredCount = 0;
-      filtered.forEach(q => {
-        if (state.answered[q.id] !== undefined) answeredCount += 1;
-        if (state.answered[q.id] === q.ans) score += 1;
-      });
-      document.getElementById("quizScore").textContent = score;
-      const pct = filtered.length ? Math.round((answeredCount / filtered.length) * 100) : 0;
-      document.getElementById("quizProgressFill").style.width = pct + "%";
-
-      container.innerHTML = filtered.map((q, idx) => {
-        const userAns = state.answered[q.id];
-        const hasAns = userAns !== undefined;
-        const isCorrect = userAns === q.ans;
-        return `
-          <div class="quiz-card">
-            <div class="quiz-meta">
-              <span class="q-type ${q.type}">${q.type === "slide" ? "من أسئلة وتمارين السلايدات" : "سؤال إضافي للتدريب"}</span>
-              <span class="chapter-tag">Chapter ${q.ch} · Q${idx + 1}</span>
-            </div>
-            <p class="q-question">${q.q}</p>
-            ${q.code ? `<pre class="q-code">${escapeHtml(q.code)}</pre>` : ""}
-            <div class="q-options">
-              ${q.opts.map((opt, oIdx) => {
-                let cls = "q-opt";
-                if (hasAns) {
-                  if (oIdx === q.ans) cls += " correct";
-                  else if (oIdx === userAns) cls += " wrong";
-                }
-                return `<button type="button" class="${cls}" data-qid="${q.id}" data-oidx="${oIdx}" ${hasAns ? "disabled" : ""}>${String.fromCharCode(65 + oIdx)}. ${opt}</button>`;
-              }).join("")}
-            </div>
-            <div class="q-feedback ${hasAns ? "show " + (isCorrect ? "ok" : "bad") : ""}">
-              <strong>${isCorrect ? "إجابة صحيحة ✓" : "إجابة غير صحيحة ✕"}</strong> — ${q.explain}
+function buildWinFormBody(t) {
+  switch (t.demoType) {
+    case "form":
+      return {
+        title: "Form1", titleId: "wf1-title", titleTextId: "wf1-title-text", capsId: "wf1-caps", bodyId: "wf1-body",
+        body: `
+          <div style="font-size:0.84rem;color:#333;text-align:center;">اضغط على أي زر لتجربة خصائص الفورم مباشرة</div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center;">
+            <button type="button" id="wf1-btn" class="wf-ctrl-btn" data-demo="f1-click">Apply Form Theme</button>
+            <button type="button" class="wf-ctrl-btn" data-demo="f1-ctrlbox">Hide / Show ControlBox</button>
+          </div>
+        `,
+        status: "تغيير Text و BackColor و ControlBox"
+      };
+    case "button":
+      return {
+        title: "Color Changer", titleId: "wf2-title", titleTextId: "wf2-title-text", bodyId: "wf2-body",
+        body: `
+          <div style="font-size:0.82rem;color:#222;">اختر لون خلفية الفورم:</div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center;">
+            <button type="button" id="wf2-red" class="wf-ctrl-btn" data-demo="btn-col" data-col="#FCA5A5" data-name="Red Theme">Set Red</button>
+            <button type="button" class="wf-ctrl-btn" data-demo="btn-col" data-col="#93C5FD" data-name="Blue Theme">Set Blue</button>
+            <button type="button" class="wf-ctrl-btn" data-demo="btn-col" data-col="#86EFAC" data-name="Green Theme">Set Green</button>
+          </div>
+        `,
+        status: "تطبيق أزرار تغيير الألوان (Click Event)"
+      };
+    case "label":
+      return {
+        title: "Mini Word",
+        body: `
+          <div id="wf3-lbl" style="font-size:1rem;padding:8px 14px;background:#FFF;border:1px solid #CCC;min-height:38px;display:flex;align-items:center;">Visual Programming (C#)</div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;justify-content:center;">
+            <button type="button" class="wf-ctrl-btn" data-demo="lbl-bold"><strong>B</strong> Bold</button>
+            <button type="button" class="wf-ctrl-btn" data-demo="lbl-italic"><em>I</em> Italic</button>
+            <button type="button" class="wf-ctrl-btn" data-demo="lbl-blue">Blue Text</button>
+            <button type="button" class="wf-ctrl-btn" data-demo="lbl-reset">Reset Style</button>
+          </div>
+        `,
+        status: "تطبيق Mini Word لتنسيق Label"
+      };
+    case "textbox":
+      return {
+        title: "Calculator",
+        body: `
+          <div style="display:flex;gap:6px;align-items:center;direction:ltr;">
+            <input type="number" id="wf4-n1" class="wf-ctrl-input" value="12" style="width:68px;" aria-label="الرقم الأول" />
+            <input type="number" id="wf4-n2" class="wf-ctrl-input" value="4" style="width:68px;" aria-label="الرقم الثاني" />
+            <span id="wf4-res" style="padding:4px 10px;background:#DBEAFE;border:1px solid #0078D7;font-weight:700;min-width:58px;text-align:center;">= 16</span>
+          </div>
+          <div style="display:flex;gap:5px;flex-wrap:wrap;justify-content:center;direction:ltr;">
+            <button type="button" class="wf-ctrl-btn" data-demo="calc" data-op="+">+</button>
+            <button type="button" class="wf-ctrl-btn" data-demo="calc" data-op="-">-</button>
+            <button type="button" class="wf-ctrl-btn" data-demo="calc" data-op="*">×</button>
+            <button type="button" class="wf-ctrl-btn" data-demo="calc" data-op="/">÷</button>
+            <button type="button" id="wf4-reset" class="wf-ctrl-btn" data-demo="calc" data-op="reset">Clear / Reset</button>
+          </div>
+        `,
+        status: "تطبيق الآلة الحاسبة + مسح الحقول"
+      };
+    case "nav":
+      return {
+        title: "Form1", titleId: "wf5-title", titleTextId: "wf5-title-text", winId: "wf5-win", bodyId: "wf5-body",
+        body: `
+          <div id="wf5-lbl" style="font-weight:700;font-size:0.95rem;min-height:24px;text-align:center;">الشاشة الحالية: Form1</div>
+          <button type="button" id="wf5-btn" class="wf-ctrl-btn" data-demo="nav-switch">Open Form2</button>
+        `,
+        status: "التنقل بين Form1 و Form2"
+      };
+    case "timer":
+      return {
+        title: "Countdown Timer (5s)", winId: "wf6-win", trayId: "wf6-tray",
+        body: `
+          <div id="wf6-count" class="ltr" style="font-size:1.15rem;font-weight:700;color:#0078D7;min-height:30px;display:flex;align-items:center;">Countdown: 5 sec</div>
+          <div style="display:flex;gap:8px;">
+            <button type="button" id="wf6-start" class="wf-ctrl-btn" data-demo="t-start">Start Timer</button>
+            <button type="button" id="wf6-stop" class="wf-ctrl-btn" data-demo="t-stop">Stop Timer</button>
+          </div>
+        `,
+        status: "عدّاد تنازلي كل ثانية ثم يتوقف عند 0"
+      };
+    case "checkbox":
+      return {
+        title: "Text Style Options",
+        body: `
+          <div id="wf7-preview" style="font-size:0.95rem;padding:6px 12px;background:#FFF;border:1px solid #CCC;min-height:34px;display:flex;align-items:center;">Sample Text</div>
+          <div style="display:flex;gap:14px;direction:ltr;">
+            <label id="wf7-chk1" style="cursor:pointer;"><input type="checkbox" id="wf7-c1" /> Bold</label>
+            <label id="wf7-chk2" style="cursor:pointer;"><input type="checkbox" id="wf7-c2" /> Red Color</label>
+          </div>
+        `,
+        status: "اختيار أكثر من تنسيق في نفس الوقت"
+      };
+    case "radiobutton":
+      return {
+        title: "Transition Speed", trayId: "wf8-tray",
+        body: `
+          <div style="display:flex;gap:14px;direction:ltr;">
+            <label id="wf8-rb1" style="cursor:pointer;"><input type="radio" name="wf8-r" value="1" checked /> 1 second</label>
+            <label id="wf8-rb3" style="cursor:pointer;"><input type="radio" name="wf8-r" value="3" /> 3 seconds</label>
+          </div>
+          <button type="button" id="wf8-go" class="wf-ctrl-btn" data-demo="rb-go">Start Transition</button>
+          <div id="wf8-msg" style="font-size:0.8rem;color:#059669;font-weight:700;min-height:22px;text-align:center;">اختر المدة واضغط Start Transition</div>
+        `,
+        status: "اختيار مدة واحدة فقط بـ RadioButton"
+      };
+    case "menustrip":
+      return {
+        title: "MenuStrip App", bodyId: "wf9-body", trayId: "wf9-tray",
+        body: `
+          <div id="wf9-bar" style="position:absolute;top:0;left:0;right:0;background:#F8F9FA;border-bottom:1px solid #CCC;display:flex;gap:2px;padding:2px 6px;direction:ltr;">
+            <button type="button" class="wf-ctrl-btn" style="padding:2px 8px;border:none;background:transparent;" data-demo="ms-col" data-col="#FCA5A5">Red</button>
+            <button type="button" id="wf9-blue" class="wf-ctrl-btn" style="padding:2px 8px;border:none;background:transparent;" data-demo="ms-col" data-col="#93C5FD">Blue</button>
+            <button type="button" class="wf-ctrl-btn" style="padding:2px 8px;border:none;background:transparent;" data-demo="ms-col" data-col="#86EFAC">Green</button>
+            <button type="button" class="wf-ctrl-btn" style="padding:2px 8px;border:none;background:transparent;" data-demo="ms-col" data-col="#F0F0F0">Reset</button>
+          </div>
+          <div style="margin-top:22px;font-size:0.84rem;color:#333;">اضغط على عناصر القائمة العلوية لتغيير لون الفورم</div>
+        `,
+        status: "شريط القوائم العلوي MenuStrip"
+      };
+    case "contextmenu":
+      return {
+        title: "ContextMenuStrip", trayId: "wf10-tray",
+        body: `
+          <div style="position:relative;display:inline-block;">
+            <button type="button" id="wf10-btn" class="wf-ctrl-btn" data-demo="ctx-open">Change Button Color</button>
+            <div id="wf10-menu" class="wf-floating-menu" style="display:none;">
+              <button type="button" class="wf-menu-item" data-demo="ctx-col" data-col="#EF4444">Set Red</button>
+              <button type="button" class="wf-menu-item" data-demo="ctx-col" data-col="#22C55E">Set Green</button>
+              <button type="button" class="wf-menu-item" data-demo="ctx-col" data-col="#3B82F6">Set Blue</button>
+              <button type="button" class="wf-menu-item" data-demo="ctx-col" data-col="#FACC15">Set Yellow</button>
             </div>
           </div>
-        `;
-      }).join("");
+          <div style="font-size:0.76rem;color:#475569;">اضغط كليك يمين (Right-Click) على الزر لفتح القائمة</div>
+        `,
+        status: "قائمة كليك يمين منبثقة بدون تحريك الزر"
+      };
+    case "combobox":
+      return {
+        title: "Choose a Color", bodyId: "wf11-body",
+        body: `
+          <select id="wf11-cmb" class="wf-ctrl-select" style="width:82%;direction:ltr;">
+            <option value="#F0F0F0">Choose a Color...</option>
+            <option value="#FCA5A5">Red</option>
+            <option value="#93C5FD">Blue</option>
+            <option value="#86EFAC">Green</option>
+            <option value="#FDE047">Yellow</option>
+          </select>
+          <div style="font-size:0.8rem;color:#333;">اختيار أي لون يغيّر خلفية الفورم فوراً</div>
+        `,
+        status: "تغيير اللون عبر ComboBox"
+      };
+    case "combobox2":
+      return {
+        title: "ComboBox Items Manager",
+        body: `
+          <select id="wf12-cmb" class="wf-ctrl-select" style="width:86%;direction:ltr;">
+            ${state.demo.comboItems.map(x => `<option value="${x}">${x}</option>`).join("")}
+          </select>
+          <div style="display:flex;gap:6px;direction:ltr;flex-wrap:wrap;justify-content:center;">
+            <input type="text" id="wf12-inp" class="wf-ctrl-input" placeholder="New item..." style="width:105px;" />
+            <button type="button" id="wf12-add" class="wf-ctrl-btn" data-demo="c12-add">Add Item</button>
+            <button type="button" id="wf12-rem" class="wf-ctrl-btn" data-demo="c12-rem">Remove</button>
+          </div>
+        `,
+        status: "إضافة وحذف العناصر برمجياً"
+      };
+    case "progressbar":
+      return {
+        title: "Days & ProgressBar (Max = 7)",
+        body: `
+          <div id="wf13-counter" class="ltr" style="font-size:0.78rem;font-weight:700;color:#059669;">Value: 0 / 7 Days (Step = 1)</div>
+          <div id="wf13-pb" style="width:86%;height:20px;background:#E6E6E6;border:1px solid #BCBCBC;overflow:hidden;direction:ltr;">
+            <div id="wf13-fill" style="width:0%;height:100%;background:var(--wf-green);transition:width 0.25s ease;"></div>
+          </div>
+          <div style="display:flex;gap:8px;align-items:center;direction:ltr;">
+            <select id="wf13-cmb" class="wf-ctrl-select" style="width:122px;"><option>Days...</option></select>
+            <button type="button" id="wf13-btn" class="wf-ctrl-btn" data-demo="pb-add">Add Day (+1 Step)</button>
+          </div>
+        `,
+        status: "إضافة 7 أيام (Max = 7, Step = 1)"
+      };
+    case "tooltip":
+      return {
+        title: "ToolTip Balloon", trayId: "wf14-tray",
+        body: `
+          <div style="position:relative;display:inline-block;">
+            <div id="wf14-tip" class="wf-floating-tip" style="display:none;">
+              <strong>ℹ️ Help:</strong> Click to save your changes
+            </div>
+            <button type="button" id="wf14-btn" class="wf-ctrl-btn" data-demo="tip-btn">Save Changes</button>
+          </div>
+          <div style="font-size:0.76rem;color:#475569;">قف بالماوس على الزر أو اضغط عليه لإظهار التلميح</div>
+        `,
+        status: "بالونة ToolTip عائمة بدون تحريك الزر"
+      };
+    case "panel":
+      return {
+        title: "Panel Container",
+        body: `
+          <div id="wf15-panel" style="border:1px solid #888;padding:10px 14px;background:#FFF;display:flex;gap:8px;align-items:center;">
+            <button type="button" id="wf15-b1" class="wf-ctrl-btn">Save</button>
+            <button type="button" id="wf15-b2" class="wf-ctrl-btn">Edit</button>
+            <input type="text" id="wf15-t1" class="wf-ctrl-input" value="Data" style="width:70px;" aria-label="حقل تجريبي" />
+          </div>
+          <label style="font-size:0.82rem;cursor:pointer;direction:ltr;"><input type="checkbox" id="wf15-chk" checked /> panel1.Enabled</label>
+        `,
+        status: "التحكم الجماعي في عناصر Panel"
+      };
+    case "groupbox":
+      return {
+        title: "GroupBox Separation",
+        body: `
+          <div style="display:flex;gap:10px;width:100%;justify-content:center;direction:ltr;">
+            <fieldset id="wf16-g1" style="border:1px solid #999;padding:6px 10px;margin:0;">
+              <legend id="wf16-g1-title" style="font-size:0.76rem;color:#0046D5;padding:0 4px;">Gender</legend>
+              <label style="display:block;font-size:0.8rem;"><input type="radio" name="g16" checked /> Male</label>
+              <label style="display:block;font-size:0.8rem;"><input type="radio" name="g16" /> Female</label>
+            </fieldset>
+            <fieldset id="wf16-g2" style="border:1px solid #999;padding:6px 10px;margin:0;">
+              <legend id="wf16-g2-title" style="font-size:0.76rem;color:#0046D5;padding:0 4px;">Payment</legend>
+              <label style="display:block;font-size:0.8rem;"><input type="radio" name="p16" checked /> Cash</label>
+              <label style="display:block;font-size:0.8rem;"><input type="radio" name="p16" /> Card</label>
+            </fieldset>
+          </div>
+        `,
+        status: "فصل مجموعات RadioButton"
+      };
+    case "tabcontrol":
+      return {
+        title: "TabControl (Dock = Fill)",
+        body: `
+          <div id="wf17-tabs" style="width:100%;direction:ltr;">
+            <div style="display:flex;gap:2px;border-bottom:1px solid #888;">
+              <button type="button" class="wf-ctrl-btn" style="border-bottom:none;background:#FFF;" data-demo="tc-tab" data-idx="0">Books</button>
+              <button type="button" class="wf-ctrl-btn" style="border-bottom:none;" data-demo="tc-tab" data-idx="1">Members</button>
+              <button type="button" id="wf17-tab-reports" class="wf-ctrl-btn" style="border-bottom:none;" data-demo="tc-tab" data-idx="2">Reports</button>
+            </div>
+            <div id="wf17-pane" style="background:#FFF;border:1px solid #888;border-top:none;padding:14px;font-size:0.84rem;direction:rtl;min-height:54px;display:flex;align-items:center;">
+              صفحة 1: إدارة الكتب (إضافة / تعديل / بحث)
+            </div>
+          </div>
+        `,
+        status: "التنقل بين TabPages"
+      };
+    case "openfile":
+      return {
+        title: "OpenFileDialog", trayId: "wf18-tray",
+        body: `
+          <div style="display:flex;gap:8px;direction:ltr;">
+            <button type="button" id="wf18-btn" class="wf-ctrl-btn" data-demo="ofd-ok">Choose File (OK)</button>
+            <button type="button" id="wf18-cancel" class="wf-ctrl-btn" data-demo="ofd-cancel">Cancel Dialog</button>
+          </div>
+          <div id="wf18-lbl" class="ltr" style="font-size:0.78rem;padding:6px 10px;background:#FFF;border:1px solid #CCC;width:92%;min-height:32px;display:flex;align-items:center;justify-content:center;text-align:center;">Waiting for Browse...</div>
+        `,
+        status: "تجربة DialogResult.OK و Cancel"
+      };
+    case "savefile":
+      return {
+        title: "SaveFileDialog", trayId: "wf19-tray",
+        body: `
+          <button type="button" id="wf19-btn" class="wf-ctrl-btn" data-demo="sfd-save">Save Background Image...</button>
+          <div id="wf19-out" class="ltr" style="font-size:0.78rem;color:#059669;font-weight:700;text-align:center;min-height:24px;display:flex;align-items:center;">Filter: JPEG (*.jpg) | BMP (*.bmp)</div>
+        `,
+        status: "حفظ الملف عبر SaveFileDialog"
+      };
+    case "picturebox":
+      return {
+        title: "ImageViewer",
+        body: `
+          <div id="wf20-box" style="width:156px;height:82px;border:2px inset #999;background:#FFF;display:flex;align-items:center;justify-content:center;overflow:hidden;">
+            <svg id="wf20-svg" width="84" height="52" viewBox="0 0 84 52" style="transition:transform 0.25s ease;">
+              <rect width="84" height="52" fill="#DBEAFE"></rect>
+              <circle cx="22" cy="17" r="7" fill="#F59E0B"></circle>
+              <polygon points="4,50 32,22 52,40 66,28 82,50" fill="#059669"></polygon>
+            </svg>
+          </div>
+          <div id="wf20-modes" style="display:flex;gap:5px;direction:ltr;">
+            <button type="button" class="wf-ctrl-btn" data-demo="pb-mode" data-m="Normal">Normal</button>
+            <button type="button" id="wf20-zoom" class="wf-ctrl-btn" data-demo="pb-mode" data-m="Zoom">Zoom</button>
+            <button type="button" class="wf-ctrl-btn" data-demo="pb-mode" data-m="StretchImage">Stretch</button>
+          </div>
+        `,
+        status: "تجربة SizeMode في PictureBox"
+      };
+    case "fileio":
+      return {
+        title: "File Read / Write (System.IO)",
+        body: `
+          <textarea id="wf21-txt" class="wf-ctrl-input" rows="2" style="width:92%;resize:none;" aria-label="محتوى الملف النصي">${state.demo.fileText}</textarea>
+          <div style="display:flex;gap:6px;direction:ltr;">
+            <button type="button" class="wf-ctrl-btn" data-demo="io-w">Save to File</button>
+            <button type="button" class="wf-ctrl-btn" data-demo="io-clear">Clear Text</button>
+            <button type="button" id="wf21-read" class="wf-ctrl-btn" data-demo="io-r">Load from File</button>
+          </div>
+          <div id="wf21-status" class="ltr" style="font-size:0.75rem;color:#059669;font-weight:700;min-height:20px;">sr.Close(); fs.Close(); ✓</div>
+        `,
+        status: "القراءة والكتابة عبر FileStream"
+      };
+    default:
+      return { title: t.name, body: "Preview", status: "" };
+  }
+}
 
-      document.querySelectorAll(".q-opt").forEach(btn => {
-        btn.addEventListener("click", () => {
-          state.answered[Number(btn.dataset.qid)] = Number(btn.dataset.oidx);
-          renderQuiz();
-        });
-      });
+function getToolSearchScore(t, q) {
+  const name = t.name.toLowerCase();
+  const ar = t.ar.toLowerCase();
+  const tokens = [...t.props, ...t.events, ...t.methods].map(x => x.toLowerCase());
+  if (name === q || name.startsWith(q)) return 400;
+  if (name.includes(q) || ar.includes(q)) return 300;
+  if (tokens.some(tok => tok === q || tok.startsWith(q))) return 200;
+  if (tokens.some(tok => tok.includes(q))) return 100;
+  return 0;
+}
+
+function renderTools() {
+  const container = document.getElementById("toolsContainer");
+  const q = state.search.trim().toLowerCase();
+
+  let filtered;
+  if (!q) {
+    filtered = TOOLS.filter(t => state.chFilter === "all" || t.ch === Number(state.chFilter));
+  } else {
+    filtered = TOOLS
+      .filter(t => state.chFilter === "all" || t.ch === Number(state.chFilter))
+      .map(t => ({ tool: t, score: getToolSearchScore(t, q) }))
+      .filter(item => item.score > 0)
+      .sort((a, b) => b.score - a.score || a.tool.id - b.tool.id)
+      .map(item => item.tool);
+  }
+
+  if (!filtered.length) {
+    container.innerHTML = `<div class="tool-card" style="padding:28px;text-align:center;">لا توجد أداة أو خاصية مطابقة لـ <strong>${escapeHtml(state.search)}</strong>. جرب البحث باسم أداة مثل <code class="ltr">CheckBox</code> أو <code class="ltr">Timer</code> أو خاصية مثل <code class="ltr">Filter</code>.</div>`;
+    return;
+  }
+
+  let html = "";
+  let currentCh = null;
+
+  if (q) {
+    html += `
+      <div class="search-meta-bar">
+        <span>نتائج البحث عن <strong>"${escapeHtml(state.search)}"</strong> (${filtered.length} أداة)</span>
+      </div>
+    `;
+  }
+
+  filtered.forEach(t => {
+    if (!q && t.ch !== currentCh) {
+      currentCh = t.ch;
+      html += `
+        <div class="chapter-banner ch-${currentCh}">
+          <h2>${CHAPTER_NAMES[currentCh]}</h2>
+          <span class="chapter-pill">CHAPTER 0${currentCh}</span>
+        </div>
+      `;
     }
 
-    function renderSummaryTable() {
-      document.getElementById("summaryTableBody").innerHTML = TOOLS.map(t => `
-        <tr>
-          <td><strong class="ltr">${t.name}</strong><br><span style="font-size:0.82rem;color:var(--muted);">${t.ar}</span></td>
-          <td><span class="chapter-tag">Ch ${t.ch}</span></td>
-          <td>${t.benefit}</td>
-          <td><code class="ltr">${t.props[0] || ""}</code> · <code class="ltr">${t.methods[0] || t.events[0] || ""}</code></td>
-        </tr>
-      `).join("");
+    const wf = buildWinFormBody(t);
+    const firstToken = t.props[0] || t.events[0] || "";
+
+    html += `
+      <article class="tool-card ch-${t.ch}" data-tool-id="${t.id}">
+        <div class="tool-header">
+          <div class="tool-title-wrap">
+            <span class="tool-num">${String(t.id).padStart(2, "0")}</span>
+            <div>
+              <h3 class="tool-name">${t.name}</h3>
+              <div class="tool-ar-name">${t.ar}</div>
+            </div>
+          </div>
+          <span class="chapter-tag ch-${t.ch}">Chapter ${t.ch}</span>
+        </div>
+
+        <div class="tool-content">
+          <div class="explain-grid">
+            <div class="explain-box">
+              <h4>💡 بتعمل إيه باختصار؟</h4>
+              <p>${t.what}</p>
+            </div>
+            <div class="explain-box clarify">
+              <h4>⚠️ حتة مهمة / توضيح</h4>
+              <p>${t.clarify}</p>
+            </div>
+          </div>
+
+          <div class="specs-wrap">
+            <div class="specs-hint">اضغط على أي خاصية (Property) أو حدث (Event) أو دالة عشان تشوف شرحها بالعربي فوراً:</div>
+            <div class="spec-row">
+              <span class="spec-label prop">Properties</span>
+              ${t.props.map((p, idx) => `<button type="button" class="token-chip ${idx === 0 ? "selected-token" : ""}" data-tool-inspect="${t.id}" data-term="${escapeHtml(p)}">${escapeHtml(p)}</button>`).join("")}
+            </div>
+            <div class="spec-row">
+              <span class="spec-label ev">Events</span>
+              ${t.events.map(e => `<button type="button" class="token-chip" data-tool-inspect="${t.id}" data-term="${escapeHtml(e)}">${escapeHtml(e)}</button>`).join("")}
+            </div>
+            <div class="spec-row">
+              <span class="spec-label fn">Methods</span>
+              ${t.methods.map(m => `<button type="button" class="token-chip" data-tool-inspect="${t.id}" data-term="${escapeHtml(m)}">${escapeHtml(m)}</button>`).join("")}
+            </div>
+            <div class="token-inspector" id="inspector-${t.id}">
+              <strong>${escapeHtml(firstToken)}</strong>
+              <span>${escapeHtml(lookupGlossary(firstToken))}</span>
+            </div>
+          </div>
+
+          <div class="studio-split">
+            <div class="code-panel">
+              <div class="panel-bar">
+                <span class="vs-file-tab"><span class="vs-cs-dot"></span>Form1.cs — C# Code</span>
+                <button type="button" class="copy-btn" data-copy-id="${t.id}">نسخ الكود</button>
+              </div>
+              <div class="code-lines">
+                ${t.codeLines.map((line, i) => `
+                  <div class="code-line ${line.spot ? "mapped" : ""}" ${line.spot ? `data-spot="${line.spot}"` : ""}>
+                    <span class="ln">${i + 1}</span>
+                    <span>${escapeHtml(line.txt)}</span>
+                    ${line.tag ? `<span class="line-tag">${line.tag}</span>` : ""}
+                  </div>
+                `).join("")}
+              </div>
+              <div class="code-explain"><strong>الكود ده بيعمل إيه؟</strong> ${t.codeExplain}</div>
+            </div>
+
+            <div class="vs-designer-shell" id="vs-shell-${t.id}">
+              <div class="vs-top-chrome">
+                <span>Form1.cs [WinForms]</span>
+                <span class="run-badge">▶ Live Run</span>
+              </div>
+              <div class="vs-stage">
+                <div class="winform-frame-wrap">
+                  <div class="winform-window" ${wf.winId ? `id="${wf.winId}"` : ""}>
+                    <div class="wf-win-bar">
+                      <div class="wf-win-title" ${wf.titleId ? `id="${wf.titleId}"` : ""}>
+                        <span class="wf-app-icon"><i></i><i></i><i></i><i></i></span>
+                        <span ${wf.titleTextId ? `id="${wf.titleTextId}"` : ""}>${wf.title}</span>
+                      </div>
+                      <div class="wf-caption-btns" ${wf.capsId ? `id="${wf.capsId}"` : ""}>
+                        <span class="wf-cap">—</span>
+                        <span class="wf-cap">□</span>
+                        <span class="wf-cap x">×</span>
+                      </div>
+                    </div>
+                    <div class="wf-body" ${wf.bodyId ? `id="${wf.bodyId}"` : ""}>
+                      ${wf.body}
+                    </div>
+                  </div>
+                </div>
+                ${t.tray ? `<div class="vs-component-tray"><span class="vs-tray-chip" ${wf.trayId ? `id="${wf.trayId}"` : ""}>${t.tray}</span><span class="vs-tray-note">أداة غير مرئية (أسفل الفورم)</span></div>` : ""}
+              </div>
+              <div class="wf-status-bar">
+                <span>${wf.status}</span>
+                <span class="wf-pill">Run Mode</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="tool-takeaway">
+            <div>
+              <strong>🛠️ أعملها إزاي في Visual Studio؟</strong>
+              <span>${t.how}</span>
+            </div>
+            <div>
+              <strong>🎯 بتفيدني في إيه؟</strong>
+              <span>${t.benefit}</span>
+            </div>
+          </div>
+        </div>
+      </article>
+    `;
+  });
+
+  container.innerHTML = html;
+  attachToolInteractions();
+}
+
+function attachToolInteractions() {
+  document.querySelectorAll("[data-tool-inspect]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const tid = btn.dataset.toolInspect;
+      const term = btn.dataset.term;
+      const card = btn.closest(".specs-wrap");
+      card.querySelectorAll(".token-chip").forEach(c => c.classList.remove("selected-token"));
+      btn.classList.add("selected-token");
+      const box = document.getElementById(`inspector-${tid}`);
+      if (box) {
+        box.innerHTML = `<strong>${escapeHtml(term)}</strong><span>${escapeHtml(lookupGlossary(term))}</span>`;
+      }
+    });
+  });
+
+  document.querySelectorAll("[data-copy-id]").forEach(btn => {
+    btn.addEventListener("click", () => copyCode(Number(btn.dataset.copyId)));
+  });
+
+  document.querySelectorAll(".code-line.mapped").forEach(line => {
+    const targetId = line.dataset.spot;
+    const isFloatingTarget = targetId === "wf10-menu" || targetId === "wf14-tip";
+    const toggleSpot = (on) => {
+      line.classList.toggle("active-line", on);
+      const el = document.getElementById(targetId);
+      if (!el) return;
+      if (isFloatingTarget) {
+        if (on) {
+          if (el.style.display === "none") el.dataset.tempShown = "1";
+          el.style.display = "block";
+        } else if (el.dataset.tempShown === "1") {
+          el.style.display = "none";
+          delete el.dataset.tempShown;
+        }
+      }
+      el.classList.toggle("spot-highlight", on);
+    };
+    line.addEventListener("mouseenter", () => toggleSpot(true));
+    line.addEventListener("mouseleave", () => toggleSpot(false));
+    line.addEventListener("click", () => {
+      toggleSpot(true);
+      setTimeout(() => toggleSpot(false), 1200);
+    });
+  });
+
+  const f1Click = document.querySelector('[data-demo="f1-click"]');
+  if (f1Click) {
+    f1Click.addEventListener("click", () => {
+      document.getElementById("wf1-body").style.background = "#BAE6FD";
+      document.getElementById("wf1-title").querySelector("span:last-child").textContent = "Welcome to IT202";
+    });
+  }
+  const f1Ctrl = document.querySelector('[data-demo="f1-ctrlbox"]');
+  if (f1Ctrl) {
+    f1Ctrl.addEventListener("click", () => {
+      const caps = document.getElementById("wf1-caps");
+      caps.style.visibility = caps.style.visibility === "hidden" ? "visible" : "hidden";
+    });
+  }
+
+  document.querySelectorAll('[data-demo="btn-col"]').forEach(b => {
+    b.addEventListener("click", () => {
+      document.getElementById("wf2-body").style.background = b.dataset.col;
+      document.getElementById("wf2-title").querySelector("span:last-child").textContent = b.dataset.name;
+    });
+  });
+
+  const lbl3 = document.getElementById("wf3-lbl");
+  if (lbl3) {
+    document.querySelector('[data-demo="lbl-bold"]').addEventListener("click", () => { lbl3.style.fontWeight = lbl3.style.fontWeight === "700" ? "400" : "700"; });
+    document.querySelector('[data-demo="lbl-italic"]').addEventListener("click", () => { lbl3.style.fontStyle = lbl3.style.fontStyle === "italic" ? "normal" : "italic"; });
+    document.querySelector('[data-demo="lbl-blue"]').addEventListener("click", () => { lbl3.style.color = "#1D4ED8"; });
+    document.querySelector('[data-demo="lbl-reset"]').addEventListener("click", () => { lbl3.style.fontWeight = "400"; lbl3.style.fontStyle = "normal"; lbl3.style.color = "#000"; });
+  }
+
+  document.querySelectorAll('[data-demo="calc"]').forEach(btn => {
+    btn.addEventListener("click", () => {
+      const op = btn.dataset.op;
+      const n1El = document.getElementById("wf4-n1");
+      const n2El = document.getElementById("wf4-n2");
+      const resEl = document.getElementById("wf4-res");
+      if (op === "reset") { n1El.value = ""; n2El.value = ""; resEl.textContent = "= 0"; return; }
+      const a = parseFloat(n1El.value || "0");
+      const b = parseFloat(n2El.value || "0");
+      let r = 0;
+      if (op === "+") r = a + b;
+      else if (op === "-") r = a - b;
+      else if (op === "*") r = a * b;
+      else if (op === "/") r = b !== 0 ? +(a / b).toFixed(2) : "Err";
+      resEl.textContent = "= " + r;
+    });
+  });
+
+  const navBtn = document.querySelector('[data-demo="nav-switch"]');
+  if (navBtn) {
+    navBtn.addEventListener("click", () => {
+      const tEl = document.getElementById("wf5-title").querySelector("span:last-child");
+      const lbl = document.getElementById("wf5-lbl");
+      const body = document.getElementById("wf5-body");
+      const isF2 = tEl.textContent === "Form2";
+      tEl.textContent = isF2 ? "Form1" : "Form2";
+      lbl.textContent = isF2 ? "الشاشة الحالية: Form1" : "الشاشة الحالية: Form2 (Form1 Hidden)";
+      body.style.background = isF2 ? "#F0F0F0" : "#D1FAE5";
+      navBtn.textContent = isF2 ? "Open Form2" : "Back to Form1";
+    });
+  }
+
+  const tStart = document.querySelector('[data-demo="t-start"]');
+  const tStop = document.querySelector('[data-demo="t-stop"]');
+  if (tStart && tStop) {
+    tStart.addEventListener("click", () => {
+      clearInterval(state.demo.timerHandle);
+      state.demo.timerSec = 5;
+      const el = document.getElementById("wf6-count");
+      el.textContent = "Countdown: 5 sec";
+      state.demo.timerHandle = setInterval(() => {
+        state.demo.timerSec -= 1;
+        if (state.demo.timerSec <= 0) {
+          clearInterval(state.demo.timerHandle);
+          el.textContent = "Countdown: 0 sec — Stopped ✓";
+        } else {
+          el.textContent = `Countdown: ${state.demo.timerSec} sec`;
+        }
+      }, 1000);
+    });
+    tStop.addEventListener("click", () => {
+      clearInterval(state.demo.timerHandle);
+      document.getElementById("wf6-count").textContent = "Timer Stopped (Paused)";
+    });
+  }
+
+  const c1 = document.getElementById("wf7-c1");
+  const c2 = document.getElementById("wf7-c2");
+  if (c1 && c2) {
+    const upd = () => {
+      const p = document.getElementById("wf7-preview");
+      p.style.fontWeight = c1.checked ? "700" : "400";
+      p.style.color = c2.checked ? "#DC2626" : "#000";
+    };
+    c1.addEventListener("change", upd);
+    c2.addEventListener("change", upd);
+  }
+
+  const rbGo = document.querySelector('[data-demo="rb-go"]');
+  if (rbGo) {
+    rbGo.addEventListener("click", () => {
+      clearTimeout(state.demo.rbTimerHandle);
+      const sel = document.querySelector('input[name="wf8-r"]:checked').value;
+      const msg = document.getElementById("wf8-msg");
+      msg.textContent = `انتظار ${sel} ثانية (Interval = ${Number(sel) * 1000}ms)...`;
+      state.demo.rbTimerHandle = setTimeout(() => {
+        msg.textContent = `تم الانتقال إلى Form2 بعد ${sel} ثانية ✓`;
+      }, Number(sel) * 1000);
+    });
+  }
+
+  document.querySelectorAll('[data-demo="ms-col"]').forEach(b => {
+    b.addEventListener("click", () => {
+      document.getElementById("wf9-body").style.background = b.dataset.col;
+    });
+  });
+
+  const ctxBtn = document.querySelector('[data-demo="ctx-open"]');
+  const ctxMenu = document.getElementById("wf10-menu");
+  if (ctxBtn && ctxMenu) {
+    const toggleM = (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      ctxMenu.style.display = ctxMenu.style.display === "none" ? "block" : "none";
+    };
+    ctxBtn.addEventListener("contextmenu", toggleM);
+    ctxBtn.addEventListener("click", toggleM);
+    document.querySelectorAll('[data-demo="ctx-col"]').forEach(c => {
+      c.addEventListener("click", (e) => {
+        e.stopPropagation();
+        ctxBtn.style.background = c.dataset.col;
+        ctxBtn.style.color = c.dataset.col === "#FACC15" ? "#000" : "#FFF";
+        ctxMenu.style.display = "none";
+      });
+    });
+    document.addEventListener("click", () => {
+      if (ctxMenu && ctxMenu.style.display !== "none") ctxMenu.style.display = "none";
+    });
+  }
+
+  const cmb11 = document.getElementById("wf11-cmb");
+  if (cmb11) {
+    cmb11.addEventListener("change", () => {
+      document.getElementById("wf11-body").style.background = cmb11.value;
+    });
+  }
+
+  const c12Add = document.querySelector('[data-demo="c12-add"]');
+  const c12Rem = document.querySelector('[data-demo="c12-rem"]');
+  if (c12Add && c12Rem) {
+    c12Add.addEventListener("click", () => {
+      const inp = document.getElementById("wf12-inp");
+      const sel = document.getElementById("wf12-cmb");
+      const v = inp.value.trim();
+      if (!v) { showToast("اكتب اسم العنصر الأول"); return; }
+      const o = document.createElement("option");
+      o.value = v; o.textContent = v;
+      sel.appendChild(o); sel.value = v; inp.value = "";
+    });
+    c12Rem.addEventListener("click", () => {
+      const sel = document.getElementById("wf12-cmb");
+      if (sel.selectedIndex >= 0) sel.remove(sel.selectedIndex);
+    });
+  }
+
+  const pbAdd = document.querySelector('[data-demo="pb-add"]');
+  if (pbAdd) {
+    pbAdd.addEventListener("click", () => {
+      const cmb = document.getElementById("wf13-cmb");
+      const fill = document.getElementById("wf13-fill");
+      const ctr = document.getElementById("wf13-counter");
+      if (state.demo.pbDayIdx >= state.demo.pbDays.length) {
+        state.demo.pbDayIdx = 0;
+        cmb.innerHTML = "<option>Days...</option>";
+        fill.style.width = "0%";
+        if (ctr) ctr.textContent = "Value: 0 / 7 Days (Step = 1)";
+        return;
+      }
+      const day = state.demo.pbDays[state.demo.pbDayIdx++];
+      const opt = document.createElement("option");
+      opt.textContent = day; cmb.appendChild(opt); cmb.value = day;
+      fill.style.width = Math.round((state.demo.pbDayIdx / state.demo.pbDays.length) * 100) + "%";
+      if (ctr) ctr.textContent = `Value: ${state.demo.pbDayIdx} / 7 Days (Step = 1)`;
+    });
+  }
+
+  const tipBtn = document.querySelector('[data-demo="tip-btn"]');
+  const tipEl = document.getElementById("wf14-tip");
+  if (tipBtn && tipEl) {
+    tipBtn.addEventListener("mouseenter", () => { tipEl.style.display = "block"; });
+    tipBtn.addEventListener("mouseleave", () => { tipEl.style.display = "none"; });
+    tipBtn.addEventListener("click", () => { tipEl.style.display = tipEl.style.display === "none" ? "block" : "none"; });
+  }
+
+  const pChk = document.getElementById("wf15-chk");
+  if (pChk) {
+    pChk.addEventListener("change", () => {
+      const en = pChk.checked;
+      ["wf15-b1", "wf15-b2", "wf15-t1"].forEach(id => { document.getElementById(id).disabled = !en; });
+      document.getElementById("wf15-panel").style.opacity = en ? "1" : "0.45";
+    });
+  }
+
+  const tcTexts = [
+    "صفحة 1: إدارة الكتب (إضافة / تعديل / بحث)",
+    "صفحة 2: بيانات الطلاب والمستعيرين",
+    "صفحة 3: تقارير الكتب المتأخرة والغرامات"
+  ];
+  document.querySelectorAll('[data-demo="tc-tab"]').forEach(b => {
+    b.addEventListener("click", () => {
+      document.querySelectorAll('[data-demo="tc-tab"]').forEach(x => { x.style.background = "#E1E1E1"; });
+      b.style.background = "#FFFFFF";
+      document.getElementById("wf17-pane").textContent = tcTexts[Number(b.dataset.idx)];
+    });
+  });
+
+  const ofdOk = document.querySelector('[data-demo="ofd-ok"]');
+  const ofdCancel = document.querySelector('[data-demo="ofd-cancel"]');
+  if (ofdOk && ofdCancel) {
+    ofdOk.addEventListener("click", () => { document.getElementById("wf18-lbl").textContent = "C:\\Projects\\IT202\\Lecture_Notes.pdf"; });
+    ofdCancel.addEventListener("click", () => { document.getElementById("wf18-lbl").textContent = "No file selected!"; });
+  }
+
+  const sfdBtn = document.querySelector('[data-demo="sfd-save"]');
+  if (sfdBtn) {
+    sfdBtn.addEventListener("click", () => { document.getElementById("wf19-out").textContent = "Saved -> C:\\Projects\\IT202\\form_bg.jpg ✓"; });
+  }
+
+  document.querySelectorAll('[data-demo="pb-mode"]').forEach(b => {
+    b.addEventListener("click", () => {
+      const svg = document.getElementById("wf20-svg");
+      if (b.dataset.m === "Normal") svg.style.transform = "scale(0.85)";
+      else if (b.dataset.m === "Zoom") svg.style.transform = "scale(1.35)";
+      else svg.style.transform = "scale(1.9, 1.55)";
+    });
+  });
+
+  const ioW = document.querySelector('[data-demo="io-w"]');
+  const ioC = document.querySelector('[data-demo="io-clear"]');
+  const ioR = document.querySelector('[data-demo="io-r"]');
+  if (ioW && ioC && ioR) {
+    ioW.addEventListener("click", () => {
+      state.demo.fileText = document.getElementById("wf21-txt").value;
+      document.getElementById("wf21-status").textContent = "StreamWriter.Write() & Close() ✓";
+      showToast("تم الحفظ وإغلاق الـ Stream");
+    });
+    ioC.addEventListener("click", () => { document.getElementById("wf21-txt").value = ""; });
+    ioR.addEventListener("click", () => {
+      document.getElementById("wf21-txt").value = state.demo.fileText;
+      document.getElementById("wf21-status").textContent = "StreamReader.ReadToEnd() & Close() ✓";
+    });
+  }
+}
+
+function kindLabel(kind) {
+  if (kind === "mcq") return "اختيار من متعدد (MCQ)";
+  if (kind === "tf") return "صح أم خطأ (True / False)";
+  if (kind === "fill") return "أكمل الكود (Complete Code)";
+  return "سؤال ديزاين (Visual Design)";
+}
+
+function normalizeCodeAnswer(str) {
+  return String(str)
+    .trim()
+    .toLowerCase()
+    .replace(/\s+/g, "")
+    .replace(/^[\._]+/, "")
+    .replace(/;+$/, "")
+    .replace(/\(\)$/, "");
+}
+
+function checkQuestionCorrect(q, userVal) {
+  if (userVal === undefined || userVal === null || userVal === "") return false;
+  if (q.kind === "fill") {
+    const clean = normalizeCodeAnswer(userVal);
+    if (!clean) return false;
+    return q.answerText.some(a => normalizeCodeAnswer(a) === clean);
+  }
+  return Number(userVal) === q.ans;
+}
+
+function renderQuiz() {
+  const container = document.getElementById("quizContainer");
+  const filtered = QUIZ_QUESTIONS.filter(q => {
+    const setOk = state.qSet === "all" || q.set === Number(state.qSet);
+    const kindOk = state.qKind === "all" || q.kind === state.qKind;
+    return setOk && kindOk;
+  });
+
+  document.getElementById("quizTotal").textContent = filtered.length;
+  let score = 0;
+  let answeredCount = 0;
+  filtered.forEach(q => {
+    if (state.answered[q.id] !== undefined) {
+      answeredCount += 1;
+      if (checkQuestionCorrect(q, state.answered[q.id])) score += 1;
+    }
+  });
+  document.getElementById("quizScore").textContent = score;
+  const pct = filtered.length ? Math.round((answeredCount / filtered.length) * 100) : 0;
+  document.getElementById("quizProgressFill").style.width = pct + "%";
+
+  container.innerHTML = filtered.map((q, idx) => {
+    const userAns = state.answered[q.id];
+    const hasAns = userAns !== undefined;
+    const isCorrect = checkQuestionCorrect(q, userAns);
+
+    let interactionHtml = "";
+    if (q.kind === "fill") {
+      const val = hasAns ? userAns : (state.fillDrafts[q.id] || "");
+      interactionHtml = `
+        <div class="q-fill-row">
+          <input type="text" class="q-fill-input" id="qfill-${q.id}" value="${escapeHtml(val)}" placeholder="اكتب الإجابة هنا..." ${hasAns ? "disabled" : ""} />
+          <button type="button" class="nav-btn" data-check-fill="${q.id}" ${hasAns ? "disabled" : ""}>تحقق من الإجابة</button>
+        </div>
+      `;
+    } else {
+      interactionHtml = `
+        <div class="q-options">
+          ${q.opts.map((opt, oIdx) => {
+            let cls = "q-opt";
+            if (hasAns) {
+              if (oIdx === q.ans) cls += " correct";
+              else if (oIdx === userAns) cls += " wrong";
+            }
+            const prefix = q.kind === "tf" ? "" : `${String.fromCharCode(65 + oIdx)}. `;
+            return `<button type="button" class="${cls}" data-qid="${q.id}" data-oidx="${oIdx}" ${hasAns ? "disabled" : ""}>${prefix}${escapeHtml(opt)}</button>`;
+          }).join("")}
+        </div>
+      `;
     }
 
-    document.querySelectorAll("[data-view]").forEach(btn => {
-      btn.addEventListener("click", () => {
-        document.querySelectorAll("[data-view]").forEach(b => b.classList.remove("active"));
-        btn.classList.add("active");
-        document.querySelectorAll(".view-panel").forEach(p => p.classList.remove("active"));
-        document.getElementById(btn.dataset.view).classList.add("active");
-      });
-    });
+    const expectedNote = q.kind === "fill" && !isCorrect ? ` (الإجابة الصحيحة: <code class="ltr">${escapeHtml(q.answerText[0])}</code>)` : "";
 
-    document.querySelectorAll("[data-ch]").forEach(btn => {
-      btn.addEventListener("click", () => {
-        document.querySelectorAll("[data-ch]").forEach(b => b.classList.remove("active"));
-        btn.classList.add("active");
-        state.chFilter = btn.dataset.ch;
-        renderTools();
-      });
-    });
+    return `
+      <div class="quiz-card">
+        <div class="quiz-meta">
+          <span class="q-type ${q.kind}">${kindLabel(q.kind)}</span>
+          <span class="chapter-tag ch-${q.ch}">Chapter ${q.ch} · Q${idx + 1}</span>
+        </div>
+        <p class="q-question">${escapeHtml(q.q)}</p>
+        ${q.code ? `<pre class="q-code">${escapeHtml(q.code)}</pre>` : ""}
+        ${q.designHtml ? `<div class="q-design-box">${q.designHtml}</div>` : ""}
+        ${interactionHtml}
+        <div class="q-feedback ${hasAns ? "show " + (isCorrect ? "ok" : "bad") : ""}">
+          <strong>${isCorrect ? "إجابة صحيحة ✓" : "إجابة غير صحيحة ✕"}</strong>${expectedNote} — ${q.explain}
+        </div>
+      </div>
+    `;
+  }).join("");
 
-    document.getElementById("toolSearch").addEventListener("input", (e) => {
-      state.search = e.target.value;
-      renderTools();
-    });
-
-    document.querySelectorAll("[data-qfilter]").forEach(btn => {
-      btn.addEventListener("click", () => {
-        document.querySelectorAll("[data-qfilter]").forEach(b => b.classList.remove("active"));
-        btn.classList.add("active");
-        state.qType = btn.dataset.qfilter;
-        renderQuiz();
-      });
-    });
-
-    document.querySelectorAll("[data-qch]").forEach(btn => {
-      btn.addEventListener("click", () => {
-        document.querySelectorAll("[data-qch]").forEach(b => b.classList.remove("active"));
-        btn.classList.add("active");
-        state.qCh = btn.dataset.qch;
-        renderQuiz();
-      });
-    });
-
-    document.getElementById("resetQuizBtn").addEventListener("click", () => {
-      state.answered = {};
+  document.querySelectorAll(".q-opt[data-qid]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      state.answered[Number(btn.dataset.qid)] = Number(btn.dataset.oidx);
       renderQuiz();
-      showToast("تمت إعادة الاختبار");
     });
+  });
 
-    document.querySelectorAll("[data-jump-view]").forEach(btn => {
+  document.querySelectorAll("[data-check-fill]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const qid = Number(btn.dataset.checkFill);
+      const inp = document.getElementById(`qfill-${qid}`);
+      const val = inp ? inp.value.trim() : "";
+      if (!val) { showToast("اكتب إجابتك أولاً"); return; }
+      state.answered[qid] = val;
+      renderQuiz();
+    });
+  });
+}
+
+function formatClock(sec) {
+  const m = Math.floor(sec / 60);
+  const s = sec % 60;
+  return `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
+}
+
+function startExam() {
+  const exam = EXAMS[state.selectedExamId];
+  state.examRunning = true;
+  state.examSubmitted = false;
+  state.examAnswers = {};
+  state.examSecondsLeft = state.examMins * 60;
+
+  document.getElementById("examSetupCard").style.display = "none";
+  document.getElementById("examActiveArea").style.display = "block";
+  document.getElementById("examResultBanner").style.display = "none";
+  document.getElementById("examLiveTitle").textContent = exam.title;
+  document.getElementById("submitExamBtn").disabled = false;
+
+  const clockBox = document.getElementById("examClockBox");
+  clearInterval(state.examTimerHandle);
+  if (state.examUseTimer) {
+    clockBox.style.display = "block";
+    clockBox.classList.remove("urgent");
+    clockBox.textContent = formatClock(state.examSecondsLeft);
+    state.examTimerHandle = setInterval(() => {
+      state.examSecondsLeft -= 1;
+      clockBox.textContent = formatClock(Math.max(0, state.examSecondsLeft));
+      if (state.examSecondsLeft <= 60) clockBox.classList.add("urgent");
+      if (state.examSecondsLeft <= 0) {
+        clearInterval(state.examTimerHandle);
+        showToast("انتهى وقت الامتحان — تم التصحيح تلقائياً");
+        submitExam();
+      }
+    }, 1000);
+  } else {
+    clockBox.style.display = "none";
+  }
+
+  renderExamQuestions();
+}
+
+function renderExamQuestions() {
+  const exam = EXAMS[state.selectedExamId];
+  const qs = exam.questions;
+  const answeredCount = qs.filter(q => state.examAnswers[q.id] !== undefined && state.examAnswers[q.id] !== "").length;
+  document.getElementById("examAnsweredMeta").textContent = `تم حل ${answeredCount} من ${qs.length} سؤال`;
+
+  document.getElementById("examQuestionsList").innerHTML = qs.map((q, idx) => {
+    const userAns = state.examAnswers[q.id];
+    const submitted = state.examSubmitted;
+    const isCorrect = checkQuestionCorrect(q, userAns);
+
+    let bodyHtml = "";
+    if (q.kind === "fill") {
+      bodyHtml = `
+        <div class="q-fill-row">
+          <input type="text" class="q-fill-input" data-exam-fill="${q.id}" value="${escapeHtml(userAns || "")}" placeholder="اكتب الإجابة هنا..." ${submitted ? "disabled" : ""} />
+        </div>
+      `;
+    } else {
+      bodyHtml = `
+        <div class="q-options">
+          ${q.opts.map((opt, oIdx) => {
+            let cls = "q-opt";
+            if (submitted) {
+              if (oIdx === q.ans) cls += " correct";
+              else if (oIdx === userAns) cls += " wrong";
+            } else if (oIdx === userAns) {
+              cls += " chosen";
+            }
+            const prefix = q.kind === "tf" ? "" : `${String.fromCharCode(65 + oIdx)}. `;
+            return `<button type="button" class="${cls}" data-eqid="${q.id}" data-eoidx="${oIdx}" ${submitted ? "disabled" : ""}>${prefix}${escapeHtml(opt)}</button>`;
+          }).join("")}
+        </div>
+      `;
+    }
+
+    const expectedNote = q.kind === "fill" && !isCorrect ? ` (الإجابة الصحيحة: <code class="ltr">${escapeHtml(q.answerText[0])}</code>)` : "";
+
+    return `
+      <div class="quiz-card">
+        <div class="quiz-meta">
+          <span class="q-type ${q.kind}">${kindLabel(q.kind)}</span>
+          <span class="chapter-tag ch-${q.ch}">سؤال ${idx + 1} · Chapter ${q.ch}</span>
+        </div>
+        <p class="q-question">${escapeHtml(q.q)}</p>
+        ${q.code ? `<pre class="q-code">${escapeHtml(q.code)}</pre>` : ""}
+        ${q.designHtml ? `<div class="q-design-box">${q.designHtml}</div>` : ""}
+        ${bodyHtml}
+        <div class="q-feedback ${submitted ? "show " + (isCorrect ? "ok" : "bad") : ""}">
+          <strong>${isCorrect ? "إجابة صحيحة ✓" : "إجابة غير صحيحة ✕"}</strong>${expectedNote} — ${q.explain}
+        </div>
+      </div>
+    `;
+  }).join("");
+
+  if (!state.examSubmitted) {
+    document.querySelectorAll("[data-eqid]").forEach(btn => {
       btn.addEventListener("click", () => {
-        const target = btn.dataset.jumpView;
-        document.querySelectorAll("[data-view]").forEach(b => b.classList.toggle("active", b.dataset.view === target));
-        document.querySelectorAll(".view-panel").forEach(p => p.classList.toggle("active", p.id === target));
-        window.scrollTo({ top: 0, behavior: "smooth" });
+        state.examAnswers[Number(btn.dataset.eqid)] = Number(btn.dataset.eoidx);
+        renderExamQuestions();
       });
     });
-
-    document.getElementById("backToTopBtn").addEventListener("click", () => {
-      window.scrollTo({ top: 0, behavior: "smooth" });
+    document.querySelectorAll("[data-exam-fill]").forEach(inp => {
+      inp.addEventListener("input", () => {
+        state.examAnswers[Number(inp.dataset.examFill)] = inp.value.trim();
+        const cnt = qs.filter(q => state.examAnswers[q.id] !== undefined && state.examAnswers[q.id] !== "").length;
+        document.getElementById("examAnsweredMeta").textContent = `تم حل ${cnt} من ${qs.length} سؤال`;
+      });
     });
+  }
+}
 
+function submitExam() {
+  clearInterval(state.examTimerHandle);
+  state.examSubmitted = true;
+  document.getElementById("submitExamBtn").disabled = true;
+
+  const exam = EXAMS[state.selectedExamId];
+  const qs = exam.questions;
+  let correct = 0;
+  qs.forEach(q => {
+    if (checkQuestionCorrect(q, state.examAnswers[q.id])) correct += 1;
+  });
+  const pct = Math.round((correct / qs.length) * 100);
+  let grade = "يحتاج مراجعة";
+  if (pct >= 90) grade = "ممتاز 🏆";
+  else if (pct >= 75) grade = "جيد جداً ⭐";
+  else if (pct >= 60) grade = "جيد ✓";
+
+  const banner = document.getElementById("examResultBanner");
+  banner.style.display = "block";
+  banner.innerHTML = `
+    <div class="exam-result-card">
+      <div>
+        <h3 style="margin:0 0 4px;">نتيجة الامتحان: ${correct} / ${qs.length} (${pct}%)</h3>
+        <div style="font-weight:700;color:var(--ink2);">التقدير: ${grade} — راجع تصحيح وشرح كل سؤال بالأسفل</div>
+      </div>
+      <button type="button" class="start-exam-btn" id="retakeExamBtn">إعادة الامتحان</button>
+    </div>
+  `;
+  document.getElementById("retakeExamBtn").addEventListener("click", startExam);
+  renderExamQuestions();
+  window.scrollTo({ top: 180, behavior: "smooth" });
+}
+
+const SUMMARY_SPECS = {
+  1: ["Text", "Name", "StartPosition", "ControlBox", "Opacity", "Load"],
+  2: ["Text", "BackColor", "FlatStyle", "Enabled", "Visible", "Click"],
+  3: ["Text", "Font", "ForeColor", "AutoSize", "TextAlign"],
+  4: ["Text", "UseSystemPasswordChar", "Multiline", "ReadOnly", "TextChanged", "Clear()"],
+  5: ["this.Show()", "this.Hide()", "this.Close()", "Load"],
+  6: ["Interval", "Enabled", "Tick", "timer1.Start()", "timer1.Stop()"],
+  7: ["Checked", "CheckState", "Text", "CheckedChanged"],
+  8: ["Checked", "Text", "CheckedChanged"],
+  9: ["Items", "Text", "ShortcutKeys", "Click"],
+  10: ["Items", "ContextMenuStrip", "Click"],
+  11: ["Items", "DropDownStyle", "AutoCompleteMode", "AutoCompleteSource", "SelectedIndexChanged"],
+  12: ["SelectedIndex", "SelectedItem", "Items.Add", "Items.Remove"],
+  13: ["Minimum", "Maximum", "Step", "Value", "Style", "PerformStep()"],
+  14: ["IsBalloon", "ToolTipIcon", "ToolTipTitle", "Popup", "SetToolTip"],
+  15: ["Enabled", "Visible", "BorderStyle", "AutoScroll", "BackColor"],
+  16: ["Text", "Enabled", "Visible", "ForeColor", "Enter"],
+  17: ["Dock", "TabPages", "SelectedIndex", "SelectedIndexChanged", "TabPages.Add"],
+  18: ["Filter", "FileName", "Title", "InitialDirectory", "ShowDialog()"],
+  19: ["Filter", "FileName", "DefaultExt", "FileOk", "ShowDialog()"],
+  20: ["Image", "SizeMode", "BorderStyle", "Image.FromFile"],
+  21: ["FileMode", "FileAccess", "ReadToEnd()", "Write", "Close()"]
+};
+
+function renderSummaryTable() {
+  const container = document.getElementById("summaryContainer");
+  if (!container) return;
+
+  let html = "";
+  [5, 6, 7, 8].forEach(ch => {
+    const chTools = TOOLS.filter(t => t.ch === ch);
+    html += `
+      <div class="chapter-banner ch-${ch}">
+        <h2>${CHAPTER_NAMES[ch]}</h2>
+        <span class="chapter-pill">CHAPTER 0${ch}</span>
+      </div>
+      <div class="summary-grid">
+        ${chTools.map(t => {
+          const highlights = SUMMARY_SPECS[t.id] || [...t.props.slice(0, 3), ...t.events.slice(0, 1)];
+          const propsHtml = highlights.map(term => `
+            <div class="summary-prop-line">
+              <span class="summary-prop-code">${escapeHtml(term)}</span>
+              <span>${escapeHtml(lookupGlossary(term))}</span>
+            </div>
+          `).join("");
+
+          return `
+            <article class="summary-card ch-${t.ch}">
+              <div class="summary-card-head">
+                <div class="summary-card-title">
+                  <span class="summary-card-num">${String(t.id).padStart(2, "0")}</span>
+                  <div>
+                    <strong class="ltr" style="font-size:1rem;color:var(--ink);">${escapeHtml(t.name)}</strong>
+                    <div style="font-size:0.82rem;color:var(--ink2);font-weight:600;">${escapeHtml(t.ar)}</div>
+                  </div>
+                </div>
+                <span class="chapter-tag ch-${t.ch}">Chapter ${t.ch}</span>
+              </div>
+              <div class="summary-card-body">
+                <p class="summary-what">${t.what}</p>
+                <div class="summary-props-list">${propsHtml}</div>
+              </div>
+            </article>
+          `;
+        }).join("")}
+      </div>
+    `;
+  });
+
+  container.innerHTML = html;
+}
+
+document.querySelectorAll("[data-view]").forEach(btn => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll("[data-view]").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    document.querySelectorAll(".view-panel").forEach(p => p.classList.remove("active"));
+    document.getElementById(btn.dataset.view).classList.add("active");
+  });
+});
+
+document.querySelectorAll("[data-ch]").forEach(btn => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll("[data-ch]").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    state.chFilter = btn.dataset.ch;
     renderTools();
+  });
+});
+
+document.getElementById("toolSearch").addEventListener("input", (e) => {
+  state.search = e.target.value;
+  renderTools();
+});
+
+document.querySelectorAll("[data-qset]").forEach(btn => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll("[data-qset]").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    state.qSet = btn.dataset.qset;
     renderQuiz();
-    renderSummaryTable();
+  });
+});
+
+document.querySelectorAll("[data-qkind]").forEach(btn => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll("[data-qkind]").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    state.qKind = btn.dataset.qkind;
+    renderQuiz();
+  });
+});
+
+document.getElementById("resetQuizBtn").addEventListener("click", () => {
+  state.answered = {};
+  state.fillDrafts = {};
+  renderQuiz();
+  showToast("تمت إعادة الاختبار");
+});
+
+document.querySelectorAll(".exam-select-card").forEach(card => {
+  card.addEventListener("click", () => {
+    document.querySelectorAll(".exam-select-card").forEach(c => c.classList.remove("selected"));
+    card.classList.add("selected");
+    state.selectedExamId = Number(card.dataset.examId);
+  });
+});
+
+document.getElementById("examUseTimer").addEventListener("change", (e) => {
+  state.examUseTimer = e.target.checked;
+  document.getElementById("timerDurationGroup").style.opacity = state.examUseTimer ? "1" : "0.4";
+});
+
+document.querySelectorAll("[data-mins]").forEach(btn => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll("[data-mins]").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    state.examMins = Number(btn.dataset.mins);
+  });
+});
+
+document.getElementById("startExamBtn").addEventListener("click", startExam);
+document.getElementById("submitExamBtn").addEventListener("click", submitExam);
+document.getElementById("exitExamBtn").addEventListener("click", () => {
+  clearInterval(state.examTimerHandle);
+  state.examRunning = false;
+  document.getElementById("examActiveArea").style.display = "none";
+  document.getElementById("examSetupCard").style.display = "block";
+});
+
+document.querySelectorAll("[data-jump-view]").forEach(btn => {
+  btn.addEventListener("click", () => {
+    const target = btn.dataset.jumpView;
+    document.querySelectorAll("[data-view]").forEach(b => b.classList.toggle("active", b.dataset.view === target));
+    document.querySelectorAll(".view-panel").forEach(p => p.classList.toggle("active", p.id === target));
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  });
+});
+
+document.getElementById("backToTopBtn").addEventListener("click", () => {
+  window.scrollTo({ top: 0, behavior: "smooth" });
+});
+
+renderTools();
+renderQuiz();
+renderSummaryTable();
