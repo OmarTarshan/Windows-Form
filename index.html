@@ -17,9 +17,10 @@
         <span class="en-title">Windows Forms Tools</span>
       </a>
       <nav class="nav-tabs" aria-label="أقسام الموقع">
-        <button type="button" class="nav-btn active" data-view="toolsView">الأدوات والديزاين (21)</button>
-        <button type="button" class="nav-btn" data-view="quizView">بنك الأسئلة (20)</button>
-        <button type="button" class="nav-btn" data-view="summaryView">الملخص والامتحانات</button>
+        <button type="button" class="nav-btn active" data-view="toolsView">الأدوات والمعاينة (21)</button>
+        <button type="button" class="nav-btn" data-view="quizView">الاختبارات التدريبية</button>
+        <button type="button" class="nav-btn" data-view="examsView">الامتحانات الشاملة</button>
+        <button type="button" class="nav-btn" data-view="summaryView">الملخص السريع</button>
       </nav>
     </div>
   </header>
@@ -30,9 +31,9 @@
       <div class="hero-grid">
         <div>
           <span class="hero-kicker" dir="ltr">IT202 · VISUAL PROGRAMMING (C#)</span>
-          <h1>شرح كل أدوات <span class="en-title">Windows Forms</span> بأمثلة السلايدات وتجربة ديزاين حقيقية</h1>
+          <h1>شرح كل أدوات <span class="en-title">Windows Forms</span> مع الكود ومعاينة تفاعلية</h1>
           <p>
-            كل أداة مترتبة بنفس ترتيب المحاضرات (من <span class="ltr">Chapter 5</span> لحد <span class="ltr">Chapter 8</span>)، ومعاها شباك <span class="ltr">Visual Studio WinForms</span> تقدر تبدّل فيه بين وضع <strong>Design</strong> و <strong>Run</strong>، ولما تقف على سطر في الكود بينوّرلك الجزء اللي بيأثر عليه في الديزاين فوراً!
+            كل أداة مترتبة بنفس ترتيب المنهج من <span class="ltr">Chapter 5</span> لحد <span class="ltr">Chapter 8</span> مع شرح واضح لكل خاصية (<span class="ltr">Property</span>) وحدث (<span class="ltr">Event</span>) ودالة، ومعاينة تفاعلية حية لكل أداة بنظام <span class="ltr">Windows Forms</span> مع اختبارات تدريبية وامتحانات شاملة بتصحيح تلقائي.
           </p>
         </div>
         <div class="hero-stats">
@@ -45,12 +46,12 @@
             <div class="stat-label">فصول دراسية</div>
           </div>
           <div class="stat-box s3">
-            <div class="stat-num">20</div>
-            <div class="stat-label">سؤال تفاعلي بالشرح</div>
+            <div class="stat-num">30</div>
+            <div class="stat-label">سؤال تدريبي متنوع</div>
           </div>
           <div class="stat-box s4">
-            <div class="stat-num" dir="ltr">LIVE</div>
-            <div class="stat-label">أمثلة كود ومعاينة حية</div>
+            <div class="stat-num">2</div>
+            <div class="stat-label">امتحان شامل</div>
           </div>
         </div>
       </div>
@@ -65,7 +66,7 @@
           <button type="button" class="filter-chip" data-ch="7">Chapter 7 · الحاويات والتقدم</button>
           <button type="button" class="filter-chip" data-ch="8">Chapter 8 · الملفات والصور</button>
         </div>
-        <input type="search" id="toolSearch" class="search-input" placeholder="ابحث بأي أداة أو خاصية (مثلاً Timer, Zoom, Filter)..." />
+        <input type="search" id="toolSearch" class="search-input" placeholder="ابحث باسم الأداة أو الخاصية أو الحدث (مثلاً CheckBox, Timer, Filter)..." />
       </div>
 
       <div id="toolsContainer"></div>
@@ -74,14 +75,29 @@
     <section id="quizView" class="view-panel">
       <div class="quiz-header-card">
         <div>
-          <h2 style="margin:0 0 6px;">بنك الأسئلة التفاعلي — أسئلة السلايدات + أسئلة إضافية</h2>
+          <h2 style="margin:0 0 6px;">الاختبارات التدريبية المتنوعة</h2>
           <p style="margin:0;color:var(--ink2);font-size:0.94rem;">
-            الأسئلة بالإنجليزي زي الامتحان، ومع كل إجابة بيظهرلك التفسير بالعربي عشان تثبت الفكرة.
+            أسئلة متنوعة (اختيار من متعدد، صح أم خطأ، أكمل الكود، وأسئلة ديزاين) مع شرح واضح بالعربي لكل إجابة.
           </p>
         </div>
         <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
-          <div class="score-pill">النتيجة: <span id="quizScore">0</span> / <span id="quizTotal">20</span></div>
+          <div class="score-pill">النتيجة: <span id="quizScore">0</span> / <span id="quizTotal">0</span></div>
           <button type="button" class="nav-btn" id="resetQuizBtn">إعادة الاختبار</button>
+        </div>
+      </div>
+
+      <div class="controls-bar">
+        <div class="chip-group" id="quizSetTabs">
+          <button type="button" class="filter-chip active" data-qset="1">الاختبار الأول (15 سؤال · Ch 5–6)</button>
+          <button type="button" class="filter-chip" data-qset="2">الاختبار الثاني (15 سؤال · Ch 7–8)</button>
+          <button type="button" class="filter-chip" data-qset="all">كل الأسئلة معاً (30 سؤال)</button>
+        </div>
+        <div class="chip-group" id="quizKindFilters">
+          <button type="button" class="filter-chip active" data-qkind="all">كل الأنواع</button>
+          <button type="button" class="filter-chip" data-qkind="mcq">اختياري</button>
+          <button type="button" class="filter-chip" data-qkind="tf">صح / خطأ</button>
+          <button type="button" class="filter-chip" data-qkind="fill">أكمل الكود</button>
+          <button type="button" class="filter-chip" data-qkind="design">ديزاين</button>
         </div>
       </div>
 
@@ -89,47 +105,82 @@
         <div class="quiz-progress-fill" id="quizProgressFill"></div>
       </div>
 
-      <div class="controls-bar">
-        <div class="chip-group" id="quizFilters">
-          <button type="button" class="filter-chip active" data-qfilter="all">كل الأسئلة</button>
-          <button type="button" class="filter-chip" data-qfilter="slide">أسئلة وتمارين السلايدات</button>
-          <button type="button" class="filter-chip" data-qfilter="extra">أسئلة إضافية للتدريب</button>
-        </div>
-        <div class="chip-group" id="quizChFilters">
-          <button type="button" class="filter-chip active" data-qch="all">كل الفصول</button>
-          <button type="button" class="filter-chip" data-qch="5">Ch 5</button>
-          <button type="button" class="filter-chip" data-qch="6">Ch 6</button>
-          <button type="button" class="filter-chip" data-qch="7">Ch 7</button>
-          <button type="button" class="filter-chip" data-qch="8">Ch 8</button>
-        </div>
-      </div>
-
       <div id="quizContainer"></div>
     </section>
 
-    <section id="summaryView" class="view-panel">
-      <h2 style="margin:0 0 14px;">جدول المراجعة السريعة لجميع الأدوات (21 أداة)</h2>
-      <div class="table-card">
-        <table>
-          <thead>
-            <tr>
-              <th>الأداة / الموضوع</th>
-              <th>الفصل</th>
-              <th>بتفيدني في إيه باختصار؟</th>
-              <th>أهم خاصية / حدث / دالة</th>
-            </tr>
-          </thead>
-          <tbody id="summaryTableBody"></tbody>
-        </table>
+    <section id="examsView" class="view-panel">
+      <div class="exam-setup-card" id="examSetupCard">
+        <div class="exam-setup-top">
+          <div>
+            <h2 style="margin:0 0 6px;">الامتحانات الشاملة</h2>
+            <p style="margin:0;color:var(--ink2);font-size:0.95rem;">
+              اختر الامتحان اللي عايز تمتحنه، وحدد لو حابب تشغل تايمر للوقت أو تحل براحتك بدون وقت، وفي الآخر هيطلعلك التقدير والدرجة وتصحيح كل سؤال بالشرح.
+            </p>
+          </div>
+        </div>
+
+        <div class="exam-cards-grid">
+          <div class="exam-select-card selected" data-exam-id="1">
+            <div class="exam-card-head">
+              <span class="chapter-tag">EXAM 01</span>
+              <span class="exam-badge-count">30 سؤال متنوع</span>
+            </div>
+            <h3>الامتحان الشامل الأول</h3>
+            <p>30 سؤالاً متنوعاً على الفصول من 5 إلى 8 (اختياري، صح أم خطأ، أكمل الكود، وأسئلة ديزاين) بأفكار مستقلة عن الاختبارات التدريبية.</p>
+          </div>
+
+          <div class="exam-select-card" data-exam-id="2">
+            <div class="exam-card-head">
+              <span class="chapter-tag">EXAM 02</span>
+              <span class="exam-badge-count">30 سؤال متنوع</span>
+            </div>
+            <h3>الامتحان الشامل الثاني</h3>
+            <p>30 سؤالاً بأفكار وتطبيقات مختلفة على جميع أدوات المنهج مع تصحيح تلقائي وشرح كامل لكل إجابة.</p>
+          </div>
+        </div>
+
+        <div class="exam-timer-config">
+          <label class="timer-toggle-label">
+            <input type="checkbox" id="examUseTimer" checked />
+            <span>تفعيل تايمر الامتحان (اختياري)</span>
+          </label>
+          <div class="timer-duration-group" id="timerDurationGroup">
+            <button type="button" class="filter-chip" data-mins="15">15 دقيقة</button>
+            <button type="button" class="filter-chip active" data-mins="25">25 دقيقة</button>
+            <button type="button" class="filter-chip" data-mins="35">35 دقيقة</button>
+          </div>
+          <button type="button" class="start-exam-btn" id="startExamBtn">ابدأ الامتحان الآن</button>
+        </div>
       </div>
 
-      <div class="exams-soon">
-        <span class="chapter-pill">قسم الامتحانات</span>
-        <h3 style="margin:12px 0 6px;">قسم الامتحانات المجمعة (قريباً)</h3>
-        <p style="margin:0;color:var(--ink2);max-width:60ch;margin-inline:auto;">
-          المساحة دي مخصصة لإضافة نماذج امتحانات كاملة بوقت محدد وتصحيح تلقائي بعد ما تخلص مراجعة الأدوات وحل بنك الأسئلة.
-        </p>
+      <div id="examActiveArea" style="display:none;">
+        <div class="exam-live-bar">
+          <div>
+            <strong id="examLiveTitle" style="font-size:1.05rem;"></strong>
+            <div id="examAnsweredMeta" style="font-size:0.85rem;color:var(--ink2);">تم حل 0 من 30 سؤال</div>
+          </div>
+          <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+            <div class="exam-clock-box" id="examClockBox" dir="ltr">25:00</div>
+            <button type="button" class="start-exam-btn" id="submitExamBtn">إنهاء وتصحيح الامتحان</button>
+            <button type="button" class="nav-btn" id="exitExamBtn">رجوع لاختيار الامتحان</button>
+          </div>
+        </div>
+
+        <div id="examResultBanner" style="display:none;"></div>
+        <div id="examQuestionsList"></div>
       </div>
+    </section>
+
+    <section id="summaryView" class="view-panel">
+      <div class="quiz-header-card" style="margin-bottom:20px;">
+        <div>
+          <h2 style="margin:0 0 6px;">الملخص السريع لجميع الأدوات (21 أداة)</h2>
+          <p style="margin:0;color:var(--ink2);font-size:0.94rem;">
+            مراجعة مركّزة لكل أداة: وظيفتها باختصار وأهم خصائصها وأحداثها ودوالها في عجالة، مرتبة حسب الفصول.
+          </p>
+        </div>
+      </div>
+      <div id="summaryContainer"></div>
     </section>
   </main>
 
@@ -141,9 +192,10 @@
           <span>Eng. Omar Tarshan</span>
         </div>
         <div class="footer-links">
-          <button type="button" class="footer-link-btn" data-jump-view="toolsView">الأدوات والديزاين</button>
-          <button type="button" class="footer-link-btn" data-jump-view="quizView">بنك الأسئلة</button>
-          <button type="button" class="footer-link-btn" data-jump-view="summaryView">الملخص والامتحانات</button>
+          <button type="button" class="footer-link-btn" data-jump-view="toolsView">الأدوات والمعاينة</button>
+          <button type="button" class="footer-link-btn" data-jump-view="quizView">الاختبارات التدريبية</button>
+          <button type="button" class="footer-link-btn" data-jump-view="examsView">الامتحانات الشاملة</button>
+          <button type="button" class="footer-link-btn" data-jump-view="summaryView">الملخص السريع</button>
           <button type="button" class="footer-link-btn" id="backToTopBtn">↑ العودة للأعلى</button>
         </div>
       </div>
