@@ -301,25 +301,32 @@
           </div>
         </div>
 
-        ${fcFlipped ? `
-          <div class="fc-rate-grid">
-            <button type="button" class="nav-btn" id="fcReviewBtn" style="border-color:var(--amber);color:var(--amber);">تحتاج مراجعة</button>
-            <button type="button" class="start-exam-btn" id="fcKnowBtn">أعرفها جيداً ✓</button>
-          </div>
-        ` : `
-          <div style="text-align:center;">
-            <button type="button" class="start-exam-btn" id="fcFlipBtn">اقلب البطاقة ↻</button>
-          </div>
-        `}
+        <div class="fc-rate-grid" id="fcRateGrid" style="display:${fcFlipped ? "grid" : "none"};">
+          <button type="button" class="nav-btn" id="fcReviewBtn" style="border-color:var(--amber);color:var(--amber);">تحتاج مراجعة</button>
+          <button type="button" class="start-exam-btn" id="fcKnowBtn">أعرفها جيداً ✓</button>
+        </div>
+        <div id="fcFlipWrap" style="text-align:center;display:${fcFlipped ? "none" : "block"};">
+          <button type="button" class="start-exam-btn" id="fcFlipBtn">اقلب البطاقة ↻</button>
+        </div>
       </div>
     `;
 
-    document.getElementById("fcScene").addEventListener("click", () => {
-      fcFlipped = !fcFlipped;
-      renderFlashcards();
+    function toggleWfFlip(nextVal) {
+      fcFlipped = typeof nextVal === "boolean" ? nextVal : !fcFlipped;
+      const cardEl = container.querySelector(".fc-card");
+      const rateGrid = document.getElementById("fcRateGrid");
+      const flipWrap = document.getElementById("fcFlipWrap");
+      if (cardEl) cardEl.classList.toggle("flipped", fcFlipped);
+      if (rateGrid) rateGrid.style.display = fcFlipped ? "grid" : "none";
+      if (flipWrap) flipWrap.style.display = fcFlipped ? "none" : "block";
+    }
+
+    document.getElementById("fcScene").addEventListener("click", (e) => {
+      if (e.target.closest("[data-bm-type]")) return;
+      toggleWfFlip();
     });
     const flipBtn = document.getElementById("fcFlipBtn");
-    if (flipBtn) flipBtn.addEventListener("click", () => { fcFlipped = true; renderFlashcards(); });
+    if (flipBtn) flipBtn.addEventListener("click", () => toggleWfFlip(true));
 
     document.getElementById("fcPrevBtn").addEventListener("click", () => {
       if (fcIdx > 0) { fcIdx--; fcFlipped = false; renderFlashcards(); }
