@@ -378,7 +378,7 @@
       ch: 5,
       title: "تغيير نص ولون خلفية Label",
       prompt: "اكتب كود C# يغيّر نص الأداة lblTitle إلى \"Welcome\" ويغيّر لون خلفيتها (BackColor) إلى اللون الأزرق (Color.Blue).",
-      starter: "// اكتب الكود هنا\n",
+      placeholder: 'lblTitle.Text = "Welcome";\nlblTitle.BackColor = Color.Blue;',
       hint: "استخدم الخاصيتين lblTitle.Text و lblTitle.BackColor = Color.Blue; ولا تنسَ الفاصلة المنقوطة ;",
       solution: 'lblTitle.Text = "Welcome";\nlblTitle.BackColor = Color.Blue;',
       validate(raw) {
@@ -399,7 +399,7 @@
       ch: 5,
       title: "جمع رقمين من TextBox وعرض النتيجة في Label",
       prompt: "اقرأ رقمين من txtNum1 و txtNum2 (باستخدام int.Parse أو Convert.ToInt32 أو double.Parse)، واجمعهما ثم اعرض الناتج في lblResult.Text.",
-      starter: "// اقرأ txtNum1 و txtNum2 واعرض المجموع في lblResult\n",
+      placeholder: "اقرأ txtNum1 و txtNum2 ثم اجمعهما واعرض الناتج في lblResult.Text ...",
       hint: "حوّل النص لرقم بـ int.Parse(txtNum1.Text) أو Convert.ToInt32(txtNum1.Text)، ثم حوّل الناتج لنص بـ .ToString() أو Convert.ToString(...).",
       solution: "int a = Convert.ToInt32(txtNum1.Text);\nint b = Convert.ToInt32(txtNum2.Text);\nlblResult.Text = (a + b).ToString();",
       validate(raw) {
@@ -608,7 +608,8 @@
 
     container.innerHTML = list.map((ch, i) => {
       const solved = solvedCodes.includes(ch.id);
-      const val = codeDrafts[ch.id] !== undefined ? codeDrafts[ch.id] : ch.starter;
+      const val = codeDrafts[ch.id] !== undefined ? codeDrafts[ch.id] : "";
+      const ph = ch.placeholder || "Write your C# code here...";
       const fb = codeFeedback[ch.id];
 
       return `
@@ -623,7 +624,7 @@
 
           <p style="margin:0;font-size:0.94rem;color:var(--ink2);line-height:1.7;">${escapeHtml(ch.prompt)}</p>
 
-          <textarea class="coding-editor" id="code-ed-${ch.id}" spellcheck="false" placeholder="Write your C# code here...">${escapeHtml(val)}</textarea>
+          <textarea dir="ltr" class="coding-editor" id="code-ed-${ch.id}" spellcheck="false" placeholder="${escapeHtml(ph)}">${escapeHtml(val)}</textarea>
 
           <div class="coding-actions">
             <button type="button" class="start-exam-btn" data-run-cs="${ch.id}">تحقق من الكود ✓</button>
