@@ -2394,3 +2394,60 @@ tr:hover td {
     position: static;
   }
 }
+
+/* Compact Mobile Navbar (<= 768px): Single Top Row + Horizontal Scrollable Tab Strip */
+@media (max-width: 768px) {
+  .topbar-inner {
+    padding: 8px 12px;
+    gap: 8px 10px;
+  }
+
+  .brand {
+    gap: 7px;
+    font-size: 0.92rem;
+    flex-shrink: 0;
+  }
+
+  .brand-badge {
+    font-size: 0.76rem;
+    padding: 4px 8px;
+  }
+
+  .topbar-actions {
+    gap: 6px;
+    flex-shrink: 0;
+  }
+
+  .topbar-actions .icon-action-btn {
+    padding: 5px 9px;
+    font-size: 0.78rem;
+  }
+
+  .nav-tabs {
+    order: 3;
+    width: 100%;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    gap: 6px;
+    padding: 2px 1px 4px;
+  }
+
+  .nav-tabs::-webkit-scrollbar {
+    display: none;
+  }
+
+  .nav-btn {
+    flex-shrink: 0;
+    white-space: nowrap;
+    padding: 6px 11px;
+    font-size: 0.8rem;
+  }
+}
+
+@media (max-width: 420px) {
+  .brand .en-title {
+    display: none;
+  }
+}
