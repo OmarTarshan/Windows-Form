@@ -1,12 +1,12 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="ar" dir="rtl" data-theme="light">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>IT202 — Windows Forms Tools</title>
+  <title>IT202 — C# Windows Forms</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="css/style.css" />
 </head>
 <body>
@@ -14,14 +14,26 @@
     <div class="topbar-inner">
       <a href="#top" class="brand">
         <span class="brand-badge" dir="ltr">IT202 · C#</span>
-        <span class="en-title">Windows Forms Tools</span>
+        <span class="en-title">Windows Forms</span>
       </a>
       <nav class="nav-tabs" aria-label="أقسام الموقع">
-        <button type="button" class="nav-btn active" data-view="toolsView">الأدوات والمعاينة (21)</button>
-        <button type="button" class="nav-btn" data-view="quizView">الاختبارات التدريبية</button>
-        <button type="button" class="nav-btn" data-view="examsView">الامتحانات الشاملة</button>
-        <button type="button" class="nav-btn" data-view="summaryView">الملخص السريع</button>
+        <button type="button" class="nav-btn active" data-view="toolsView">الأدوات (21)</button>
+        <button type="button" class="nav-btn" data-view="flashcardsView">بطاقات المراجعة</button>
+        <button type="button" class="nav-btn" data-view="codingView">تطبيق عملي (C#)</button>
+        <button type="button" class="nav-btn" data-view="quizView">الاختبارات</button>
+        <button type="button" class="nav-btn" data-view="examsView">الامتحانات</button>
+        <button type="button" class="nav-btn" data-view="summaryView">الملخص</button>
       </nav>
+      <div class="topbar-actions">
+        <button type="button" class="icon-action-btn" id="openSavedBtn" title="المحفوظات">
+          <span>⭐</span>
+          <span>المحفوظات</span>
+          <span class="saved-count-badge" id="savedCountBadge" style="display:none;">0</span>
+        </button>
+        <button type="button" class="icon-action-btn" id="themeToggleBtn" title="تبديل الوضع الليلي والنهاري" aria-label="Toggle Theme">
+          <span id="themeToggleIcon">🌙</span>
+        </button>
+      </div>
     </div>
   </header>
 
@@ -31,47 +43,96 @@
       <div class="hero-grid">
         <div>
           <span class="hero-kicker" dir="ltr">IT202 · VISUAL PROGRAMMING (C#)</span>
-          <h1>شرح كل أدوات <span class="en-title">Windows Forms</span> مع الكود ومعاينة تفاعلية</h1>
+          <h1>شرح أدوات <bdi dir="ltr" class="en-title">Windows Forms</bdi> بالتطبيق العملي والمعاينة الحية</h1>
           <p>
-            كل أداة مترتبة بنفس ترتيب المنهج من <span class="ltr">Chapter 5</span> لحد <span class="ltr">Chapter 8</span> مع شرح واضح لكل خاصية (<span class="ltr">Property</span>) وحدث (<span class="ltr">Event</span>) ودالة، ومعاينة تفاعلية حية لكل أداة بنظام <span class="ltr">Windows Forms</span> مع اختبارات تدريبية وامتحانات شاملة بتصحيح تلقائي.
+            مرجع عملي مرتب من <bdi dir="ltr" class="ltr">Chapter 5</bdi> إلى <bdi dir="ltr" class="ltr">Chapter 8</bdi>: شرح كل أداة وخصائصها (<bdi dir="ltr" class="ltr">Properties</bdi>) وأحداثها (<bdi dir="ltr" class="ltr">Events</bdi>)، معاينة <bdi dir="ltr" class="ltr">WinForms</bdi> حية، بطاقات مراجعة، تحديات كتابة كود <bdi dir="ltr" class="ltr">C#</bdi>، واختبارات بتصحيح تلقائي.
           </p>
         </div>
         <div class="hero-stats">
           <div class="stat-box s1">
             <div class="stat-num">21</div>
-            <div class="stat-label">أداة وموضوع كامل</div>
+            <div class="stat-label">أداة <bdi dir="ltr" class="ltr">WinForms</bdi></div>
           </div>
           <div class="stat-box s2">
             <div class="stat-num">4</div>
             <div class="stat-label">فصول دراسية</div>
           </div>
-          <div class="stat-box s3">
-            <div class="stat-num">30</div>
-            <div class="stat-label">سؤال تدريبي متنوع</div>
-          </div>
-          <div class="stat-box s4">
-            <div class="stat-num">2</div>
-            <div class="stat-label">امتحان شامل</div>
-          </div>
         </div>
       </div>
     </section>
 
+    <!-- 1. Tools & Chapters View -->
     <section id="toolsView" class="view-panel active">
-      <div class="controls-bar">
+      <div class="controls-bar sticky-switcher">
         <div class="chip-group" id="chapterFilters">
-          <button type="button" class="filter-chip active" data-ch="all">الكل (21)</button>
-          <button type="button" class="filter-chip" data-ch="5">Chapter 5 · الأساسيات</button>
-          <button type="button" class="filter-chip" data-ch="6">Chapter 6 · التنقل والقوائم</button>
-          <button type="button" class="filter-chip" data-ch="7">Chapter 7 · الحاويات والتقدم</button>
-          <button type="button" class="filter-chip" data-ch="8">Chapter 8 · الملفات والصور</button>
+          <button type="button" class="filter-chip active" data-ch="all">الكل (الفصول)</button>
+          <button type="button" class="filter-chip" data-ch="5"><bdi dir="ltr">Chapter 5</bdi> · الأساسيات</button>
+          <button type="button" class="filter-chip" data-ch="6"><bdi dir="ltr">Chapter 6</bdi> · التنقل والقوائم</button>
+          <button type="button" class="filter-chip" data-ch="7"><bdi dir="ltr">Chapter 7</bdi> · الحاويات والتقدم</button>
+          <button type="button" class="filter-chip" data-ch="8"><bdi dir="ltr">Chapter 8</bdi> · الملفات والصور</button>
         </div>
-        <input type="search" id="toolSearch" class="search-input" placeholder="ابحث باسم الأداة أو الخاصية أو الحدث (مثلاً CheckBox, Timer, Filter)..." />
+        <input type="search" id="toolSearch" class="search-input" placeholder="ابحث باسم الأداة أو الخاصية أو الحدث (CheckBox, Timer, Filter)..." />
       </div>
 
       <div id="toolsContainer"></div>
     </section>
 
+    <!-- 2. Flashcards View -->
+    <section id="flashcardsView" class="view-panel">
+      <div class="quiz-header-card" style="margin-bottom:18px;">
+        <div>
+          <h2 style="margin:0 0 6px;">بطاقات المراجعة (<bdi dir="ltr" class="en-title">Flashcards</bdi>)</h2>
+          <p style="margin:0;color:var(--ink2);font-size:0.94rem;">
+            راجع أهم أدوات وخصائص وأحداث ودوال <bdi dir="ltr" class="ltr">Windows Forms</bdi> بترتيب ثابت بدون تكرار، مع تتبع الحفظ والمحفوظات.
+          </p>
+        </div>
+        <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+          <div class="score-pill">متقَن: <span id="fcMasteredCount">0</span> / <span id="fcTotalCount">0</span></div>
+        </div>
+      </div>
+
+      <div class="controls-bar">
+        <div class="chip-group" id="fcChapterFilters">
+          <button type="button" class="filter-chip active" data-fc-ch="all">كل الفصول</button>
+          <button type="button" class="filter-chip" data-fc-ch="5"><bdi dir="ltr">Ch 5</bdi></button>
+          <button type="button" class="filter-chip" data-fc-ch="6"><bdi dir="ltr">Ch 6</bdi></button>
+          <button type="button" class="filter-chip" data-fc-ch="7"><bdi dir="ltr">Ch 7</bdi></button>
+          <button type="button" class="filter-chip" data-fc-ch="8"><bdi dir="ltr">Ch 8</bdi></button>
+          <button type="button" class="filter-chip" data-fc-ch="saved">⭐ المحفوظة فقط</button>
+        </div>
+      </div>
+
+      <div id="flashcardsContainer"></div>
+    </section>
+
+    <!-- 3. Practical C# Coding Challenges View -->
+    <section id="codingView" class="view-panel">
+      <div class="quiz-header-card" style="margin-bottom:18px;">
+        <div>
+          <h2 style="margin:0 0 6px;">تطبيق عملي — اكتب كود <bdi dir="ltr" class="en-title">C#</bdi> بنفسك</h2>
+          <p style="margin:0;color:var(--ink2);font-size:0.94rem;">
+            تحديات عملية على أدوات المنهج: اكتب كود <bdi dir="ltr" class="ltr">C# WinForms</bdi> بنفسك واحصل على تصحيح ذكي ومرن يقبل الطرق الصحيحة المكافئة.
+          </p>
+        </div>
+        <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+          <div class="score-pill">تم الحل: <span id="codingSolvedCount">0</span> / <span id="codingTotalCount">0</span></div>
+        </div>
+      </div>
+
+      <div class="controls-bar">
+        <div class="chip-group" id="codingChapterFilters">
+          <button type="button" class="filter-chip active" data-code-ch="all">كل التحديات</button>
+          <button type="button" class="filter-chip" data-code-ch="5"><bdi dir="ltr">Ch 5</bdi></button>
+          <button type="button" class="filter-chip" data-code-ch="6"><bdi dir="ltr">Ch 6</bdi></button>
+          <button type="button" class="filter-chip" data-code-ch="7"><bdi dir="ltr">Ch 7</bdi></button>
+          <button type="button" class="filter-chip" data-code-ch="8"><bdi dir="ltr">Ch 8</bdi></button>
+        </div>
+      </div>
+
+      <div id="codingContainer"></div>
+    </section>
+
+    <!-- 4. Practice Quizzes View -->
     <section id="quizView" class="view-panel">
       <div class="quiz-header-card">
         <div>
@@ -88,8 +149,8 @@
 
       <div class="controls-bar">
         <div class="chip-group" id="quizSetTabs">
-          <button type="button" class="filter-chip active" data-qset="1">الاختبار الأول (15 سؤال · Ch 5–6)</button>
-          <button type="button" class="filter-chip" data-qset="2">الاختبار الثاني (15 سؤال · Ch 7–8)</button>
+          <button type="button" class="filter-chip active" data-qset="1">الاختبار الأول (15 سؤال · <bdi dir="ltr">Ch 5–6</bdi>)</button>
+          <button type="button" class="filter-chip" data-qset="2">الاختبار الثاني (15 سؤال · <bdi dir="ltr">Ch 7–8</bdi>)</button>
           <button type="button" class="filter-chip" data-qset="all">كل الأسئلة معاً (30 سؤال)</button>
         </div>
         <div class="chip-group" id="quizKindFilters">
@@ -108,6 +169,7 @@
       <div id="quizContainer"></div>
     </section>
 
+    <!-- 5. Full Exams View -->
     <section id="examsView" class="view-panel">
       <div class="exam-setup-card" id="examSetupCard">
         <div class="exam-setup-top">
@@ -171,6 +233,7 @@
       </div>
     </section>
 
+    <!-- 6. Quick Summary View -->
     <section id="summaryView" class="view-panel">
       <div class="quiz-header-card" style="margin-bottom:20px;">
         <div>
@@ -184,34 +247,38 @@
     </section>
   </main>
 
-  <footer class="site-footer">
-    <div class="footer-stripe"></div>
-    <div class="footer-inner">
-      <div class="footer-top">
-        <div class="stamp-logo">
-          <span>Eng. Omar Tarshan</span>
-        </div>
-        <div class="footer-links">
-          <button type="button" class="footer-link-btn" data-jump-view="toolsView">الأدوات والمعاينة</button>
-          <button type="button" class="footer-link-btn" data-jump-view="quizView">الاختبارات التدريبية</button>
-          <button type="button" class="footer-link-btn" data-jump-view="examsView">الامتحانات الشاملة</button>
-          <button type="button" class="footer-link-btn" data-jump-view="summaryView">الملخص السريع</button>
-          <button type="button" class="footer-link-btn" id="backToTopBtn">↑ العودة للأعلى</button>
-        </div>
-      </div>
-      <div class="footer-bottom">
-        <div style="font-size:0.88rem;font-weight:600;color:var(--muted);">
-          IT202 Visual Programming — Windows Forms Tools (Chapters 5–8)
-        </div>
-        <div class="footer-copy">
-          All rights reserved to Eng. Omar Tarshan &copy; 2026
-        </div>
-      </div>
-    </div>
+  <!-- Minimal Neo-Brutalist Footer -->
+  <footer class="minimal-footer">
+    <p dir="ltr">
+      © 2026 • Developed by
+      <a href="https://omartarshan.github.io/Portfolio/" target="_blank" rel="noopener noreferrer">Eng. Omar Tarshan</a>
+    </p>
   </footer>
+
+  <!-- Saved Bookmarks Modal -->
+  <div id="savedModal" class="saved-modal-backdrop" style="display:none;" role="dialog" aria-modal="true" aria-label="المحفوظات">
+    <div class="saved-modal-panel">
+      <div class="saved-modal-head">
+        <div style="display:flex;align-items:center;gap:8px;">
+          <span style="font-size:1.2rem;">⭐</span>
+          <h3 style="margin:0;">المحفوظات — مراجعة قبل الامتحان</h3>
+          <span class="saved-count-badge" id="savedModalTotal">0</span>
+        </div>
+        <button type="button" class="icon-action-btn" id="closeSavedBtn" aria-label="إغلاق">✕</button>
+      </div>
+      <div class="chip-group" id="savedFilterTabs" style="margin-bottom:14px;">
+        <button type="button" class="filter-chip active" data-saved-tab="all">الكل</button>
+        <button type="button" class="filter-chip" data-saved-tab="tools">الأدوات</button>
+        <button type="button" class="filter-chip" data-saved-tab="flashcards">البطاقات</button>
+        <button type="button" class="filter-chip" data-saved-tab="questions">الأسئلة</button>
+      </div>
+      <div id="savedModalBody" class="saved-modal-body"></div>
+    </div>
+  </div>
 
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
   <script src="js/app.js"></script>
+  <script src="js/enhancements.js"></script>
 </body>
 </html>

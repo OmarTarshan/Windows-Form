@@ -1017,9 +1017,75 @@ function getToolSearchScore(t, q) {
   return 0;
 }
 
+function highlightCSharp(str) {
+  const tokens = [];
+  const mask = (cls, text) => {
+    const idx = tokens.length;
+    tokens.push(`<span class="${cls}">${escapeHtml(text)}</span>`);
+    return `\u0001${idx}\u0002`;
+  };
+  let s = str;
+  s = s.replace(/\/\/.*$/g, (m) => mask("cs-cmt", m));
+  s = s.replace(/"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'/g, (m) => mask("cs-str", m));
+  s = escapeHtml(s);
+  s = s.replace(/\b(private|public|protected|void|int|double|float|string|bool|var|new|if|else|return|true|false|using|namespace|class|null|this|try|catch)\b/g, '<span class="cs-kw">$1</span>');
+  s = s.replace(/\b(Form|Form1|Form2|Button|Label|TextBox|Timer|CheckBox|RadioButton|MenuStrip|ContextMenuStrip|ComboBox|ProgressBar|ToolTip|Panel|GroupBox|TabControl|OpenFileDialog|SaveFileDialog|PictureBox|MessageBox|DialogResult|Color|Font|Convert|File|FileStream|StreamReader|StreamWriter|FileMode|FileAccess|Object|EventArgs|Image|PictureBoxSizeMode)\b/g, '<span class="cs-type">$1</span>');
+  s = s.replace(/\b(\d+(?:\.\d+)?)\b/g, '<span class="cs-num">$1</span>');
+  s = s.replace(/\.([A-Z][A-Za-z0-9_]*)(?=\s*\()/g, '.<span class="cs-fn">$1</span>');
+  s = s.replace(/\u0001(\d+)\u0002/g, (_, idx) => tokens[Number(idx)]);
+  return s;
+}
+
+const CHAPTER_DESCRIPTIONS = {
+  5: "الأساسيات الأولى في WinForms: التعامل مع Form، الأزرار، النصوص، ومربعات الإدخال TextBox.",
+  6: "التنقل بين النوافذ، المؤقت الزمني Timer، مربعات الاختيار CheckBox / RadioButton، والقوائم.",
+  7: "إدارة عناصر ComboBox برمجياً، شريط التقدم ProgressBar، التلميحات ToolTip، والحاويات Panel وGroupBox وTabControl.",
+  8: "مربعات حوار الملفات Open/SaveFileDialog، عرض الصور PictureBox، والقراءة والكتابة في الملفات عبر System.IO."
+};
+
 function renderTools() {
   const container = document.getElementById("toolsContainer");
   const q = state.search.trim().toLowerCase();
+
+  if (state.chFilter === "all" && !q) {
+    const chapters = [5, 6, 7, 8];
+    container.innerHTML = `
+      <div class="chapter-cards-grid">
+        ${chapters.map(ch => {
+          const chTools = TOOLS.filter(t => t.ch === ch);
+          return `
+            <article class="chapter-card" data-open-chapter="${ch}">
+              <div class="chapter-card-top ch-${ch}">
+                <span class="chapter-pill">CHAPTER 0${ch}</span>
+                <span style="font-size:0.84rem;font-weight:800;">${chTools.length} أدوات</span>
+              </div>
+              <div class="chapter-card-body">
+                <h3 class="chapter-card-title">${CHAPTER_NAMES[ch]}</h3>
+                <p class="chapter-card-desc">${CHAPTER_DESCRIPTIONS[ch]}</p>
+                <div class="chapter-controls-pills">
+                  ${chTools.map(t => `<span class="chapter-mini-pill"><bdi dir="ltr">${escapeHtml(t.name.split(" (")[0])}</bdi></span>`).join("")}
+                </div>
+                <div class="chapter-card-foot">
+                  <span>افتح شرح ومعاينة الفصل</span>
+                  <span style="color:var(--ch${ch});">← فتح</span>
+                </div>
+              </div>
+            </article>
+          `;
+        }).join("")}
+      </div>
+    `;
+    container.querySelectorAll("[data-open-chapter]").forEach(card => {
+      card.addEventListener("click", () => {
+        const ch = card.dataset.openChapter;
+        state.chFilter = ch;
+        document.querySelectorAll("[data-ch]").forEach(b => b.classList.toggle("active", b.dataset.ch === ch));
+        renderTools();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+    });
+    return;
+  }
 
   let filtered;
   if (!q) {
@@ -1073,7 +1139,10 @@ function renderTools() {
               <div class="tool-ar-name">${t.ar}</div>
             </div>
           </div>
-          <span class="chapter-tag ch-${t.ch}">Chapter ${t.ch}</span>
+          <div style="display:flex;align-items:center;gap:8px;">
+            <button type="button" class="star-btn" data-bm-type="tools" data-bm-id="${t.id}" title="حفظ الأداة في المحفوظات" aria-label="حفظ الأداة">☆</button>
+            <span class="chapter-tag ch-${t.ch}">Chapter ${t.ch}</span>
+          </div>
         </div>
 
         <div class="tool-content">
@@ -1118,7 +1187,7 @@ function renderTools() {
                 ${t.codeLines.map((line, i) => `
                   <div class="code-line ${line.spot ? "mapped" : ""}" ${line.spot ? `data-spot="${line.spot}"` : ""}>
                     <span class="ln">${i + 1}</span>
-                    <span>${escapeHtml(line.txt)}</span>
+                    <span>${highlightCSharp(line.txt)}</span>
                     ${line.tag ? `<span class="line-tag">${line.tag}</span>` : ""}
                   </div>
                 `).join("")}
@@ -1176,6 +1245,7 @@ function renderTools() {
 
   container.innerHTML = html;
   attachToolInteractions();
+  if (window.WF_SYNC_STARS) window.WF_SYNC_STARS();
 }
 
 function attachToolInteractions() {
@@ -1561,7 +1631,10 @@ function renderQuiz() {
       <div class="quiz-card">
         <div class="quiz-meta">
           <span class="q-type ${q.kind}">${kindLabel(q.kind)}</span>
-          <span class="chapter-tag ch-${q.ch}">Chapter ${q.ch} · Q${idx + 1}</span>
+          <div style="display:flex;align-items:center;gap:8px;">
+            <button type="button" class="star-btn" data-bm-type="questions" data-bm-id="${q.id}" title="حفظ السؤال في المحفوظات" aria-label="حفظ السؤال">☆</button>
+            <span class="chapter-tag ch-${q.ch}">Chapter ${q.ch} · Q${idx + 1}</span>
+          </div>
         </div>
         <p class="q-question">${escapeHtml(q.q)}</p>
         ${q.code ? `<pre class="q-code">${escapeHtml(q.code)}</pre>` : ""}
@@ -1591,6 +1664,7 @@ function renderQuiz() {
       renderQuiz();
     });
   });
+  if (window.WF_SYNC_STARS) window.WF_SYNC_STARS();
 }
 
 function formatClock(sec) {
@@ -1796,7 +1870,10 @@ function renderSummaryTable() {
                     <div style="font-size:0.82rem;color:var(--ink2);font-weight:600;">${escapeHtml(t.ar)}</div>
                   </div>
                 </div>
-                <span class="chapter-tag ch-${t.ch}">Chapter ${t.ch}</span>
+                <div style="display:flex;align-items:center;gap:8px;">
+            <button type="button" class="star-btn" data-bm-type="tools" data-bm-id="${t.id}" title="حفظ الأداة في المحفوظات" aria-label="حفظ الأداة">☆</button>
+            <span class="chapter-tag ch-${t.ch}">Chapter ${t.ch}</span>
+          </div>
               </div>
               <div class="summary-card-body">
                 <p class="summary-what">${t.what}</p>
@@ -1899,9 +1976,12 @@ document.querySelectorAll("[data-jump-view]").forEach(btn => {
   });
 });
 
-document.getElementById("backToTopBtn").addEventListener("click", () => {
-  window.scrollTo({ top: 0, behavior: "smooth" });
-});
+const backToTopBtn = document.getElementById("backToTopBtn");
+if (backToTopBtn) {
+  backToTopBtn.addEventListener("click", () => {
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  });
+}
 
 renderTools();
 renderQuiz();
