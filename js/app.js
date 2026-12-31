@@ -141,8 +141,13 @@ const TOOLS = [
     designProps: { Name: "btnRed", Text: "Red", FlatStyle: "Standard", BackColor: "Control", Enabled: "True", Visible: "True" },
     codeLines: [
       { txt: "private void btnRed_Click(object sender, EventArgs e) {", spot: "wf2-red", tag: "زر اللون الأحمر" },
-      { txt: "    this.BackColor = Color.IndianRed;", spot: "wf2-body", tag: "لون الفورم" },
-      { txt: '    this.Text = "Red Theme";', spot: "wf2-title-text", tag: "نص عنوان الفورم" },
+      { txt: '    this.BackColor = Color.IndianRed; this.Text = "Red Theme";', spot: "wf2-body", tag: "خلفية وعنوان" },
+      { txt: "}" },
+      { txt: "private void btnBlue_Click(object sender, EventArgs e) {", spot: "wf2-blue", tag: "زر اللون الأزرق" },
+      { txt: '    this.BackColor = Color.LightSkyBlue; this.Text = "Blue Theme";', spot: "wf2-body", tag: "خلفية وعنوان" },
+      { txt: "}" },
+      { txt: "private void btnGreen_Click(object sender, EventArgs e) {", spot: "wf2-green", tag: "زر اللون الأخضر" },
+      { txt: '    this.BackColor = Color.LightGreen; this.Text = "Green Theme";', spot: "wf2-body", tag: "خلفية وعنوان" },
       { txt: "}" }
     ],
     codeExplain: "كل زرار (Red / Blue / Green) يغير خلفية الفورم وعنوانها عند الضغط عليه في حدث Click.",
@@ -160,9 +165,19 @@ const TOOLS = [
     methods: [".ToString()"],
     designProps: { Name: "lblPreview", Text: "Visual Programming", ForeColor: "ControlText", AutoSize: "True" },
     codeLines: [
-      { txt: 'lblPreview.Text = "Visual Programming (C#)";', spot: "wf3-lbl", tag: "نص الـ Label" },
-      { txt: "lblPreview.ForeColor = Color.DarkBlue;", spot: "wf3-lbl", tag: "لون النص" },
-      { txt: 'lblPreview.Font = new Font("Segoe UI", 13, FontStyle.Bold);', spot: "wf3-lbl", tag: "تنسيق الخط" }
+      { txt: "private void btnBold_Click(object sender, EventArgs e) {", spot: "wf3-bold", tag: "زر Bold" },
+      { txt: '    lblPreview.Font = new Font("Segoe UI", 13, FontStyle.Bold);', spot: "wf3-lbl", tag: "خط عريض" },
+      { txt: "}" },
+      { txt: "private void btnItalic_Click(object sender, EventArgs e) {", spot: "wf3-italic", tag: "زر Italic" },
+      { txt: '    lblPreview.Font = new Font("Segoe UI", 13, FontStyle.Italic);', spot: "wf3-lbl", tag: "خط مائل" },
+      { txt: "}" },
+      { txt: "private void btnBlue_Click(object sender, EventArgs e) {", spot: "wf3-blue", tag: "زر Blue Text" },
+      { txt: "    lblPreview.ForeColor = Color.DarkBlue;", spot: "wf3-lbl", tag: "لون النص" },
+      { txt: "}" },
+      { txt: "private void btnReset_Click(object sender, EventArgs e) {", spot: "wf3-reset", tag: "زر Reset" },
+      { txt: '    lblPreview.Font = new Font("Segoe UI", 10, FontStyle.Regular);', spot: "wf3-lbl", tag: "إعادة الخط" },
+      { txt: "    lblPreview.ForeColor = Color.Black;", spot: "wf3-lbl", tag: "إعادة اللون" },
+      { txt: "}" }
     ],
     codeExplain: "أزرار Mini Word تتحكم في خصائص Font و ForeColor الخاصة بالـ Label فوراً.",
     demoType: "label",
@@ -179,10 +194,23 @@ const TOOLS = [
     methods: ["int.Parse", ".ToString()", "Clear()"],
     designProps: { Name: "txtNum1", Text: "12", Multiline: "False", ReadOnly: "False", UseSystemPasswordChar: "False" },
     codeLines: [
-      { txt: "int n1 = int.Parse(txtNum1.Text);", spot: "wf4-n1", tag: "مربع الرقم 1" },
-      { txt: "int n2 = int.Parse(txtNum2.Text);", spot: "wf4-n2", tag: "مربع الرقم 2" },
-      { txt: "lblResult.Text = (n1 + n2).ToString();", spot: "wf4-res", tag: "نتيجة العملية" },
-      { txt: "txtNum1.Clear(); txtNum2.Clear();", spot: "wf4-reset", tag: "زر RESET" }
+      { txt: "private void btnAdd_Click(object sender, EventArgs e) {", spot: "wf4-add", tag: "زر الجمع +" },
+      { txt: "    int n1 = int.Parse(txtNum1.Text), n2 = int.Parse(txtNum2.Text);", spot: "wf4-n1", tag: "قراءة الرقمين" },
+      { txt: "    lblResult.Text = (n1 + n2).ToString();", spot: "wf4-res", tag: "ناتج الجمع" },
+      { txt: "}" },
+      { txt: "private void btnSub_Click(object sender, EventArgs e) {", spot: "wf4-sub", tag: "زر الطرح -" },
+      { txt: "    lblResult.Text = (int.Parse(txtNum1.Text) - int.Parse(txtNum2.Text)).ToString();", spot: "wf4-res", tag: "ناتج الطرح" },
+      { txt: "}" },
+      { txt: "private void btnMul_Click(object sender, EventArgs e) {", spot: "wf4-mul", tag: "زر الضرب ×" },
+      { txt: "    lblResult.Text = (int.Parse(txtNum1.Text) * int.Parse(txtNum2.Text)).ToString();", spot: "wf4-res", tag: "ناتج الضرب" },
+      { txt: "}" },
+      { txt: "private void btnDiv_Click(object sender, EventArgs e) {", spot: "wf4-div", tag: "زر القسمة ÷" },
+      { txt: "    double n1 = double.Parse(txtNum1.Text), n2 = double.Parse(txtNum2.Text);", spot: "wf4-n2", tag: "قراءة كـ double" },
+      { txt: '    lblResult.Text = (n2 != 0) ? (n1 / n2).ToString("0.##") : "Error";', spot: "wf4-res", tag: "ناتج القسمة" },
+      { txt: "}" },
+      { txt: "private void btnClear_Click(object sender, EventArgs e) {", spot: "wf4-reset", tag: "زر Clear" },
+      { txt: '    txtNum1.Clear(); txtNum2.Clear(); lblResult.Text = "0";', spot: "wf4-reset", tag: "مسح الحقول" },
+      { txt: "}" }
     ],
     codeExplain: "يقرأ الرقمين، يحولهما إلى int، ينفذ العملية الحسابية، ويعرض الناتج نصياً، وزر RESET يمسح المربعات بـ Clear().",
     demoType: "textbox",
@@ -221,12 +249,15 @@ const TOOLS = [
     designProps: { Name: "timer1", Enabled: "False", Interval: "1000 (ms)", Event: "timer1_Tick" },
     codeLines: [
       { txt: "int seconds = 5;", spot: "wf6-count", tag: "العدّاد التنازلي" },
-      { txt: "private void Form1_Load(object sender, EventArgs e) {", spot: "wf6-win", tag: "نافذة الفورم" },
-      { txt: "    timer1.Interval = 1000; timer1.Start();", spot: "wf6-tray", tag: "أداة Timer أسفل الفورم" },
+      { txt: "private void btnStart_Click(object sender, EventArgs e) {", spot: "wf6-start", tag: "زر Start" },
+      { txt: "    timer1.Interval = 1000; timer1.Start();", spot: "wf6-tray", tag: "تشغيل التايمر" },
+      { txt: "}" },
+      { txt: "private void btnStop_Click(object sender, EventArgs e) {", spot: "wf6-stop", tag: "زر Stop" },
+      { txt: "    timer1.Stop();", spot: "wf6-stop", tag: "إيقاف التايمر" },
       { txt: "}" },
       { txt: "private void timer1_Tick(object sender, EventArgs e) {", spot: "wf6-count", tag: "حدث Tick كل ثانية" },
       { txt: '    seconds--; lblTimer.Text = "Countdown: " + seconds + " sec";', spot: "wf6-count", tag: "تحديث النص" },
-      { txt: "    if (seconds == 0) { timer1.Stop(); }", spot: "wf6-stop", tag: "إيقاف التايمر" },
+      { txt: "    if (seconds == 0) { timer1.Stop(); }", spot: "wf6-stop", tag: "إيقاف عند الصفر" },
       { txt: "}" }
     ],
     codeExplain: "التايمر يعمل كل ثانية (1000ms) وينقّص المتغير seconds بمقدار 1 مع تحديث النص، وعند الوصول للصفر يستدعي timer1.Stop() ليتوقف تلقائياً.",
@@ -283,8 +314,17 @@ const TOOLS = [
     methods: ["Application.Exit()"],
     designProps: { Name: "menuStrip1", Dock: "Top", Items: "Red, Blue, Green, Reset" },
     codeLines: [
-      { txt: "private void blueToolStripMenuItem_Click(object sender, EventArgs e) {", spot: "wf9-blue", tag: "عنصر Blue في القائمة" },
-      { txt: "    this.BackColor = Color.LightBlue;", spot: "wf9-body", tag: "خلفية الفورم" },
+      { txt: "private void redToolStripMenuItem_Click(object sender, EventArgs e) {", spot: "wf9-bar", tag: "عنصر Red" },
+      { txt: "    this.BackColor = Color.LightCoral;", spot: "wf9-body", tag: "لون أحمر" },
+      { txt: "}" },
+      { txt: "private void blueToolStripMenuItem_Click(object sender, EventArgs e) {", spot: "wf9-blue", tag: "عنصر Blue" },
+      { txt: "    this.BackColor = Color.LightBlue;", spot: "wf9-body", tag: "لون أزرق" },
+      { txt: "}" },
+      { txt: "private void greenToolStripMenuItem_Click(object sender, EventArgs e) {", spot: "wf9-bar", tag: "عنصر Green" },
+      { txt: "    this.BackColor = Color.LightGreen;", spot: "wf9-body", tag: "لون أخضر" },
+      { txt: "}" },
+      { txt: "private void resetToolStripMenuItem_Click(object sender, EventArgs e) {", spot: "wf9-bar", tag: "عنصر Reset" },
+      { txt: "    this.BackColor = SystemColors.Control;", spot: "wf9-body", tag: "اللون الافتراضي" },
       { txt: "}" }
     ],
     codeExplain: "عند اختيار أي لون من القائمة العلوية يتنفذ حدث Click الخاص به ويغير خلفية الفورم.",
@@ -302,10 +342,11 @@ const TOOLS = [
     methods: ["BackColor = Color.Red"],
     designProps: { Name: "contextMenuStrip1", LinkedTo: "button1", Items: "Red, Green, Blue, Yellow" },
     codeLines: [
-      { txt: "btnColorTarget.ContextMenuStrip = contextMenuStrip1;", spot: "wf10-tray", tag: "أداة ContextMenuStrip" },
-      { txt: "private void redToolStripMenuItem_Click(...) {", spot: "wf10-menu", tag: "القائمة المنبثقة" },
-      { txt: "    btnColorTarget.BackColor = Color.IndianRed;", spot: "wf10-btn", tag: "تغيير لون الزر" },
-      { txt: "}" }
+      { txt: "btnColorTarget.ContextMenuStrip = contextMenuStrip1;", spot: "wf10-tray", tag: "ربط القائمة بالزر" },
+      { txt: "private void redToolStripMenuItem_Click(object sender, EventArgs e) { btnColorTarget.BackColor = Color.Red; }", spot: "wf10-btn", tag: "أحمر" },
+      { txt: "private void greenToolStripMenuItem_Click(object sender, EventArgs e) { btnColorTarget.BackColor = Color.Green; }", spot: "wf10-btn", tag: "أخضر" },
+      { txt: "private void blueToolStripMenuItem_Click(object sender, EventArgs e) { btnColorTarget.BackColor = Color.Blue; }", spot: "wf10-btn", tag: "أزرق" },
+      { txt: "private void yellowToolStripMenuItem_Click(object sender, EventArgs e) { btnColorTarget.BackColor = Color.Yellow; }", spot: "wf10-btn", tag: "أصفر" }
     ],
     codeExplain: "بمجرد ربط القائمة بالزر، الضغط كليك يمين يفتح قائمة الألوان ويغير لون الزر فوراً.",
     demoType: "contextmenu",
@@ -342,8 +383,12 @@ const TOOLS = [
     methods: ["Items.Add", "Items.Remove"],
     designProps: { Name: "comboBox1", ItemsCount: "3", Methods: "Add() / Remove()" },
     codeLines: [
-      { txt: "comboBox1.Items.Add(txtNewItem.Text);", spot: "wf12-add", tag: "زر الإضافة" },
-      { txt: "comboBox1.Items.Remove(comboBox1.SelectedItem);", spot: "wf12-rem", tag: "زر الحذف" }
+      { txt: "private void btnAdd_Click(object sender, EventArgs e) {", spot: "wf12-add", tag: "زر Add" },
+      { txt: '    if (txtNewItem.Text != "") { comboBox1.Items.Add(txtNewItem.Text); txtNewItem.Clear(); }', spot: "wf12-inp", tag: "إضافة ومسح" },
+      { txt: "}" },
+      { txt: "private void btnRemove_Click(object sender, EventArgs e) {", spot: "wf12-rem", tag: "زر Remove" },
+      { txt: "    if (comboBox1.SelectedIndex != -1) comboBox1.Items.Remove(comboBox1.SelectedItem);", spot: "wf12-cmb", tag: "حذف المحدد" },
+      { txt: "}" }
     ],
     codeExplain: "زر Add يضيف النص الجديد إلى القائمة وزر Remove يحذف العنصر المحدد حالياً.",
     demoType: "combobox2",
@@ -491,8 +536,10 @@ const TOOLS = [
     designProps: { Name: "pictureBox1", BorderStyle: "Fixed3D", SizeMode: "Zoom" },
     codeLines: [
       { txt: "pictureBox1.BorderStyle = BorderStyle.Fixed3D;", spot: "wf20-box", tag: "شكل الإطار" },
-      { txt: "pictureBox1.SizeMode = PictureBoxSizeMode.Zoom;", spot: "wf20-zoom", tag: "زر وضع Zoom" },
-      { txt: "pictureBox1.Image = Image.FromFile(path);", spot: "wf20-svg", tag: "الصورة المعروضة" }
+      { txt: "pictureBox1.Image = Image.FromFile(path);", spot: "wf20-svg", tag: "تحميل الصورة" },
+      { txt: "private void btnNormal_Click(object sender, EventArgs e) { pictureBox1.SizeMode = PictureBoxSizeMode.Normal; }", spot: "wf20-modes", tag: "وضع Normal" },
+      { txt: "private void btnZoom_Click(object sender, EventArgs e) { pictureBox1.SizeMode = PictureBoxSizeMode.Zoom; }", spot: "wf20-zoom", tag: "وضع Zoom" },
+      { txt: "private void btnStretch_Click(object sender, EventArgs e) { pictureBox1.SizeMode = PictureBoxSizeMode.StretchImage; }", spot: "wf20-modes", tag: "وضع Stretch" }
     ],
     codeExplain: "يعرض الصورة داخل إطار مجسم ويتيح التبديل بين Normal و Zoom و StretchImage.",
     demoType: "picturebox",
@@ -509,10 +556,16 @@ const TOOLS = [
     methods: ["ReadToEnd()", "Write", "Close()"],
     designProps: { Namespace: "System.IO", Stream: "FileStream", Reader: "StreamReader", Writer: "StreamWriter" },
     codeLines: [
-      { txt: 'FileStream fs = new FileStream("note.txt", FileMode.Open, FileAccess.Read);', spot: "wf21-read", tag: "فتح الملف" },
-      { txt: "StreamReader sr = new StreamReader(fs);", spot: "wf21-txt", tag: "قارئ النص" },
-      { txt: "txtEditor.Text = sr.ReadToEnd();", spot: "wf21-txt", tag: "قراءة الكل" },
-      { txt: "sr.Close(); fs.Close();", spot: "wf21-status", tag: "إغلاق الـ Stream" }
+      { txt: "private void btnRead_Click(object sender, EventArgs e) {", spot: "wf21-read", tag: "زر القراءة" },
+      { txt: '    FileStream fs = new FileStream("note.txt", FileMode.Open, FileAccess.Read);', spot: "wf21-read", tag: "فتح للقراءة" },
+      { txt: "    StreamReader sr = new StreamReader(fs); txtEditor.Text = sr.ReadToEnd();", spot: "wf21-txt", tag: "قراءة النص" },
+      { txt: "    sr.Close(); fs.Close();", spot: "wf21-status", tag: "إغلاق الـ Stream" },
+      { txt: "}" },
+      { txt: "private void btnWrite_Click(object sender, EventArgs e) {", spot: "wf21-write", tag: "زر الكتابة" },
+      { txt: '    FileStream fs = new FileStream("note.txt", FileMode.Create, FileAccess.Write);', spot: "wf21-write", tag: "فتح للكتابة" },
+      { txt: "    StreamWriter sw = new StreamWriter(fs); sw.Write(txtEditor.Text);", spot: "wf21-txt", tag: "كتابة النص" },
+      { txt: "    sw.Close(); fs.Close();", spot: "wf21-status", tag: "إغلاق الـ Stream" },
+      { txt: "}" }
     ],
     codeExplain: "يفتح الملف للقراءة، ينسخ محتواه بالكامل إلى TextBox باستخدام ReadToEnd()، ثم يغلق الـ Reader والـ FileStream.",
     demoType: "fileio",
@@ -721,10 +774,10 @@ function buildWinFormBody(t) {
         title: "Color Changer", titleId: "wf2-title", titleTextId: "wf2-title-text", bodyId: "wf2-body",
         body: `
           <div style="font-size:0.82rem;color:#222;">اختر لون خلفية الفورم:</div>
-          <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center;">
+          <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center;direction:ltr;">
             <button type="button" id="wf2-red" class="wf-ctrl-btn" data-demo="btn-col" data-col="#FCA5A5" data-name="Red Theme">Set Red</button>
-            <button type="button" class="wf-ctrl-btn" data-demo="btn-col" data-col="#93C5FD" data-name="Blue Theme">Set Blue</button>
-            <button type="button" class="wf-ctrl-btn" data-demo="btn-col" data-col="#86EFAC" data-name="Green Theme">Set Green</button>
+            <button type="button" id="wf2-blue" class="wf-ctrl-btn" data-demo="btn-col" data-col="#93C5FD" data-name="Blue Theme">Set Blue</button>
+            <button type="button" id="wf2-green" class="wf-ctrl-btn" data-demo="btn-col" data-col="#86EFAC" data-name="Green Theme">Set Green</button>
           </div>
         `,
         status: "تطبيق أزرار تغيير الألوان (Click Event)"
@@ -733,12 +786,12 @@ function buildWinFormBody(t) {
       return {
         title: "Mini Word",
         body: `
-          <div id="wf3-lbl" style="font-size:1rem;padding:8px 14px;background:#FFF;border:1px solid #CCC;min-height:38px;display:flex;align-items:center;">Visual Programming (C#)</div>
-          <div style="display:flex;gap:6px;flex-wrap:wrap;justify-content:center;">
-            <button type="button" class="wf-ctrl-btn" data-demo="lbl-bold"><strong>B</strong> Bold</button>
-            <button type="button" class="wf-ctrl-btn" data-demo="lbl-italic"><em>I</em> Italic</button>
-            <button type="button" class="wf-ctrl-btn" data-demo="lbl-blue">Blue Text</button>
-            <button type="button" class="wf-ctrl-btn" data-demo="lbl-reset">Reset Style</button>
+          <div id="wf3-lbl" style="font-size:1rem;padding:8px 14px;background:#FFF;border:1px solid #CCC;min-height:38px;display:flex;align-items:center;" dir="ltr">Visual Programming (C#)</div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;justify-content:center;direction:ltr;">
+            <button type="button" id="wf3-bold" class="wf-ctrl-btn" data-demo="lbl-bold"><strong>B</strong> Bold</button>
+            <button type="button" id="wf3-italic" class="wf-ctrl-btn" data-demo="lbl-italic"><em>I</em> Italic</button>
+            <button type="button" id="wf3-blue" class="wf-ctrl-btn" data-demo="lbl-blue">Blue Text</button>
+            <button type="button" id="wf3-reset" class="wf-ctrl-btn" data-demo="lbl-reset">Reset Style</button>
           </div>
         `,
         status: "تطبيق Mini Word لتنسيق Label"
@@ -747,16 +800,16 @@ function buildWinFormBody(t) {
       return {
         title: "Calculator",
         body: `
-          <div style="display:flex;gap:6px;align-items:center;direction:ltr;">
-            <input type="number" id="wf4-n1" class="wf-ctrl-input" value="12" style="width:68px;" aria-label="الرقم الأول" />
-            <input type="number" id="wf4-n2" class="wf-ctrl-input" value="4" style="width:68px;" aria-label="الرقم الثاني" />
-            <span id="wf4-res" style="padding:4px 10px;background:#DBEAFE;border:1px solid #0078D7;font-weight:700;min-width:58px;text-align:center;">= 16</span>
+          <div style="display:flex;gap:6px;align-items:center;direction:ltr;" lang="en">
+            <input type="text" inputmode="decimal" lang="en" dir="ltr" id="wf4-n1" class="wf-ctrl-input" value="12" style="width:64px;text-align:left;" aria-label="First Number" />
+            <input type="text" inputmode="decimal" lang="en" dir="ltr" id="wf4-n2" class="wf-ctrl-input" value="4" style="width:64px;text-align:left;" aria-label="Second Number" />
+            <span id="wf4-res" dir="ltr" style="padding:4px 10px;background:#FFFFFF;border:1px solid #7A7A7A;font-weight:700;min-width:60px;text-align:center;color:#000;">= 16</span>
           </div>
           <div style="display:flex;gap:5px;flex-wrap:wrap;justify-content:center;direction:ltr;">
-            <button type="button" class="wf-ctrl-btn" data-demo="calc" data-op="+">+</button>
-            <button type="button" class="wf-ctrl-btn" data-demo="calc" data-op="-">-</button>
-            <button type="button" class="wf-ctrl-btn" data-demo="calc" data-op="*">×</button>
-            <button type="button" class="wf-ctrl-btn" data-demo="calc" data-op="/">÷</button>
+            <button type="button" id="wf4-add" class="wf-ctrl-btn" data-demo="calc" data-op="+">+</button>
+            <button type="button" id="wf4-sub" class="wf-ctrl-btn" data-demo="calc" data-op="-">-</button>
+            <button type="button" id="wf4-mul" class="wf-ctrl-btn" data-demo="calc" data-op="*">×</button>
+            <button type="button" id="wf4-div" class="wf-ctrl-btn" data-demo="calc" data-op="/">÷</button>
             <button type="button" id="wf4-reset" class="wf-ctrl-btn" data-demo="calc" data-op="reset">Clear / Reset</button>
           </div>
         `,
@@ -1018,22 +1071,22 @@ function getToolSearchScore(t, q) {
 }
 
 function highlightCSharp(str) {
-  const tokens = [];
-  const mask = (cls, text) => {
-    const idx = tokens.length;
-    tokens.push(`<span class="${cls}">${escapeHtml(text)}</span>`);
-    return `\u0001${idx}\u0002`;
-  };
-  let s = str;
-  s = s.replace(/\/\/.*$/g, (m) => mask("cs-cmt", m));
-  s = s.replace(/"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'/g, (m) => mask("cs-str", m));
-  s = escapeHtml(s);
-  s = s.replace(/\b(private|public|protected|void|int|double|float|string|bool|var|new|if|else|return|true|false|using|namespace|class|null|this|try|catch)\b/g, '<span class="cs-kw">$1</span>');
-  s = s.replace(/\b(Form|Form1|Form2|Button|Label|TextBox|Timer|CheckBox|RadioButton|MenuStrip|ContextMenuStrip|ComboBox|ProgressBar|ToolTip|Panel|GroupBox|TabControl|OpenFileDialog|SaveFileDialog|PictureBox|MessageBox|DialogResult|Color|Font|Convert|File|FileStream|StreamReader|StreamWriter|FileMode|FileAccess|Object|EventArgs|Image|PictureBoxSizeMode)\b/g, '<span class="cs-type">$1</span>');
-  s = s.replace(/\b(\d+(?:\.\d+)?)\b/g, '<span class="cs-num">$1</span>');
-  s = s.replace(/\.([A-Z][A-Za-z0-9_]*)(?=\s*\()/g, '.<span class="cs-fn">$1</span>');
-  s = s.replace(/\u0001(\d+)\u0002/g, (_, idx) => tokens[Number(idx)]);
-  return s;
+  const re = /(\/\/.*$)|("(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*')|\b(private|public|protected|void|int|double|float|decimal|string|bool|var|new|if|else|return|true|false|using|namespace|class|null|this|try|catch)\b|\b(Form|Form1|Form2|Button|Label|TextBox|Timer|CheckBox|RadioButton|MenuStrip|ContextMenuStrip|ComboBox|ListBox|ProgressBar|ToolTip|Panel|GroupBox|TabControl|OpenFileDialog|SaveFileDialog|PictureBox|MessageBox|DialogResult|Color|SystemColors|Font|FontStyle|DockStyle|BorderStyle|Convert|File|FileStream|StreamReader|StreamWriter|FileMode|FileAccess|Object|EventArgs|Image|PictureBoxSizeMode|Application)\b|\b(\d+(?:\.\d+)?)\b|(\.[A-Z][A-Za-z0-9_]*)(?=\s*\()/g;
+  let out = "";
+  let last = 0;
+  let m;
+  while ((m = re.exec(str)) !== null) {
+    if (m.index > last) out += escapeHtml(str.slice(last, m.index));
+    if (m[1]) out += `<span class="cs-cmt">${escapeHtml(m[1])}</span>`;
+    else if (m[2]) out += `<span class="cs-str">${escapeHtml(m[2])}</span>`;
+    else if (m[3]) out += `<span class="cs-kw">${escapeHtml(m[3])}</span>`;
+    else if (m[4]) out += `<span class="cs-type">${escapeHtml(m[4])}</span>`;
+    else if (m[5]) out += `<span class="cs-num">${escapeHtml(m[5])}</span>`;
+    else if (m[6]) out += `.<span class="cs-fn">${escapeHtml(m[6].slice(1))}</span>`;
+    last = re.lastIndex;
+  }
+  if (last < str.length) out += escapeHtml(str.slice(last));
+  return out;
 }
 
 const CHAPTER_DESCRIPTIONS = {

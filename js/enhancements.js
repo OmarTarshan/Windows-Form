@@ -385,7 +385,6 @@
       ch: 5,
       title: "تغيير نص ولون خلفية Label",
       prompt: "اكتب كود C# يغيّر نص الأداة lblTitle إلى \"Welcome\" ويغيّر لون خلفيتها (BackColor) إلى اللون الأزرق (Color.Blue).",
-      placeholder: 'lblTitle.Text = "Welcome";\nlblTitle.BackColor = Color.Blue;',
       hint: "استخدم الخاصيتين lblTitle.Text و lblTitle.BackColor = Color.Blue; ولا تنسَ الفاصلة المنقوطة ;",
       solution: 'lblTitle.Text = "Welcome";\nlblTitle.BackColor = Color.Blue;',
       validate(raw) {
@@ -406,7 +405,6 @@
       ch: 5,
       title: "جمع رقمين من TextBox وعرض النتيجة في Label",
       prompt: "اقرأ رقمين من txtNum1 و txtNum2 (باستخدام int.Parse أو Convert.ToInt32 أو double.Parse)، واجمعهما ثم اعرض الناتج في lblResult.Text.",
-      placeholder: "اقرأ txtNum1 و txtNum2 ثم اجمعهما واعرض الناتج في lblResult.Text ...",
       hint: "حوّل النص لرقم بـ int.Parse(txtNum1.Text) أو Convert.ToInt32(txtNum1.Text)، ثم حوّل الناتج لنص بـ .ToString() أو Convert.ToString(...).",
       solution: "int a = Convert.ToInt32(txtNum1.Text);\nint b = Convert.ToInt32(txtNum2.Text);\nlblResult.Text = (a + b).ToString();",
       validate(raw) {
@@ -603,6 +601,272 @@
   const codeShowHint = {};
   const codeShowSol = {};
 
+  function defaultPreviewState(id) {
+    switch (id) {
+      case "cs-1": return { text: "Label1", bg: "#FFFFFF", fg: "#000000" };
+      case "cs-2": return { n1: "12", n2: "8", res: "0" };
+      case "cs-3": return { val: "Secret123", masked: false, maskChar: "•" };
+      case "cs-4": return { formName: "Form1", hidden: false };
+      case "cs-5": return { checked: true, msgBox: null };
+      case "cs-6": return { interval: 0, running: false, ticks: 0 };
+      case "cs-7": return { items: ["C#", "SQL"], input: "WinForms" };
+      case "cs-8": return { items: ["Red", "Green", "Blue"], selectedIdx: 1 };
+      case "cs-9": return { value: 20, max: 100, step: 20 };
+      case "cs-10": return { path: "(No file selected)" };
+      default: return {};
+    }
+  }
+
+  const codePreviewState = {};
+  const codeTimerHandles = {};
+
+  function getPreviewState(id) {
+    if (!codePreviewState[id]) codePreviewState[id] = defaultPreviewState(id);
+    return codePreviewState[id];
+  }
+
+  const CS_COLOR_MAP = {
+    blue: "#2563EB", darkblue: "#1E3A8A", lightblue: "#93C5FD",
+    red: "#DC2626", green: "#16A34A", yellow: "#FACC15",
+    black: "#000000", white: "#FFFFFF", gray: "#6B7280",
+    orange: "#EA580C", purple: "#7C3AED", pink: "#EC4899"
+  };
+
+  function applyCodeToPreview(id, rawCode, validOk) {
+    const s = normCSharp(rawCode);
+    const st = getPreviewState(id);
+
+    if (id === "cs-1") {
+      const tm = rawCode.match(/lblTitle\s*\.\s*Text\s*=\s*"([^"]*)"/i);
+      if (tm) st.text = tm[1];
+      const cm = rawCode.match(/lblTitle\s*\.\s*BackColor\s*=\s*Color\s*\.\s*([A-Za-z]+)/i);
+      if (cm) {
+        const key = cm[1].toLowerCase();
+        st.bg = CS_COLOR_MAP[key] || cm[1];
+        st.fg = (key === "white" || key === "yellow" || key === "lightblue") ? "#000000" : "#FFFFFF";
+      }
+      return;
+    }
+
+    if (id === "cs-2" && validOk) {
+      const a = parseFloat(st.n1) || 0;
+      const b = parseFloat(st.n2) || 0;
+      st.res = String(a + b);
+      return;
+    }
+
+    if (id === "cs-3") {
+      if (/txtPassword\s*\.\s*UseSystemPasswordChar\s*=\s*true/i.test(s)) {
+        st.masked = true;
+        st.maskChar = "•";
+      } else {
+        const pm = rawCode.match(/txtPassword\s*\.\s*PasswordChar\s*=\s*'(.)'/i);
+        if (pm) {
+          st.masked = true;
+          st.maskChar = pm[1];
+        }
+      }
+      return;
+    }
+
+    if (id === "cs-4" && validOk) {
+      st.formName = "Form2";
+      st.hidden = true;
+      return;
+    }
+
+    if (id === "cs-5" && validOk) {
+      st.msgBox = st.checked ? "Approved" : null;
+      return;
+    }
+
+    if (id === "cs-6") {
+      const im = rawCode.match(/timer1\s*\.\s*Interval\s*=\s*(\d+)/i);
+      if (im) st.interval = Number(im[1]);
+      if (validOk) {
+        st.running = true;
+        if (codeTimerHandles[id]) clearInterval(codeTimerHandles[id]);
+        codeTimerHandles[id] = setInterval(() => {
+          st.ticks += 1;
+          const lbl = document.getElementById("cp-cs6-ticks");
+          if (lbl) lbl.textContent = `timer1 Running (Interval=${st.interval}ms) · Ticks: ${st.ticks}`;
+          if (st.ticks >= 10) {
+            clearInterval(codeTimerHandles[id]);
+            delete codeTimerHandles[id];
+          }
+        }, 1000);
+      }
+      return;
+    }
+
+    if (id === "cs-7" && validOk) {
+      const val = (st.input || "").trim();
+      if (val) st.items.push(val);
+      st.input = "";
+      return;
+    }
+
+    if (id === "cs-8" && validOk) {
+      if (st.items.length > 0 && st.selectedIdx >= 0 && st.selectedIdx < st.items.length) {
+        st.items.splice(st.selectedIdx, 1);
+        st.selectedIdx = Math.max(0, Math.min(st.selectedIdx, st.items.length - 1));
+      }
+      return;
+    }
+
+    if (id === "cs-9" && validOk) {
+      st.value = Math.min(st.max, st.value + st.step);
+      return;
+    }
+
+    if (id === "cs-10" && validOk) {
+      st.path = "C:\\Users\\Student\\Documents\\report.pdf";
+    }
+  }
+
+  function renderCodingWinFormPreview(id) {
+    const st = getPreviewState(id);
+    let formTitle = "Form1";
+    let bodyHtml = "";
+    let trayHtml = "";
+
+    if (id === "cs-1") {
+      bodyHtml = `
+        <span class="wf-ctrl-tag">lblTitle</span>
+        <div style="padding:7px 16px;min-width:150px;text-align:center;border:1px solid #999;background:${escapeHtml(st.bg)};color:${escapeHtml(st.fg)};font-weight:600;" dir="ltr">${escapeHtml(st.text)}</div>
+      `;
+    } else if (id === "cs-2") {
+      formTitle = "Adder (Form1)";
+      bodyHtml = `
+        <div style="display:flex;gap:8px;align-items:center;direction:ltr;" lang="en">
+          <div style="display:flex;flex-direction:column;gap:2px;align-items:center;">
+            <span class="wf-ctrl-tag">txtNum1</span>
+            <input type="text" inputmode="decimal" dir="ltr" lang="en" class="wf-ctrl-input" data-cp-input="cs-2-n1" value="${escapeHtml(st.n1)}" style="width:62px;" />
+          </div>
+          <span style="font-weight:700;margin-top:14px;">+</span>
+          <div style="display:flex;flex-direction:column;gap:2px;align-items:center;">
+            <span class="wf-ctrl-tag">txtNum2</span>
+            <input type="text" inputmode="decimal" dir="ltr" lang="en" class="wf-ctrl-input" data-cp-input="cs-2-n2" value="${escapeHtml(st.n2)}" style="width:62px;" />
+          </div>
+          <span style="font-weight:700;margin-top:14px;">=</span>
+          <div style="display:flex;flex-direction:column;gap:2px;align-items:center;">
+            <span class="wf-ctrl-tag">lblResult</span>
+            <div style="padding:3px 10px;min-width:48px;text-align:center;background:#FFF;border:1px solid #7A7A7A;font-weight:700;">${escapeHtml(st.res)}</div>
+          </div>
+        </div>
+      `;
+    } else if (id === "cs-3") {
+      formTitle = "Login (Form1)";
+      const displayVal = st.masked ? st.maskChar.repeat(st.val.length) : st.val;
+      bodyHtml = `
+        <span class="wf-ctrl-tag">txtPassword</span>
+        <input type="text" dir="ltr" class="wf-ctrl-input" data-cp-input="cs-3-pw" value="${escapeHtml(displayVal)}" style="width:180px;" ${st.masked ? "readonly" : ""} />
+        <div style="font-size:0.74rem;color:#475569;" dir="ltr">${st.masked ? "UseSystemPasswordChar / PasswordChar: Active" : "Plain text (unmasked)"}</div>
+      `;
+    } else if (id === "cs-4") {
+      formTitle = st.formName;
+      bodyHtml = `
+        <div style="font-weight:700;font-size:0.9rem;color:${st.formName === "Form2" ? "#047857" : "#111827"};" dir="ltr">Active Window: ${escapeHtml(st.formName)}</div>
+        <div style="font-size:0.74rem;color:#475569;" dir="ltr">${st.hidden ? "Form1.Hide() -> Form2.Show()" : "Form1 is currently visible"}</div>
+      `;
+    } else if (id === "cs-5") {
+      bodyHtml = `
+        <label style="display:inline-flex;align-items:center;gap:6px;cursor:pointer;font-size:0.84rem;" dir="ltr">
+          <input type="checkbox" data-cp-chk="cs-5" ${st.checked ? "checked" : ""} />
+          <span>I agree to terms</span>
+          <span class="wf-ctrl-tag">chkAgree</span>
+        </label>
+        ${st.msgBox ? `
+          <div class="wf-msgbox-inline">
+            <div class="wf-msgbox-head">MessageBox</div>
+            <div class="wf-msgbox-body">
+              <span>${escapeHtml(st.msgBox)}</span>
+              <button type="button" class="wf-ctrl-btn" data-cp-dismiss="cs-5">OK</button>
+            </div>
+          </div>
+        ` : `<div style="font-size:0.74rem;color:#475569;" dir="ltr">Checked = ${st.checked}</div>`}
+      `;
+    } else if (id === "cs-6") {
+      bodyHtml = `
+        <div id="cp-cs6-ticks" style="font-size:0.84rem;font-weight:700;color:${st.running ? "#047857" : "#334155"};" dir="ltr">
+          ${st.running ? `timer1 Running (Interval=${st.interval}ms) · Ticks: ${st.ticks}` : "timer1 Stopped (Enabled = False)"}
+        </div>
+      `;
+      trayHtml = `<div style="background:#E6E7EA;border-top:1px solid #C5C8CE;padding:4px 8px;font-size:0.72rem;color:#1F2937;direction:ltr;">⏱ timer1 (Interval: ${st.interval || 100}ms)</div>`;
+    } else if (id === "cs-7") {
+      bodyHtml = `
+        <div style="display:flex;flex-direction:column;gap:6px;width:90%;direction:ltr;">
+          <div style="display:flex;align-items:center;gap:6px;">
+            <span class="wf-ctrl-tag">txtItem</span>
+            <input type="text" dir="ltr" class="wf-ctrl-input" data-cp-input="cs-7-in" value="${escapeHtml(st.input)}" style="flex:1;" />
+          </div>
+          <div style="display:flex;align-items:center;gap:6px;">
+            <span class="wf-ctrl-tag">cmbItems</span>
+            <select class="wf-ctrl-select" style="flex:1;">
+              ${st.items.map(x => `<option>${escapeHtml(x)}</option>`).join("")}
+            </select>
+          </div>
+          <div style="font-size:0.72rem;color:#475569;">Items.Count = ${st.items.length}</div>
+        </div>
+      `;
+    } else if (id === "cs-8") {
+      bodyHtml = `
+        <div style="display:flex;flex-direction:column;gap:6px;width:88%;direction:ltr;">
+          <span class="wf-ctrl-tag" style="align-self:flex-start;">cmbItems</span>
+          <select class="wf-ctrl-select" data-cp-sel="cs-8" style="width:100%;">
+            ${st.items.length ? st.items.map((x, idx) => `<option value="${idx}" ${idx === st.selectedIdx ? "selected" : ""}>${escapeHtml(x)}</option>`).join("") : `<option>(Empty)</option>`}
+          </select>
+          <div style="font-size:0.72rem;color:#475569;">SelectedIndex = ${st.items.length ? st.selectedIdx : -1} · Count = ${st.items.length}</div>
+        </div>
+      `;
+    } else if (id === "cs-9") {
+      const pct = Math.round((st.value / st.max) * 100);
+      bodyHtml = `
+        <span class="wf-ctrl-tag">progressBar1</span>
+        <div style="width:88%;height:20px;background:#E6E6E6;border:1px solid #BCBCBC;overflow:hidden;direction:ltr;">
+          <div style="width:${pct}%;height:100%;background:#06B025;transition:width 0.25s ease;"></div>
+        </div>
+        <div style="font-size:0.75rem;font-weight:700;color:#047857;" dir="ltr">Value: ${st.value} / ${st.max} (Step = ${st.step})</div>
+      `;
+    } else if (id === "cs-10") {
+      bodyHtml = `
+        <span class="wf-ctrl-tag">lblPath</span>
+        <div style="padding:5px 8px;width:92%;background:#FFF;border:1px solid #7A7A7A;font-size:0.75rem;word-break:break-all;text-align:left;" dir="ltr">${escapeHtml(st.path)}</div>
+      `;
+      trayHtml = `<div style="background:#E6E7EA;border-top:1px solid #C5C8CE;padding:4px 8px;font-size:0.72rem;color:#1F2937;direction:ltr;">📂 openFileDialog1</div>`;
+    }
+
+    return `
+      <div class="coding-preview-pane">
+        <div class="coding-preview-bar">
+          <span>Form1.cs [Live Preview]</span>
+          <button type="button" class="wf-ctrl-btn" style="padding:1px 8px;min-height:20px;font-size:0.7rem;" data-cp-reset="${id}">↺ Reset</button>
+        </div>
+        <div class="coding-preview-stage">
+          <div class="winform-frame-wrap" style="max-width:340px;">
+            <div class="winform-window">
+              <div class="wf-win-bar">
+                <div class="wf-win-title">
+                  <span class="wf-app-icon"><i></i><i></i><i></i><i></i></span>
+                  <span>${escapeHtml(formTitle)}</span>
+                </div>
+                <div class="wf-caption-btns">
+                  <span class="wf-cap">—</span>
+                  <span class="wf-cap">□</span>
+                  <span class="wf-cap x">×</span>
+                </div>
+              </div>
+              <div class="wf-body" style="min-height:118px;padding:12px;">
+                ${bodyHtml}
+              </div>
+              ${trayHtml}
+            </div>
+          </div>
+        </div>
+      </div>
+    `;
+  }
+
   function renderCodingChallenges() {
     const container = document.getElementById("codingContainer");
     if (!container) return;
@@ -616,7 +880,6 @@
     container.innerHTML = list.map((ch, i) => {
       const solved = solvedCodes.includes(ch.id);
       const val = codeDrafts[ch.id] !== undefined ? codeDrafts[ch.id] : "";
-      const ph = ch.placeholder || "Write your C# code here...";
       const fb = codeFeedback[ch.id];
 
       return `
@@ -631,12 +894,16 @@
 
           <p style="margin:0;font-size:0.94rem;color:var(--ink2);line-height:1.7;">${escapeHtml(ch.prompt)}</p>
 
-          <textarea dir="ltr" class="coding-editor" id="code-ed-${ch.id}" spellcheck="false" placeholder="${escapeHtml(ph)}">${escapeHtml(val)}</textarea>
-
-          <div class="coding-actions">
-            <button type="button" class="start-exam-btn" data-run-cs="${ch.id}">تحقق من الكود ✓</button>
-            <button type="button" class="nav-btn" data-hint-cs="${ch.id}">💡 تلميح</button>
-            <button type="button" class="nav-btn" data-sol-cs="${ch.id}">👁️ إظهار الحل النموذجي</button>
+          <div class="coding-split">
+            <div style="display:flex;flex-direction:column;gap:10px;min-width:0;">
+              <textarea dir="ltr" class="coding-editor" id="code-ed-${ch.id}" spellcheck="false" placeholder="Write your C# code here...">${escapeHtml(val)}</textarea>
+              <div class="coding-actions">
+                <button type="button" class="start-exam-btn" data-run-cs="${ch.id}">تشغيل وتحقق ▶</button>
+                <button type="button" class="nav-btn" data-hint-cs="${ch.id}">💡 تلميح</button>
+                <button type="button" class="nav-btn" data-sol-cs="${ch.id}">👁️ إظهار الحل النموذجي</button>
+              </div>
+            </div>
+            ${renderCodingWinFormPreview(ch.id)}
           </div>
 
           ${fb ? `<div class="coding-feedback ${fb.ok ? "ok" : "err"}">${fb.ok ? "✓ " : "✕ "}${escapeHtml(fb.msg)}</div>` : ""}
@@ -653,6 +920,47 @@
       }
     });
 
+    // Interactive preview bindings
+    container.querySelectorAll("[data-cp-input]").forEach(inp => {
+      inp.addEventListener("input", () => {
+        const tag = inp.dataset.cpInput;
+        if (tag === "cs-2-n1") getPreviewState("cs-2").n1 = inp.value;
+        else if (tag === "cs-2-n2") getPreviewState("cs-2").n2 = inp.value;
+        else if (tag === "cs-3-pw") getPreviewState("cs-3").val = inp.value;
+        else if (tag === "cs-7-in") getPreviewState("cs-7").input = inp.value;
+      });
+    });
+
+    container.querySelectorAll("[data-cp-chk]").forEach(chk => {
+      chk.addEventListener("change", () => {
+        getPreviewState("cs-5").checked = chk.checked;
+        renderCodingChallenges();
+      });
+    });
+
+    container.querySelectorAll("[data-cp-sel]").forEach(sel => {
+      sel.addEventListener("change", () => {
+        getPreviewState("cs-8").selectedIdx = Number(sel.value);
+        renderCodingChallenges();
+      });
+    });
+
+    container.querySelectorAll("[data-cp-dismiss]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        getPreviewState(btn.dataset.cpDismiss).msgBox = null;
+        renderCodingChallenges();
+      });
+    });
+
+    container.querySelectorAll("[data-cp-reset]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const id = btn.dataset.cpReset;
+        if (codeTimerHandles[id]) { clearInterval(codeTimerHandles[id]); delete codeTimerHandles[id]; }
+        codePreviewState[id] = defaultPreviewState(id);
+        renderCodingChallenges();
+      });
+    });
+
     container.querySelectorAll("[data-run-cs]").forEach(btn => {
       btn.addEventListener("click", () => {
         const id = btn.dataset.runCs;
@@ -661,6 +969,7 @@
         codeDrafts[id] = ed.value;
         const res = ch.validate(ed.value);
         codeFeedback[id] = res;
+        applyCodeToPreview(id, ed.value, res.ok);
         if (res.ok && !solvedCodes.includes(id)) {
           solvedCodes.push(id);
           safeSave(CODE_KEY, solvedCodes);
