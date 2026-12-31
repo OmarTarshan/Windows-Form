@@ -17,6 +17,8 @@
   --ch7-soft: #ECFEFF;
   --ch8: #E11D48;
   --ch8-soft: #FFF1F2;
+  --ch9: #D97706;
+  --ch9-soft: #FFFBEB;
   --amber: #D97706;
   --amber-soft: #FFFBEB;
   --rose: #E11D48;
@@ -54,6 +56,8 @@
   --ch7-soft: rgba(14, 165, 233, 0.16);
   --ch8: #BE123C;
   --ch8-soft: rgba(244, 63, 94, 0.16);
+  --ch9: #B45309;
+  --ch9-soft: rgba(245, 158, 11, 0.16);
   --amber: #F59E0B;
   --amber-soft: rgba(245, 158, 11, 0.13);
   --rose: #FB7185;
@@ -221,7 +225,7 @@ body {
   left: 0;
   right: 0;
   height: 6px;
-  background: linear-gradient(90deg, var(--ch5) 0% 25%, var(--ch6) 25% 50%, var(--ch7) 50% 75%, var(--ch8) 75% 100%);
+  background: linear-gradient(90deg, var(--ch5) 0% 20%, var(--ch6) 20% 40%, var(--ch7) 40% 60%, var(--ch8) 60% 80%, var(--ch9) 80% 100%);
 }
 
 .hero-grid {
@@ -350,6 +354,7 @@ body {
 .filter-chip[data-ch="6"].active { background: var(--ch6); box-shadow: 3px 3px 0px var(--ink); }
 .filter-chip[data-ch="7"].active { background: var(--ch7); box-shadow: 3px 3px 0px var(--ink); }
 .filter-chip[data-ch="8"].active { background: var(--ch8); box-shadow: 3px 3px 0px var(--ink); }
+.filter-chip[data-ch="9"].active { background: var(--ch9); box-shadow: 3px 3px 0px var(--ink); }
 
 .search-input {
   font-family: 'IBM Plex Sans Arabic', sans-serif;
@@ -397,6 +402,7 @@ body {
 .chapter-banner.ch-6 { background: var(--ch6); }
 .chapter-banner.ch-7 { background: var(--ch7); }
 .chapter-banner.ch-8 { background: var(--ch8); }
+.chapter-banner.ch-9 { background: var(--ch9); }
 
 .chapter-banner h2 {
   margin: 0;
@@ -431,6 +437,7 @@ body {
 .tool-card.ch-6 { --accent: var(--ch6); --accent-soft: var(--ch6-soft); }
 .tool-card.ch-7 { --accent: var(--ch7); --accent-soft: var(--ch7-soft); }
 .tool-card.ch-8 { --accent: var(--ch8); --accent-soft: var(--ch8-soft); }
+.tool-card.ch-9 { --accent: var(--ch9); --accent-soft: var(--ch9-soft); }
 
 .tool-card:hover {
   border-color: var(--accent);
@@ -1494,7 +1501,7 @@ tr:hover td {
 
 .footer-stripe {
   height: 5px;
-  background: linear-gradient(90deg, var(--ch5) 0% 25%, var(--ch6) 25% 50%, var(--ch7) 50% 75%, var(--ch8) 75% 100%);
+  background: linear-gradient(90deg, var(--ch5) 0% 20%, var(--ch6) 20% 40%, var(--ch7) 40% 60%, var(--ch8) 60% 80%, var(--ch9) 80% 100%);
 }
 
 .footer-inner {
@@ -1625,6 +1632,7 @@ tr:hover td {
 .chapter-tag.ch-6 { background: var(--ch6-soft); color: var(--ch6); border-color: var(--ch6); box-shadow: 2px 2px 0px var(--ch6); }
 .chapter-tag.ch-7 { background: var(--ch7-soft); color: var(--ch7); border-color: var(--ch7); box-shadow: 2px 2px 0px var(--ch7); }
 .chapter-tag.ch-8 { background: var(--ch8-soft); color: var(--ch8); border-color: var(--ch8); box-shadow: 2px 2px 0px var(--ch8); }
+.chapter-tag.ch-9 { background: var(--ch9-soft); color: var(--ch9); border-color: var(--ch9); box-shadow: 2px 2px 0px var(--ch9); }
 
 .summary-grid {
   display: grid;
@@ -1650,6 +1658,7 @@ tr:hover td {
 .summary-card.ch-6 { --accent: var(--ch6); --accent-soft: var(--ch6-soft); }
 .summary-card.ch-7 { --accent: var(--ch7); --accent-soft: var(--ch7-soft); }
 .summary-card.ch-8 { --accent: var(--ch8); --accent-soft: var(--ch8-soft); }
+.summary-card.ch-9 { --accent: var(--ch9); --accent-soft: var(--ch9-soft); }
 
 .summary-card:hover {
   border-color: var(--accent);
@@ -1923,6 +1932,7 @@ tr:hover td {
 .chapter-card-top.ch-6 { background: var(--ch6); }
 .chapter-card-top.ch-7 { background: var(--ch7); }
 .chapter-card-top.ch-8 { background: var(--ch8); }
+.chapter-card-top.ch-9 { background: var(--ch9); }
 
 .chapter-card-body {
   padding: 18px;
@@ -2454,6 +2464,93 @@ tr:hover td {
 [data-theme="dark"] .chapter-tag.ch-6 { background: rgba(16, 185, 129, 0.22); color: #A7F3D0; border-color: #10B981; }
 [data-theme="dark"] .chapter-tag.ch-7 { background: rgba(14, 165, 233, 0.22); color: #BAE6FD; border-color: #0EA5E9; }
 [data-theme="dark"] .chapter-tag.ch-8 { background: rgba(244, 63, 94, 0.22); color: #FECDD3; border-color: #F43F5E; }
+[data-theme="dark"] .chapter-tag.ch-9 { background: rgba(245, 158, 11, 0.22); color: #FDE68A; border-color: #F59E0B; }
+
+/* Authentic WinForms DataGridView Styling (Chapter 9) */
+.wf-dgv-wrap {
+  width: 100%;
+  background: #ABABAB;
+  border: 1px solid #7A7A7A;
+  max-height: 142px;
+  overflow: auto;
+  direction: ltr;
+}
+
+.wf-dgv {
+  width: 100%;
+  border-collapse: collapse;
+  background: #FFFFFF;
+  color: #111827;
+  font-family: 'Segoe UI', Tahoma, sans-serif;
+  font-size: 0.75rem;
+  direction: ltr;
+}
+
+.wf-dgv th {
+  background: #F0F0F0;
+  color: #111827;
+  font-weight: 600;
+  text-align: left;
+  padding: 4px 6px;
+  border-right: 1px solid #D1D5DB;
+  border-bottom: 1px solid #9CA3AF;
+  white-space: nowrap;
+  position: sticky;
+  top: 0;
+  cursor: pointer;
+}
+
+.wf-dgv td {
+  padding: 3px 6px;
+  border-right: 1px solid #E5E7EB;
+  border-bottom: 1px solid #E5E7EB;
+  white-space: nowrap;
+}
+
+.wf-dgv tbody tr {
+  cursor: pointer;
+  background: #FFFFFF;
+}
+
+.wf-dgv tbody tr:hover {
+  background: #E8F1FD;
+}
+
+.wf-dgv tbody tr.selected {
+  background: #0078D7;
+  color: #FFFFFF;
+}
+
+.wf-dgv-selector {
+  width: 18px;
+  background: #F0F0F0;
+  color: #374151;
+  text-align: center;
+  font-size: 0.65rem;
+}
+
+.wf-dgv tbody tr.selected .wf-dgv-selector {
+  background: #0063B1;
+  color: #FFFFFF;
+}
+
+.wf-num-input,
+.wf-date-input {
+  font-family: 'Segoe UI', Tahoma, sans-serif;
+  font-size: 0.79rem;
+  padding: 3px 6px;
+  background: #FFFFFF;
+  color: #111827;
+  border: 1px solid #7A7A7A;
+  border-radius: 1px;
+  outline: none;
+  direction: ltr;
+}
+
+.wf-num-input:focus,
+.wf-date-input:focus {
+  border-color: #0078D7;
+}
 
 [data-theme="dark"] .summary-prop-code {
   background: #1A2233;

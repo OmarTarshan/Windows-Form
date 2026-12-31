@@ -2,7 +2,8 @@ const CHAPTER_NAMES = {
   5: "Chapter 5 (Lecture 1) — الأساسيات وبناء الواجهة الأولى",
   6: "Chapter 6 (Lecture 3) — التنقل، المؤقت، الاختيارات، والقوائم",
   7: "Chapter 7 (Lecture 4) — الحاويات، التبويبات، ومؤشرات التقدم",
-  8: "Chapter 8 (Lecture 5) — الصور، مربعات الحوار، والملفات"
+  8: "Chapter 8 (Lecture 5) — الصور، مربعات الحوار، والملفات",
+  9: "Chapter 9 (Lecture 6) — قواعد البيانات و Entity Framework (CRUD)"
 };
 
 const GLOSSARY = {
@@ -88,6 +89,25 @@ const GLOSSARY = {
   "this.Close()": "إغلاق الفورم الحالية (لو هي الرئيسية بتقفل البرنامج كله).",
   "MessageBox.Show": "عرض نافذة رسالة منبثقة للمستخدم.",
   "int.Parse": "تحويل النص المكتوب في TextBox إلى رقم صحيح int لإجراء عمليات حسابية.",
+  "DecimalPlaces": "عدد الخانات العشرية المعروضة داخل NumericUpDown (مثلاً 2 لعرض GPA مثل 3.50).",
+  "Increment": "مقدار الزيادة أو النقصان عند الضغط على سهمي الأعلى والأسفل في NumericUpDown.",
+  "Format": "صيغة عرض التاريخ في DateTimePicker: مثل Long أو Short أو Custom لتخصيص الصيغة.",
+  "CustomFormat": "الصيغة المخصصة للتاريخ عند ضبط Format = Custom (مثلاً \"dd/MM/yyyy\").",
+  "DataSource": "مصدر البيانات المرتبط بـ DataGridView (مثل قائمة list من قاعدة البيانات لعرض الصفوف).",
+  "Rows": "مجموعة الصفوف داخل DataGridView، ونصل للصف المضغوط عبر Rows[e.RowIndex].",
+  "Cells": "مجموعة الخلايا (الأعمدة) داخل صف واحد في DataGridView، مثل row.Cells[0].Value.",
+  "CellClick": "حدث يتنفذ عند الضغط على أي خلية داخل DataGridView، ويحمل رقم الصف في e.RowIndex.",
+  "ValueChanged": "حدث يتنفذ تلقائياً عند تغيير الرقم في NumericUpDown أو التاريخ في DateTimePicker.",
+  "DbContext": "الكلاس الوسيط (مثل StudentDBEntities) الذي يدير الاتصال بـ SQL Server وعمليات CRUD.",
+  "DbSet": "خاصية داخل DbContext تمثل جدولاً في قاعدة البيانات (مثل tblStudents) وتوفر Add و ToList و Find و Remove.",
+  "Add()": "تضيف كائناً جديداً إلى DbSet في الذاكرة (لا يُحفظ في SQL Server إلا بعد SaveChanges()).",
+  "SaveChanges()": "ترسل أوامر INSERT أو UPDATE أو DELETE إلى SQL Server وترجع عدد الصفوف المتأثرة (int).",
+  "ToList()": "تنفذ استعلام SELECT * على الجدول وترجع جميع الصفوف في قائمة List لعرضها في DataGridView.",
+  "Find()": "تبحث عن صف واحد في الجدول بالمفتاح الأساسي (Primary Key مثل id) وترجع الكائن أو null.",
+  "Remove()": "تحدد كائناً تم جلبه بـ Find() للحذف، ثم يُنفذ الحذف الفعلي عند استدعاء SaveChanges().",
+  "Where()": "تفلتر صفوف الجدول بشرط محدد (مثل Where(s => s.name.Contains(txtSearch.Text)).ToList()).",
+  "(double)numericUpDown1.Value": "تحويل قيمة NumericUpDown من النوع decimal إلى double لتوافق عمود float في SQL Server.",
+  "Convert.ToDateTime": "تحويل القيمة المقروءة من خلية الجدول إلى كائن DateTime لوضعه في dateTimePicker1.Value.",
   ".ToString()": "تحويل الرقم أو الناتج إلى نص string لعرضه في TextBox أو Label.",
   "Clear()": "مسح النص الموجود داخل TextBox.",
   "timer1.Start()": "بدء تشغيل المؤقت الزمني ليعمل حدث Tick.",
@@ -588,6 +608,128 @@ const TOOLS = [
     tray: null,
     how: "أضف using System.IO; في أعلى الملف، ثم افتح FileStream مع Reader أو Writer ولا تنسَ Close().",
     benefit: "حفظ واسترجاع البيانات النصية الدائمة على جهاز المستخدم."
+  },
+  {
+    id: 22, ch: 9, name: "NumericUpDown", ar: "مربع إدخال الأرقام العشرية (مثل GPA)",
+    what: "أداة لإدخال الأرقام بدقة باستخدام أسهم الزيادة والنقصان، وتمنع المستخدم من كتابة حروف بالخطأ، وتُستخدم في مشروع إدارة الطلاب لإدخال المعدل التراكمي GPA.",
+    clarify: "معلومة مهمة: خاصية Value في NumericUpDown نوعها decimal، لذلك عند حفظها في عمود gpa من نوع float / double? نكتب (double)numericUpDown1.Value، ونضبط DecimalPlaces = 2 لعرض رقمين بعد العلامة العشرية.",
+    props: ["Value", "DecimalPlaces", "Minimum", "Maximum", "Increment"],
+    events: ["ValueChanged"],
+    methods: ["(double)numericUpDown1.Value"],
+    designProps: { DecimalPlaces: "2", Minimum: "0", Maximum: "4", Increment: "0.10" },
+    codeLines: [
+      { txt: "private void btnReadGpa_Click(object sender, EventArgs e) {", spot: "wf22-read", tag: "زر Read GPA" },
+      { txt: "    double gpa = (double)numericUpDown1.Value;", spot: "wf22-num", tag: "تحويل decimal لـ double" },
+      { txt: '    lblGpaOut.Text = "GPA = " + gpa.ToString("0.00");', spot: "wf22-out", tag: "عرض المعدل" },
+      { txt: "}" },
+      { txt: "private void btnResetGpa_Click(object sender, EventArgs e) {", spot: "wf22-reset", tag: "زر Reset" },
+      { txt: "    numericUpDown1.Value = 3.50m;", spot: "wf22-num", tag: "إعادة القيمة الافتراضية" },
+      { txt: '    lblGpaOut.Text = "GPA = 3.50";', spot: "wf22-out", tag: "تحديث الناتج" },
+      { txt: "}" }
+    ],
+    codeExplain: "الزر الأول يقرأ القيمة من numericUpDown1.Value ويحولها إلى double لعرضها أو حفظها في قاعدة البيانات، والزر الثاني يعيد القيمة الافتراضية.",
+    demoType: "numericupdown",
+    tray: null,
+    how: "اسحب NumericUpDown من الـ Toolbox واضبط DecimalPlaces = 2 و Maximum = 4 لإدخال الـ GPA.",
+    benefit: "إدخال قيم رقمية وعشرية مضبوطة بدون أخطاء كتابة حروف."
+  },
+  {
+    id: 23, ch: 9, name: "DateTimePicker", ar: "منتقي التاريخ (التقويم)",
+    what: "أداة تتيح للمستخدم اختيار تاريخ من تقويم جاهز وتخزنه مباشرة ككائن DateTime في خاصية Value، مما يمنع إدخال تواريخ بصيغ خاطئة.",
+    clarify: "لإظهار التاريخ بصيغة يوم/شهر/سنة مثل 25/05/2026: لازم تضبط خاصيتين معاً: Format = DateTimePickerFormat.Custom ثم CustomFormat = \"dd/MM/yyyy\" (لاحظ أن MM كابيتال للشهور و mm سمول للدقائق!).",
+    props: ["Value", "Format", "CustomFormat"],
+    events: ["ValueChanged"],
+    methods: ["Convert.ToDateTime"],
+    designProps: { Format: "Custom", CustomFormat: "dd/MM/yyyy" },
+    codeLines: [
+      { txt: "private void btnReadDate_Click(object sender, EventArgs e) {", spot: "wf23-read", tag: "زر Read Date" },
+      { txt: "    DateTime dt = dateTimePicker1.Value;", spot: "wf23-dt", tag: "قراءة التاريخ" },
+      { txt: '    lblDateOut.Text = dt.ToString("dd/MM/yyyy");', spot: "wf23-out", tag: "عرض التاريخ المنسق" },
+      { txt: "}" },
+      { txt: "private void btnFormatDate_Click(object sender, EventArgs e) {", spot: "wf23-fmt", tag: "زر Custom Format" },
+      { txt: "    dateTimePicker1.Format = DateTimePickerFormat.Custom;", spot: "wf23-dt", tag: "تفعيل الصيغة المخصصة" },
+      { txt: '    dateTimePicker1.CustomFormat = "dd/MM/yyyy";', spot: "wf23-out", tag: "ضبط dd/MM/yyyy" },
+      { txt: "}" }
+    ],
+    codeExplain: "الزر الأول يقرأ التاريخ المختار من dateTimePicker1.Value ككائن DateTime، والزر الثاني يضبط صيغة العرض المخصصة dd/MM/yyyy.",
+    demoType: "datetimepicker",
+    tray: null,
+    how: "اسحب DateTimePicker واضبط Format = Custom ثم اكتب dd/MM/yyyy في خاصية CustomFormat.",
+    benefit: "اختيار التواريخ بسهولة وحفظها مباشرة في عمود datetime بقاعدة البيانات."
+  },
+  {
+    id: 24, ch: 9, name: "DataGridView", ar: "جدول عرض واختيار البيانات",
+    what: "أداة جدولية قوية تعرض صفوف وأعمدة الجداول من قاعدة البيانات مباشرة عبر DataSource، وتتيح للمستخدم الضغط على أي صف لملء حقول الإدخال تلقائياً.",
+    clarify: "فخ امتحاني شهير: داخل حدث dataGridView1_CellClick لازم تبدأ بشرط if (e.RowIndex != -1) لأن الضغط على رأس العمود (Column Header) يرجع e.RowIndex = -1 ولو ما عملتش الشرط ده البرنامج هيعمل Crash!",
+    props: ["DataSource", "Rows", "Cells"],
+    events: ["CellClick"],
+    methods: ["ToList()"],
+    designProps: { Name: "dataGridView1", Event: "CellClick", Guard: "e.RowIndex != -1" },
+    codeLines: [
+      { txt: "private void btnShow_Click(object sender, EventArgs e) {", spot: "wf24-show", tag: "زر Show" },
+      { txt: "    var list = mainen.tblStudents.ToList();", spot: "wf24-grid", tag: "جلب كل الصفوف" },
+      { txt: "    dataGridView1.DataSource = list;", spot: "wf24-grid", tag: "ربط الجدول بالبيانات" },
+      { txt: "}" },
+      { txt: "private void dataGridView1_CellClick(object sender, DataGridViewCellEventArgs e) {", spot: "wf24-grid", tag: "حدث الضغط على صف" },
+      { txt: "    if (e.RowIndex != -1) {", spot: "wf24-grid", tag: "تجاهل رأس العمود (-1)" },
+      { txt: "        var row = dataGridView1.Rows[e.RowIndex];", spot: "wf24-grid", tag: "الصف المختار" },
+      { txt: "        txtId.Text = row.Cells[0].Value.ToString();", spot: "wf24-fields", tag: "العمود 0 -> ID" },
+      { txt: "        textBox1.Text = row.Cells[1].Value.ToString();", spot: "wf24-fields", tag: "العمود 1 -> Name" },
+      { txt: "        textBox2.Text = row.Cells[2].Value.ToString();", spot: "wf24-fields", tag: "العمود 2 -> Phone" },
+      { txt: "        numericUpDown1.Text = row.Cells[3].Value.ToString();", spot: "wf24-fields", tag: "العمود 3 -> GPA" },
+      { txt: "        dateTimePicker1.Value = Convert.ToDateTime(row.Cells[4].Value);", spot: "wf24-fields", tag: "العمود 4 -> Date" },
+      { txt: "    }", spot: "wf24-grid" },
+      { txt: "}" }
+    ],
+    codeExplain: "زر Show يجلب البيانات بـ ToList() ويعرضها عبر DataSource، وحدث CellClick ينسخ خلايا الصف المختار (Cells[0..4]) إلى أدوات الفورم بعد التأكد أن e.RowIndex != -1.",
+    demoType: "datagridview",
+    tray: null,
+    how: "اسحب DataGridView للفورم، اربطه بـ DataSource في الكود، ثم فعّل حدث CellClick من قائمة الأحداث ⚡.",
+    benefit: "عرض كل السجلات في جدول منظم واختيار أي سجل للتعديل أو الحذف بضغطة واحدة."
+  },
+  {
+    id: 25, ch: 9, name: "Entity Framework & CRUD (SQL Server)", ar: "الربط بقاعدة البيانات وعمليات CRUD",
+    what: "تقنية ORM تربط كود C# بقاعدة بيانات SQL Server عبر ملف Model1.edmx وكلاس DbContext (مثل StudentDBEntities) وسلسلة الاتصال في App.config، فتتعامل مع جدول tblStudent ككلاس وأعمدته كخصائص (id, name, phone, double? gpa, DateTime? date).",
+    clarify: "تذكّر القاعدة الذهبية للعمليات الأربع: (1) Save يستخدم Add(obj) ثم SaveChanges() ولا يحدد id لأنه Identity تلقائي. (2) Update يستخدم Find(id) ثم يعدّل الخصائص ثم SaveChanges() بدون Add(). (3) Delete يستخدم Find(id) ثم Remove(obj) ثم SaveChanges(). (4) علامة ? في double? و DateTime? تعني Nullable (يقبل NULL من SQL).",
+    props: ["DbContext", "DbSet", "DataSource"],
+    events: ["Click", "CellClick"],
+    methods: ["Add()", "SaveChanges()", "ToList()", "Find()", "Remove()", "Where()"],
+    designProps: { Context: "StudentDBEntities", TableClass: "tblStudent", Config: "App.config", Mapping: "Model1.edmx" },
+    codeLines: [
+      { txt: "StudentDBEntities mainen = new StudentDBEntities(); // Class field shared by all buttons", spot: "wf25-status", tag: "إنشاء DbContext مرة واحدة" },
+      { txt: "private void btnAdd_Click(object sender, EventArgs e) {", spot: "wf25-save", tag: "زر Save (Create)" },
+      { txt: '    if (string.IsNullOrEmpty(textBox1.Text)) { MessageBox.Show("Name is required"); return; }', spot: "wf25-name", tag: "التحقق من الاسم" },
+      { txt: "    tblStudent obj = new tblStudent();", spot: "wf25-save", tag: "كائن طالب جديد" },
+      { txt: "    obj.name = textBox1.Text; obj.phone = textBox2.Text;", spot: "wf25-name", tag: "نسخ الاسم والهاتف" },
+      { txt: "    obj.gpa = (double)numericUpDown1.Value; obj.date = dateTimePicker1.Value;", spot: "wf25-gpa", tag: "نسخ GPA والتاريخ" },
+      { txt: "    mainen.tblStudents.Add(obj);", spot: "wf25-save", tag: "إضافة للذاكرة (Added)" },
+      { txt: '    if (mainen.SaveChanges() >= 1) { MessageBox.Show("Saved Successfully"); Show(); }', spot: "wf25-grid", tag: "تنفيذ INSERT وتحديث الجدول" },
+      { txt: "}" },
+      { txt: "private void btnShow_Click(object sender, EventArgs e) {", spot: "wf25-show", tag: "زر Show (Read)" },
+      { txt: "    dataGridView1.DataSource = mainen.tblStudents.ToList();", spot: "wf25-grid", tag: "تنفيذ SELECT *" },
+      { txt: "}" },
+      { txt: "private void btnUpdate_Click(object sender, EventArgs e) {", spot: "wf25-update", tag: "زر Update" },
+      { txt: "    int id = int.Parse(txtId.Text);", spot: "wf25-id", tag: "تحويل ID لرقم صحيح" },
+      { txt: "    var obj = mainen.tblStudents.Find(id);", spot: "wf25-grid", tag: "البحث بالـ Primary Key" },
+      { txt: "    obj.name = textBox1.Text; obj.phone = textBox2.Text;", spot: "wf25-name", tag: "تعديل الخصائص" },
+      { txt: "    obj.gpa = (double)numericUpDown1.Value; obj.date = dateTimePicker1.Value;", spot: "wf25-gpa", tag: "تحديث GPA والتاريخ" },
+      { txt: '    if (mainen.SaveChanges() >= 1) { MessageBox.Show("Updated Successfully"); Show(); }', spot: "wf25-status", tag: "تنفيذ UPDATE بدون Add()" },
+      { txt: "}" },
+      { txt: "private void btnDel_Click(object sender, EventArgs e) {", spot: "wf25-del", tag: "زر Del (Delete)" },
+      { txt: "    int id = int.Parse(txtId.Text);", spot: "wf25-id", tag: "قراءة ID الطالب" },
+      { txt: "    var obj = mainen.tblStudents.Find(id);", spot: "wf25-grid", tag: "جلب الصف للحذف" },
+      { txt: "    mainen.tblStudents.Remove(obj);", spot: "wf25-del", tag: "تحديد للحذف" },
+      { txt: '    if (mainen.SaveChanges() >= 1) { MessageBox.Show("Deleted Successfully"); Show(); }', spot: "wf25-status", tag: "تنفيذ DELETE" },
+      { txt: "}" },
+      { txt: "private void btnSearch_Click(object sender, EventArgs e) {", spot: "wf25-search", tag: "زر Search (LINQ Where)" },
+      { txt: "    dataGridView1.DataSource = mainen.tblStudents.Where(s => s.name.Contains(txtSearch.Text)).ToList();", spot: "wf25-grid", tag: "بحث LIKE '%...%'" },
+      { txt: "}" }
+    ],
+    codeExplain: "يستخدم نفس كائن mainen (StudentDBEntities) في كل الأزرار: Save يضيف ثم يحفظ، Show يعرض بـ ToList()، Update يبحث بـ Find(id) ويعدل ثم SaveChanges()، Del يحذف بـ Remove(obj)، وSearch يفلتر بـ Where(...Contains).",
+    demoType: "efcrud",
+    tray: null,
+    how: "أضف ADO.NET Entity Data Model (EF Designer from database) في المشروع لإنشاء Model1.edmx و App.config تلقائياً.",
+    benefit: "تنفيذ عمليات الإضافة والعرض والتعديل والحذف والبحث في SQL Server بكود C# نظيف بدون كتابة جمل SQL يدوياً."
   }
 ];
 
@@ -621,12 +763,22 @@ const QUIZ_QUESTIONS = [
   { id: 32, set: 2, ch: 8, kind: "mcq", q: "Which method loads an image from a disk path into pictureBox1.Image?", opts: ["Image.Open(path)", "Image.FromFile(path)", "PictureBox.LoadPath(path)", "File.ReadImage(path)"], ans: 1, explain: "نستخدم Image.FromFile(path) لتحميل الصورة من مسارها." },
   { id: 33, set: 2, ch: 8, kind: "mcq", q: "Which namespace must be imported to use FileStream, StreamReader, and StreamWriter?", opts: ["System.Files", "System.Data", "System.IO", "System.Drawing"], ans: 2, explain: "كلاسات التعامل مع الملفات موجودة داخل مكتبة using System.IO;." },
   { id: 34, set: 2, ch: 8, kind: "fill", q: "Complete the StreamReader method that reads the entire text file at once:", code: "txtContent.Text = sr.___();", answerText: ["ReadToEnd", "sr.ReadToEnd"], placeholder: "اكتب الإجابة هنا...", explain: "دالة ReadToEnd() تقرأ كل النص الموجود في الملف دفعة واحدة." },
-  { id: 35, set: 2, ch: 8, kind: "tf", q: "True or False: Forgetting sr.Close() and fs.Close() after reading a file can leave the file locked in memory.", opts: ["True", "False"], ans: 0, explain: "صحيح (True) — إغلاق الـ StreamReader والـ FileStream ضروري لتحرير الملف من الذاكرة." }
+  { id: 35, set: 2, ch: 8, kind: "tf", q: "True or False: Forgetting sr.Close() and fs.Close() after reading a file can leave the file locked in memory.", opts: ["True", "False"], ans: 0, explain: "صحيح (True) — إغلاق الـ StreamReader والـ FileStream ضروري لتحرير الملف من الذاكرة." },
+  { id: 51, set: 3, ch: 9, kind: "mcq", q: "Which NumericUpDown property controls how many digits appear after the decimal point (e.g., 3.50 for GPA)?", opts: ["Precision", "DecimalPlaces", "FractionDigits", "CustomFormat"], ans: 1, explain: "خاصية DecimalPlaces تحدد عدد الخانات العشرية المعروضة داخل NumericUpDown (مثل 2 لعرض GPA)." },
+  { id: 52, set: 3, ch: 9, kind: "mcq", q: "To display a DateTimePicker as dd/MM/yyyy, which two properties must be configured together?", opts: ["Style = Custom & Mask = dd/MM/yyyy", "Format = Custom & CustomFormat = \"dd/MM/yyyy\"", "DateFormat = Short & Text = dd/MM/yyyy", "CustomMode = true & Value = \"dd/MM/yyyy\""], ans: 1, explain: "لازم نضبط Format = DateTimePickerFormat.Custom أولاً، ثم نكتب \"dd/MM/yyyy\" داخل CustomFormat." },
+  { id: 53, set: 3, ch: 9, kind: "mcq", q: "Inside dataGridView1_CellClick, why must we check if (e.RowIndex != -1) before accessing Rows[e.RowIndex]?", opts: ["Because row 0 is read-only", "Because clicking a column header sets e.RowIndex to -1 and causes a crash", "Because negative rows store deleted records", "Because Cells starts at index 1"], ans: 1, explain: "عند الضغط على رأس العمود (Column Header) تكون قيمة e.RowIndex = -1، والشرط يمنع حدوث Exception." },
+  { id: 54, set: 3, ch: 9, kind: "tf", q: "True or False: Calling mainen.tblStudents.Add(obj) immediately inserts the new student into SQL Server without calling SaveChanges().", opts: ["True", "False"], ans: 1, explain: "خطأ (False) — دالة Add(obj) تضيف الكائن للذاكرة فقط بحالة Added، ولا يُرسل أمر INSERT لـ SQL Server إلا عند استدعاء SaveChanges()." },
+  { id: 55, set: 3, ch: 9, kind: "fill", q: "Complete the Entity Framework method that loads all rows from tblStudents into a List for DataGridView:", code: "dataGridView1.DataSource = mainen.tblStudents.___();", answerText: ["ToList", "tblStudents.ToList"], placeholder: "اكتب الإجابة هنا...", explain: "دالة ToList() تنفذ استعلام SELECT * وتعيد جميع الصفوف لعرضها في dataGridView1.DataSource." },
+  { id: 56, set: 3, ch: 9, kind: "fill", q: "Complete the method used to locate a single student record by its Primary Key (id) before updating or deleting:", code: "var obj = mainen.tblStudents.___(id);", answerText: ["Find", "tblStudents.Find"], placeholder: "اكتب الإجابة هنا...", explain: "دالة Find(id) تبحث عن الصف باستخدام المفتاح الأساسي Primary Key مباشرة." },
+  { id: 57, set: 3, ch: 9, kind: "tf", q: "True or False: When updating an existing student fetched with Find(id), you must call mainen.tblStudents.Add(obj) again before SaveChanges().", opts: ["True", "False"], ans: 1, explain: "خطأ (False) — لأن DbContext يتتبع الكائن الذي جلبه بـ Find(id) تلقائياً، وبمجرد تعديل خصائصه واستدعاء SaveChanges() يرسل SQL UPDATE." },
+  { id: 58, set: 3, ch: 9, kind: "mcq", q: "In the auto-generated tblStudent class, what does the question mark (?) mean in double? gpa and DateTime? date?", opts: ["The property is read-only", "The column is a Primary Key", "The property is Nullable and can hold NULL from SQL Server", "The property is optional at compile time only"], ans: 2, explain: "علامة الاستفهام (?) تعني Nullable<T> أي أن العمود في SQL Server يقبل قيمة NULL." },
+  { id: 59, set: 3, ch: 9, kind: "mcq", q: "Which file stores the Entity Framework connectionString (server name, database name StudentDB, and credentials) outside the C# code?", opts: ["Program.cs", "App.config", "Form1.Designer.cs", "tblStudent.cs"], ans: 1, explain: "ملف App.config يخزن الـ connectionStrings (مثل name=\"StudentDBEntities\" و initial catalog=StudentDB) لتسهيل تغيير السيرفر بدون إعادة كتابة الكود." },
+  { id: 60, set: 3, ch: 9, kind: "design", q: "Look at this Student Manager search bar. Which LINQ expression filters tblStudents by a partial name match (SQL LIKE '%...%')?", designHtml: `<div style="display:flex;gap:6px;align-items:center;background:#F0F0F0;padding:8px;border:1px solid #999;direction:ltr;font-family:'Segoe UI',sans-serif;font-size:0.78rem;"><input type="text" value="Ali" readonly style="width:110px;padding:2px 6px;border:1px solid #7A7A7A;background:#FFF;" /><button type="button" style="padding:2px 10px;">Search</button></div>`, opts: ["mainen.tblStudents.Find(txtSearch.Text)", "mainen.tblStudents.Where(s => s.name.Contains(txtSearch.Text)).ToList()", "mainen.tblStudents.Remove(txtSearch.Text)", "mainen.tblStudents.Add(txtSearch.Text)"], ans: 1, explain: "تعبير Where(s => s.name.Contains(txtSearch.Text)).ToList() يترجمه Entity Framework إلى WHERE name LIKE '%...%'." }
 ];
 
 const EXAMS = {
   1: {
-    title: "الامتحان الشامل الأول (Chapters 5–8)",
+    title: "الامتحان الشامل الأول (Chapters 5–9)",
     questions: [
       { id: 101, ch: 5, kind: "mcq", q: "Which Form property controls whether the window appears in the Windows taskbar at the bottom of the screen?", opts: ["TopMost", "ShowInTaskbar", "ControlBox", "WindowState"], ans: 1, explain: "خاصية ShowInTaskbar تتحكم في ظهور أو إخفاء أيقونة الفورم من شريط المهام (Taskbar)." },
       { id: 102, ch: 5, kind: "mcq", q: "Which Form property determines whether a Form opens as Normal, Minimized, or Maximized?", opts: ["StartPosition", "FormBorderStyle", "WindowState", "Dock"], ans: 2, explain: "خاصية WindowState تحدد حالة حجم النافذة عند التشغيل (Normal أو Minimized أو Maximized)." },
@@ -657,11 +809,16 @@ const EXAMS = {
       { id: 44, ch: 7, kind: "mcq", q: "What is the default Maximum value of a ProgressBar when first dragged onto a Form?", opts: ["10", "50", "100", "1000"], ans: 2, explain: "القيمة الافتراضية لـ Minimum هي 0 ولـ Maximum هي 100." },
       { id: 45, ch: 7, kind: "mcq", q: "Which ProgressBar Style displays a continuously scrolling green block when the exact duration is unknown?", opts: ["Blocks", "Continuous", "Marquee", "Infinite"], ans: 2, explain: "وضع Marquee يعرض حركة مستمرة بدون نسبة محددة، مناسب لعمليات التحميل غير معروفة المدة." },
       { id: 137, ch: 6, kind: "mcq", q: "Which CheckBox property must be set to true so clicking it cycles through Checked, Unchecked, and Indeterminate?", opts: ["CheckState", "ThreeState", "AllowIndeterminate", "MultiState"], ans: 1, explain: "تفعيل ThreeState = true يسمح للمستخدم بالتبديل بين الحالات الثلاث عند الضغط على الـ CheckBox." },
-      { id: 138, ch: 8, kind: "tf", q: "True or False: Setting OpenFileDialog.Title changes the text shown in the top title bar of the file chooser dialog.", opts: ["True", "False"], ans: 0, explain: "صحيح (True) — خاصية Title تحدد العنوان الظاهر أعلى نافذة اختيار الملفات." }
+      { id: 138, ch: 8, kind: "tf", q: "True or False: Setting OpenFileDialog.Title changes the text shown in the top title bar of the file chooser dialog.", opts: ["True", "False"], ans: 0, explain: "صحيح (True) — خاصية Title تحدد العنوان الظاهر أعلى نافذة اختيار الملفات." },
+      { id: 141, ch: 9, kind: "mcq", q: "What data type does numericUpDown1.Value return in C#, requiring a cast like (double) when saving to a float SQL column?", opts: ["int", "float", "decimal", "string"], ans: 2, explain: "خاصية Value في NumericUpDown من النوع decimal، لذا نكتب (double)numericUpDown1.Value عند حفظها في عمود gpa." },
+      { id: 142, ch: 9, kind: "fill", q: "Complete the Entity Framework method call that deletes the found student object before SaveChanges():", code: "mainen.tblStudents.___(obj);", answerText: ["Remove", "tblStudents.Remove"], placeholder: "اكتب الإجابة هنا...", explain: "نستخدم mainen.tblStudents.Remove(obj); لتحديد السجل للحذف ثم SaveChanges() لتنفيذ SQL DELETE." },
+      { id: 143, ch: 9, kind: "mcq", q: "Why do we NOT assign obj.id when creating a new tblStudent in btnAdd_Click?", opts: ["id is a string property", "SQL Server generates id automatically because it is an Identity Primary Key", "Entity Framework ignores all integers", "txtId is always hidden"], ans: 1, explain: "عمود id معرف في SQL Server كـ Primary Key Identity فيتم توليده تلقائياً عند تنفيذ INSERT." },
+      { id: 144, ch: 9, kind: "tf", q: "True or False: mainen.SaveChanges() returns an int representing the number of database rows affected by the operation.", opts: ["True", "False"], ans: 0, explain: "صحيح (True) — SaveChanges() ترجع عدداً صحيحاً يمثل عدد الصفوف المتأثرة (مثل 1 عند نجاح حفظ طالب واحد)." },
+      { id: 145, ch: 9, kind: "mcq", q: "In Entity Framework Database-First, what does each class property (e.g., obj.name, obj.gpa) map to in SQL Server?", opts: ["A separate database", "A column in the table", "A button on Form1", "A connection string"], ans: 1, explain: "في Entity Framework: الجدول يتحول إلى Class، والعمود إلى Property، والصف إلى Object." }
     ]
   },
   2: {
-    title: "الامتحان الشامل الثاني (Chapters 5–8)",
+    title: "الامتحان الشامل الثاني (Chapters 5–9)",
     questions: [
       { id: 119, ch: 5, kind: "mcq", q: "Which TextBox property limits the maximum number of characters a user is allowed to type?", opts: ["CharacterLimit", "MaxLength", "TextSize", "MaxChars"], ans: 1, explain: "خاصية MaxLength تحدد الحد الأقصى لعدد الحروف المسموح بكتابتها داخل الـ TextBox." },
       { id: 120, ch: 5, kind: "fill", q: "Write the default event name that fires every time the user types or edits text inside textBox1:", code: "private void textBox1____(object sender, EventArgs e)", answerText: ["TextChanged", "textBox1_TextChanged"], placeholder: "اكتب الإجابة هنا...", explain: "الحدث الافتراضي للـ TextBox هو TextChanged، ويعمل مع أي تغيير في النص." },
@@ -692,7 +849,12 @@ const EXAMS = {
       { id: 49, ch: 8, kind: "design", q: "Look at this SaveFileDialog setup. Which property sets the folder that opens first when ShowDialog() is called?", designHtml: `<div style="background:#FFF;border:1px solid #94A3B8;padding:6px 10px;border-radius:3px;font-family:'JetBrains Mono',monospace;font-size:0.76rem;direction:ltr;">📁 C:\Users\Student\Documents</div>`, opts: ["Filter", "InitialDirectory", "FileName", "DefaultExt"], ans: 1, explain: "خاصية InitialDirectory تحدد المجلد الافتراضي الذي تفتح عليه نافذة اختيار أو حفظ الملف." },
       { id: 50, ch: 8, kind: "fill", q: "Complete the StreamWriter method that writes a line of text followed by a newline:", code: 'sw.___("Hello IT202");', answerText: ["WriteLine", "sw.WriteLine"], placeholder: "اكتب الإجابة هنا...", explain: "دالة WriteLine() تكتب النص وتنزل سطراً جديداً داخل الملف." },
       { id: 139, ch: 5, kind: "mcq", q: "Which Button property hides the button completely from the Form while keeping it in memory?", opts: ["Enabled = false", "Visible = false", "Opacity = 0", "HideBox = true"], ans: 1, explain: "تعيين Visible = false يخفي الزر تماماً عن المستخدم، ويمكن إظهاره مرة أخرى بـ Visible = true." },
-      { id: 140, ch: 7, kind: "mcq", q: "Which ComboBox property returns the actual object/value of the item currently selected by the user?", opts: ["SelectedIndex", "SelectedItem", "Items.Count", "DropDownStyle"], ans: 1, explain: "خاصية SelectedItem ترجع العنصر المختار نفسه، بينما SelectedIndex ترجع رقمه الترتيبي." }
+      { id: 140, ch: 7, kind: "mcq", q: "Which ComboBox property returns the actual object/value of the item currently selected by the user?", opts: ["SelectedIndex", "SelectedItem", "Items.Count", "DropDownStyle"], ans: 1, explain: "خاصية SelectedItem ترجع العنصر المختار نفسه، بينما SelectedIndex ترجع رقمه الترتيبي." },
+      { id: 146, ch: 9, kind: "mcq", q: "In DateTimePicker CustomFormat = \"dd/MM/yyyy\", why must MM be uppercase instead of lowercase mm?", opts: ["Uppercase MM means Months, whereas lowercase mm means Minutes", "Lowercase mm causes a compiler error", "Uppercase MM means Milliseconds", "C# ignores case in CustomFormat"], ans: 0, explain: "في صيغ التاريخ بـ C# تعني MM الشهور (Months) بينما تعني mm الدقائق (Minutes)." },
+      { id: 147, ch: 9, kind: "fill", q: "Complete the property name that connects a List of tblStudent objects to dataGridView1:", code: "dataGridView1.___ = list;", answerText: ["DataSource", "dataGridView1.DataSource"], placeholder: "اكتب الإجابة هنا...", explain: "خاصية DataSource تربط الـ DataGridView بقائمة البيانات لعرضها تلقائياً في صفوف وأعمدة." },
+      { id: 148, ch: 9, kind: "mcq", q: "Where should StudentDBEntities mainen = new StudentDBEntities(); be declared inside Form1?", opts: ["Only inside btnAdd_Click", "As a class-level field inside Form1 so all CRUD buttons share it", "Inside App.config", "Inside Program.cs Main() only"], ans: 1, explain: "يُنشأ كائن DbContext كحقل على مستوى كلاس Form1 مرة واحدة لتستخدمه جميع أزرار Save و Show و Update و Del." },
+      { id: 149, ch: 9, kind: "tf", q: "True or False: The connection string name in App.config (name=\"StudentDBEntities\") must match the name passed to base(\"name=StudentDBEntities\") in the DbContext constructor.", opts: ["True", "False"], ans: 0, explain: "صحيح (True) — لو اختلف الاسمان لن يتمكن Entity Framework من إيجاد سلسلة الاتصال بقاعدة البيانات." },
+      { id: 150, ch: 9, kind: "mcq", q: "Which DataGridView event fires when the user clicks a student row to copy its values into the form's input controls?", opts: ["SelectedIndexChanged", "CellClick", "TextChanged", "ValueChanged"], ans: 1, explain: "حدث CellClick يعمل عند الضغط على أي خلية في الجدول ويمرر رقم الصف عبر e.RowIndex." }
     ]
   }
 };
@@ -719,7 +881,13 @@ const state = {
     pbDays: ["Saturday", "Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
     pbDayIdx: 0,
     comboItems: ["Red", "Blue", "Green"],
-    fileText: "Hello IT202!\nSaved using System.IO StreamWriter."
+    fileText: "Hello IT202!\nSaved using System.IO StreamWriter.",
+    students: [
+      { id: 1, name: "Ahmed Ali", phone: "01012345678", gpa: 3.65, date: "2026-05-12" },
+      { id: 2, name: "Sara Hassan", phone: "01198765432", gpa: 3.88, date: "2026-05-15" },
+      { id: 3, name: "Omar Adel", phone: "01255512345", gpa: 3.25, date: "2026-05-20" }
+    ],
+    nextStudentId: 4
   }
 };
 
@@ -1070,6 +1238,115 @@ function buildWinFormBody(t) {
         `,
         status: "القراءة والكتابة عبر FileStream"
       };
+    case "numericupdown":
+      return {
+        title: "NumericUpDown (GPA)",
+        body: `
+          <div style="display:flex;align-items:center;gap:8px;direction:ltr;" lang="en">
+            <span style="font-size:0.8rem;font-weight:600;">GPA:</span>
+            <input type="number" id="wf22-num" class="wf-num-input" value="3.50" min="0" max="4" step="0.10" style="width:96px;" aria-label="GPA" />
+          </div>
+          <div style="display:flex;gap:6px;direction:ltr;">
+            <button type="button" id="wf22-read" class="wf-ctrl-btn" data-demo="nud-read">Read GPA</button>
+            <button type="button" id="wf22-reset" class="wf-ctrl-btn" data-demo="nud-reset">Reset</button>
+          </div>
+          <div id="wf22-out" class="ltr" style="font-size:0.8rem;font-weight:700;color:#1D4ED8;min-height:20px;">GPA = 3.50</div>
+        `,
+        status: "DecimalPlaces = 2 · (double)Value"
+      };
+    case "datetimepicker":
+      return {
+        title: "DateTimePicker",
+        body: `
+          <div style="display:flex;align-items:center;gap:8px;direction:ltr;">
+            <span style="font-size:0.8rem;font-weight:600;">Date:</span>
+            <input type="date" id="wf23-dt" class="wf-date-input" value="2026-05-20" aria-label="Student Date" />
+          </div>
+          <div style="display:flex;gap:6px;direction:ltr;">
+            <button type="button" id="wf23-read" class="wf-ctrl-btn" data-demo="dtp-read">Read Date</button>
+            <button type="button" id="wf23-fmt" class="wf-ctrl-btn" data-demo="dtp-fmt">Custom Format</button>
+          </div>
+          <div id="wf23-out" class="ltr" style="font-size:0.79rem;font-weight:700;color:#047857;min-height:20px;">Format: Custom ("dd/MM/yyyy") → 20/05/2026</div>
+        `,
+        status: "Format = Custom · CustomFormat = dd/MM/yyyy"
+      };
+    case "datagridview": {
+      const rowsHtml = state.demo.students.map((st, idx) => `
+        <tr data-demo="dgv24-row" data-idx="${idx}">
+          <td class="wf-dgv-selector">▸</td>
+          <td>${st.id}</td>
+          <td>${escapeHtml(st.name)}</td>
+          <td>${escapeHtml(st.phone)}</td>
+          <td>${st.gpa.toFixed(2)}</td>
+          <td>${st.date}</td>
+        </tr>
+      `).join("");
+      return {
+        title: "DataGridView (CellClick)",
+        body: `
+          <div id="wf24-fields" style="display:grid;grid-template-columns:repeat(3,1fr);gap:4px;width:100%;direction:ltr;font-size:0.73rem;">
+            <input type="text" id="wf24-id" class="wf-ctrl-input" placeholder="txtId" readonly style="width:100%;background:#F8FAFC;" />
+            <input type="text" id="wf24-name" class="wf-ctrl-input" placeholder="textBox1 (Name)" readonly style="width:100%;background:#F8FAFC;" />
+            <input type="text" id="wf24-gpa" class="wf-ctrl-input" placeholder="GPA" readonly style="width:100%;background:#F8FAFC;" />
+          </div>
+          <div id="wf24-grid" class="wf-dgv-wrap">
+            <table class="wf-dgv">
+              <thead>
+                <tr data-demo="dgv24-hdr"><th class="wf-dgv-selector"></th><th>id</th><th>name</th><th>phone</th><th>gpa</th><th>date</th></tr>
+              </thead>
+              <tbody id="wf24-tbody">${rowsHtml}</tbody>
+            </table>
+          </div>
+          <div style="display:flex;align-items:center;justify-content:space-between;width:100%;gap:6px;direction:ltr;">
+            <button type="button" id="wf24-show" class="wf-ctrl-btn" data-demo="dgv24-show">Show (ToList)</button>
+            <span id="wf24-note" style="font-size:0.72rem;color:#334155;">Click any row (header = -1 ignored)</span>
+          </div>
+        `,
+        status: "DataSource + CellClick (e.RowIndex != -1)"
+      };
+    }
+    case "efcrud": {
+      const rowsHtml = state.demo.students.map(st => `
+        <tr data-demo="ef25-row" data-id="${st.id}">
+          <td class="wf-dgv-selector">▸</td>
+          <td>${st.id}</td>
+          <td>${escapeHtml(st.name)}</td>
+          <td>${escapeHtml(st.phone)}</td>
+          <td>${st.gpa.toFixed(2)}</td>
+          <td>${st.date}</td>
+        </tr>
+      `).join("");
+      return {
+        title: "Student Manager (Entity Framework)",
+        body: `
+          <div style="display:grid;grid-template-columns:52px 1fr 1fr;gap:4px;width:100%;direction:ltr;">
+            <input type="text" id="wf25-id" class="wf-ctrl-input" placeholder="Id" readonly style="width:100%;background:#F8FAFC;" />
+            <input type="text" id="wf25-name" class="wf-ctrl-input" placeholder="Name" style="width:100%;" />
+            <input type="text" id="wf25-phone" class="wf-ctrl-input" placeholder="Phone" style="width:100%;" />
+          </div>
+          <div style="display:grid;grid-template-columns:90px 1fr 1fr;gap:4px;width:100%;direction:ltr;">
+            <input type="number" id="wf25-gpa" class="wf-num-input" value="3.50" min="0" max="4" step="0.10" style="width:100%;" aria-label="GPA" />
+            <input type="date" id="wf25-date" class="wf-date-input" value="2026-05-20" style="width:100%;" aria-label="Date" />
+            <input type="text" id="wf25-q" class="wf-ctrl-input" placeholder="Search name..." style="width:100%;" />
+          </div>
+          <div style="display:flex;flex-wrap:wrap;gap:4px;justify-content:center;direction:ltr;">
+            <button type="button" id="wf25-save" class="wf-ctrl-btn" data-demo="ef-save">Save</button>
+            <button type="button" id="wf25-update" class="wf-ctrl-btn" data-demo="ef-update">Update</button>
+            <button type="button" id="wf25-del" class="wf-ctrl-btn" data-demo="ef-del">Del</button>
+            <button type="button" id="wf25-show" class="wf-ctrl-btn" data-demo="ef-show">Show</button>
+            <button type="button" id="wf25-search" class="wf-ctrl-btn" data-demo="ef-search">Search</button>
+          </div>
+          <div id="wf25-grid" class="wf-dgv-wrap">
+            <table class="wf-dgv">
+              <thead><tr><th class="wf-dgv-selector"></th><th>id</th><th>name</th><th>phone</th><th>gpa</th><th>date</th></tr></thead>
+              <tbody id="wf25-tbody">${rowsHtml}</tbody>
+            </table>
+          </div>
+          <div id="wf25-status" class="ltr" style="font-size:0.72rem;font-weight:700;color:#047857;min-height:18px;">StudentDBEntities ready · Click a row or Save a new student</div>
+        `,
+        status: "Full CRUD + Search (StudentDBEntities)"
+      };
+    }
     default:
       return { title: t.name, body: "Preview", status: "" };
   }
@@ -1087,7 +1364,7 @@ function getToolSearchScore(t, q) {
 }
 
 function highlightCSharp(str) {
-  const re = /(\/\/.*$)|("(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*')|\b(private|public|protected|void|int|double|float|decimal|string|bool|var|new|if|else|return|true|false|using|namespace|class|null|this|try|catch)\b|\b(Form|Form1|Form2|Button|Label|TextBox|Timer|CheckBox|RadioButton|MenuStrip|ContextMenuStrip|ComboBox|ListBox|ProgressBar|ToolTip|Panel|GroupBox|TabControl|OpenFileDialog|SaveFileDialog|PictureBox|MessageBox|DialogResult|Color|SystemColors|Font|FontStyle|DockStyle|BorderStyle|Convert|File|FileStream|StreamReader|StreamWriter|FileMode|FileAccess|Object|EventArgs|Image|PictureBoxSizeMode|Application)\b|\b(\d+(?:\.\d+)?)\b|(\.[A-Z][A-Za-z0-9_]*)(?=\s*\()/g;
+  const re = /(\/\/.*$)|("(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*')|\b(private|public|protected|void|int|double|float|decimal|string|bool|var|new|if|else|return|true|false|using|namespace|class|null|this|try|catch)\b|\b(Form|Form1|Form2|Button|Label|TextBox|Timer|CheckBox|RadioButton|MenuStrip|ContextMenuStrip|ComboBox|ListBox|ProgressBar|ToolTip|Panel|GroupBox|TabControl|OpenFileDialog|SaveFileDialog|PictureBox|NumericUpDown|DateTimePicker|DateTimePickerFormat|DataGridView|DataGridViewCellEventArgs|DbContext|DbSet|StudentDBEntities|tblStudent|Nullable|DateTime|MessageBox|MessageBoxButtons|MessageBoxIcon|DialogResult|Color|SystemColors|Font|FontStyle|DockStyle|BorderStyle|Convert|File|FileStream|StreamReader|StreamWriter|FileMode|FileAccess|Object|EventArgs|Image|PictureBoxSizeMode|Application)\b|\b(\d+(?:\.\d+)?[mMfFdD]?)\b|(\.[A-Z][A-Za-z0-9_]*)(?=\s*\()/g;
   let out = "";
   let last = 0;
   let m;
@@ -1109,7 +1386,8 @@ const CHAPTER_DESCRIPTIONS = {
   5: "الأساسيات الأولى في WinForms: التعامل مع Form، الأزرار، النصوص، ومربعات الإدخال TextBox.",
   6: "التنقل بين النوافذ، المؤقت الزمني Timer، مربعات الاختيار CheckBox / RadioButton، والقوائم.",
   7: "إدارة عناصر ComboBox برمجياً، شريط التقدم ProgressBar، التلميحات ToolTip، والحاويات Panel وGroupBox وTabControl.",
-  8: "مربعات حوار الملفات Open/SaveFileDialog، عرض الصور PictureBox، والقراءة والكتابة في الملفات عبر System.IO."
+  8: "مربعات حوار الملفات Open/SaveFileDialog، عرض الصور PictureBox، والقراءة والكتابة في الملفات عبر System.IO.",
+  9: "بناء نظام إدارة الطلاب مع SQL Server و Entity Framework: أدوات NumericUpDown و DateTimePicker و DataGridView وعمليات CRUD كاملة."
 };
 
 function renderTools() {
@@ -1117,7 +1395,7 @@ function renderTools() {
   const q = state.search.trim().toLowerCase();
 
   if (state.chFilter === "all" && !q) {
-    const chapters = [5, 6, 7, 8];
+    const chapters = [5, 6, 7, 8, 9];
     container.innerHTML = `
       <div class="chapter-cards-grid">
         ${chapters.map(ch => {
@@ -1614,6 +1892,178 @@ function attachToolInteractions() {
       document.getElementById("wf21-status").textContent = "StreamReader.ReadToEnd() & Close() ✓";
     });
   }
+
+  // Chapter 9 — Tool 22: NumericUpDown
+  const nudRead = document.querySelector('[data-demo="nud-read"]');
+  const nudReset = document.querySelector('[data-demo="nud-reset"]');
+  if (nudRead && nudReset) {
+    nudRead.addEventListener("click", () => {
+      const val = parseFloat(document.getElementById("wf22-num").value) || 0;
+      document.getElementById("wf22-out").textContent = `GPA = ${val.toFixed(2)} (cast to double)`;
+    });
+    nudReset.addEventListener("click", () => {
+      document.getElementById("wf22-num").value = "3.50";
+      document.getElementById("wf22-out").textContent = "GPA = 3.50";
+    });
+  }
+
+  // Chapter 9 — Tool 23: DateTimePicker
+  const dtpRead = document.querySelector('[data-demo="dtp-read"]');
+  const dtpFmt = document.querySelector('[data-demo="dtp-fmt"]');
+  if (dtpRead && dtpFmt) {
+    const fmtDate = (iso) => {
+      const parts = (iso || "2026-05-20").split("-");
+      return parts.length === 3 ? `${parts[2]}/${parts[1]}/${parts[0]}` : iso;
+    };
+    dtpRead.addEventListener("click", () => {
+      const val = document.getElementById("wf23-dt").value;
+      document.getElementById("wf23-out").textContent = `DateTime.Value → ${fmtDate(val)}`;
+    });
+    dtpFmt.addEventListener("click", () => {
+      const val = document.getElementById("wf23-dt").value;
+      document.getElementById("wf23-out").textContent = `Format = Custom ("dd/MM/yyyy") → ${fmtDate(val)}`;
+    });
+  }
+
+  // Chapter 9 — Tool 24: DataGridView
+  const dgv24Show = document.querySelector('[data-demo="dgv24-show"]');
+  const dgv24Tbody = document.getElementById("wf24-tbody");
+  const dgv24Hdr = document.querySelector('[data-demo="dgv24-hdr"]');
+  if (dgv24Hdr) {
+    dgv24Hdr.addEventListener("click", () => {
+      const note = document.getElementById("wf24-note");
+      if (note) note.textContent = "Header clicked: e.RowIndex == -1 (safely ignored!)";
+    });
+  }
+  if (dgv24Tbody) {
+    const bindDgv24Rows = () => {
+      dgv24Tbody.querySelectorAll('[data-demo="dgv24-row"]').forEach(tr => {
+        tr.addEventListener("click", () => {
+          dgv24Tbody.querySelectorAll("tr").forEach(r => r.classList.remove("selected"));
+          tr.classList.add("selected");
+          const st = state.demo.students[Number(tr.dataset.idx)];
+          if (!st) return;
+          document.getElementById("wf24-id").value = String(st.id);
+          document.getElementById("wf24-name").value = st.name;
+          document.getElementById("wf24-gpa").value = st.gpa.toFixed(2);
+          document.getElementById("wf24-note").textContent = `RowIndex = ${tr.dataset.idx} loaded into inputs ✓`;
+        });
+      });
+    };
+    bindDgv24Rows();
+    if (dgv24Show) {
+      dgv24Show.addEventListener("click", () => {
+        dgv24Tbody.innerHTML = state.demo.students.map((st, idx) => `
+          <tr data-demo="dgv24-row" data-idx="${idx}">
+            <td class="wf-dgv-selector">▸</td>
+            <td>${st.id}</td><td>${escapeHtml(st.name)}</td><td>${escapeHtml(st.phone)}</td><td>${st.gpa.toFixed(2)}</td><td>${st.date}</td>
+          </tr>
+        `).join("");
+        bindDgv24Rows();
+        document.getElementById("wf24-note").textContent = `DataSource loaded (${state.demo.students.length} rows) ✓`;
+      });
+    }
+  }
+
+  // Chapter 9 — Tool 25: Entity Framework CRUD (Student Manager)
+  const efTbody = document.getElementById("wf25-tbody");
+  if (efTbody) {
+    const renderEfGrid = (list) => {
+      efTbody.innerHTML = list.length
+        ? list.map(st => `
+          <tr data-demo="ef25-row" data-id="${st.id}">
+            <td class="wf-dgv-selector">▸</td>
+            <td>${st.id}</td><td>${escapeHtml(st.name)}</td><td>${escapeHtml(st.phone)}</td><td>${st.gpa.toFixed(2)}</td><td>${st.date}</td>
+          </tr>
+        `).join("")
+        : `<tr><td colspan="6" style="text-align:center;color:#64748B;">No matching students</td></tr>`;
+
+      efTbody.querySelectorAll('[data-demo="ef25-row"]').forEach(tr => {
+        tr.addEventListener("click", () => {
+          efTbody.querySelectorAll("tr").forEach(r => r.classList.remove("selected"));
+          tr.classList.add("selected");
+          const st = state.demo.students.find(x => x.id === Number(tr.dataset.id));
+          if (!st) return;
+          document.getElementById("wf25-id").value = String(st.id);
+          document.getElementById("wf25-name").value = st.name;
+          document.getElementById("wf25-phone").value = st.phone;
+          document.getElementById("wf25-gpa").value = st.gpa.toFixed(2);
+          document.getElementById("wf25-date").value = st.date;
+          document.getElementById("wf25-status").textContent = `Selected id=${st.id} via CellClick ✓`;
+        });
+      });
+    };
+    renderEfGrid(state.demo.students);
+
+    const efSave = document.querySelector('[data-demo="ef-save"]');
+    const efUpdate = document.querySelector('[data-demo="ef-update"]');
+    const efDel = document.querySelector('[data-demo="ef-del"]');
+    const efShow = document.querySelector('[data-demo="ef-show"]');
+    const efSearch = document.querySelector('[data-demo="ef-search"]');
+
+    if (efSave) {
+      efSave.addEventListener("click", () => {
+        const name = document.getElementById("wf25-name").value.trim();
+        if (!name) {
+          document.getElementById("wf25-status").textContent = "Name is required!";
+          return;
+        }
+        const phone = document.getElementById("wf25-phone").value.trim() || "01000000000";
+        const gpa = parseFloat(document.getElementById("wf25-gpa").value) || 3.0;
+        const date = document.getElementById("wf25-date").value || "2026-05-20";
+        state.demo.students.push({ id: state.demo.nextStudentId++, name, phone, gpa, date });
+        renderEfGrid(state.demo.students);
+        document.getElementById("wf25-status").textContent = "Saved Successfully (Add + SaveChanges → 1 row) ✓";
+      });
+    }
+    if (efUpdate) {
+      efUpdate.addEventListener("click", () => {
+        const id = parseInt(document.getElementById("wf25-id").value, 10);
+        const st = state.demo.students.find(x => x.id === id);
+        if (!st) {
+          document.getElementById("wf25-status").textContent = "Click a row first to select id for Find(id)!";
+          return;
+        }
+        st.name = document.getElementById("wf25-name").value.trim() || st.name;
+        st.phone = document.getElementById("wf25-phone").value.trim() || st.phone;
+        st.gpa = parseFloat(document.getElementById("wf25-gpa").value) || st.gpa;
+        st.date = document.getElementById("wf25-date").value || st.date;
+        renderEfGrid(state.demo.students);
+        document.getElementById("wf25-status").textContent = `Updated Successfully (Find(${id}) + SaveChanges) ✓`;
+      });
+    }
+    if (efDel) {
+      efDel.addEventListener("click", () => {
+        const id = parseInt(document.getElementById("wf25-id").value, 10);
+        const idx = state.demo.students.findIndex(x => x.id === id);
+        if (idx === -1) {
+          document.getElementById("wf25-status").textContent = "Click a row first to select id for Remove(obj)!";
+          return;
+        }
+        state.demo.students.splice(idx, 1);
+        document.getElementById("wf25-id").value = "";
+        renderEfGrid(state.demo.students);
+        document.getElementById("wf25-status").textContent = `Deleted Successfully (Find(${id}) + Remove + SaveChanges) ✓`;
+      });
+    }
+    if (efShow) {
+      efShow.addEventListener("click", () => {
+        document.getElementById("wf25-q").value = "";
+        renderEfGrid(state.demo.students);
+        document.getElementById("wf25-status").textContent = `Show(): ToList() returned ${state.demo.students.length} students ✓`;
+      });
+    }
+    if (efSearch) {
+      efSearch.addEventListener("click", () => {
+        const q = document.getElementById("wf25-q").value.trim().toLowerCase();
+        const filtered = state.demo.students.filter(s => s.name.toLowerCase().includes(q));
+        renderEfGrid(filtered);
+        document.getElementById("wf25-status").textContent = filtered.length
+          ? `Where(Contains): found ${filtered.length} student(s) ✓`
+          : "No student found matching search!";
+      });
+    }
+  }
 }
 
 function kindLabel(kind) {
@@ -1904,7 +2354,11 @@ const SUMMARY_SPECS = {
   18: ["Filter", "FileName", "Title", "InitialDirectory", "ShowDialog()"],
   19: ["Filter", "FileName", "DefaultExt", "FileOk", "ShowDialog()"],
   20: ["Image", "SizeMode", "BorderStyle", "Image.FromFile"],
-  21: ["FileMode", "FileAccess", "ReadToEnd()", "Write", "Close()"]
+  21: ["FileMode", "FileAccess", "ReadToEnd()", "Write", "Close()"],
+  22: ["Value", "DecimalPlaces", "Minimum", "Maximum", "(double)numericUpDown1.Value"],
+  23: ["Value", "Format", "CustomFormat", "ValueChanged", "Convert.ToDateTime"],
+  24: ["DataSource", "Rows", "Cells", "CellClick", "ToList()"],
+  25: ["DbContext", "DbSet", "Add()", "SaveChanges()", "Find()", "Remove()", "Where()"]
 };
 
 function renderSummaryTable() {
@@ -1912,7 +2366,7 @@ function renderSummaryTable() {
   if (!container) return;
 
   let html = "";
-  [5, 6, 7, 8].forEach(ch => {
+  [5, 6, 7, 8, 9].forEach(ch => {
     const chTools = TOOLS.filter(t => t.ch === ch);
     html += `
       <div class="chapter-banner ch-${ch}">

@@ -17,7 +17,7 @@
         <span class="en-title">Windows Forms</span>
       </a>
       <nav class="nav-tabs" aria-label="أقسام الموقع">
-        <button type="button" class="nav-btn active" data-view="toolsView">الأدوات (21)</button>
+        <button type="button" class="nav-btn active" data-view="toolsView">الأدوات (25)</button>
         <button type="button" class="nav-btn" data-view="flashcardsView">بطاقات المراجعة</button>
         <button type="button" class="nav-btn" data-view="codingView">تطبيق عملي (C#)</button>
         <button type="button" class="nav-btn" data-view="quizView">الاختبارات</button>
@@ -45,16 +45,16 @@
           <span class="hero-kicker" dir="ltr">IT202 · VISUAL PROGRAMMING (C#)</span>
           <h1>شرح أدوات <bdi dir="ltr" class="en-title">Windows Forms</bdi> بالتطبيق العملي والمعاينة الحية</h1>
           <p>
-            مرجع عملي مرتب من <bdi dir="ltr" class="ltr">Chapter 5</bdi> إلى <bdi dir="ltr" class="ltr">Chapter 8</bdi>: شرح كل أداة وخصائصها (<bdi dir="ltr" class="ltr">Properties</bdi>) وأحداثها (<bdi dir="ltr" class="ltr">Events</bdi>)، معاينة <bdi dir="ltr" class="ltr">WinForms</bdi> حية، بطاقات مراجعة، تحديات كتابة كود <bdi dir="ltr" class="ltr">C#</bdi>، واختبارات بتصحيح تلقائي.
+            مرجع عملي مرتب من <bdi dir="ltr" class="ltr">Chapter 5</bdi> إلى <bdi dir="ltr" class="ltr">Chapter 9</bdi>: شرح كل أداة وخصائصها (<bdi dir="ltr" class="ltr">Properties</bdi>) وأحداثها (<bdi dir="ltr" class="ltr">Events</bdi>)، الربط مع <bdi dir="ltr" class="ltr">SQL Server</bdi> عبر <bdi dir="ltr" class="ltr">Entity Framework</bdi>، معاينة <bdi dir="ltr" class="ltr">WinForms</bdi> حية، بطاقات مراجعة، تحديات كتابة كود <bdi dir="ltr" class="ltr">C#</bdi>، واختبارات بتصحيح تلقائي.
           </p>
         </div>
         <div class="hero-stats">
           <div class="stat-box s1">
-            <div class="stat-num">21</div>
-            <div class="stat-label">أداة <bdi dir="ltr" class="ltr">WinForms</bdi></div>
+            <div class="stat-num">25</div>
+            <div class="stat-label">أداة ومفهوم <bdi dir="ltr" class="ltr">WinForms</bdi></div>
           </div>
           <div class="stat-box s2">
-            <div class="stat-num">4</div>
+            <div class="stat-num">5</div>
             <div class="stat-label">فصول دراسية</div>
           </div>
         </div>
@@ -70,8 +70,9 @@
           <button type="button" class="filter-chip" data-ch="6"><bdi dir="ltr">Chapter 6</bdi> · التنقل والقوائم</button>
           <button type="button" class="filter-chip" data-ch="7"><bdi dir="ltr">Chapter 7</bdi> · الحاويات والتقدم</button>
           <button type="button" class="filter-chip" data-ch="8"><bdi dir="ltr">Chapter 8</bdi> · الملفات والصور</button>
+          <button type="button" class="filter-chip" data-ch="9"><bdi dir="ltr">Chapter 9</bdi> · قواعد البيانات (<bdi dir="ltr">EF</bdi>)</button>
         </div>
-        <input type="search" id="toolSearch" class="search-input" placeholder="ابحث باسم الأداة أو الخاصية أو الحدث (CheckBox, Timer, Filter)..." />
+        <input type="search" id="toolSearch" class="search-input" placeholder="ابحث باسم الأداة أو الخاصية أو الحدث (CheckBox, DataGridView, SaveChanges)..." />
       </div>
 
       <div id="toolsContainer"></div>
@@ -98,6 +99,7 @@
           <button type="button" class="filter-chip" data-fc-ch="6"><bdi dir="ltr">Ch 6</bdi></button>
           <button type="button" class="filter-chip" data-fc-ch="7"><bdi dir="ltr">Ch 7</bdi></button>
           <button type="button" class="filter-chip" data-fc-ch="8"><bdi dir="ltr">Ch 8</bdi></button>
+          <button type="button" class="filter-chip" data-fc-ch="9"><bdi dir="ltr">Ch 9</bdi></button>
           <button type="button" class="filter-chip" data-fc-ch="saved">⭐ المحفوظة فقط</button>
         </div>
       </div>
@@ -126,6 +128,7 @@
           <button type="button" class="filter-chip" data-code-ch="6"><bdi dir="ltr">Ch 6</bdi></button>
           <button type="button" class="filter-chip" data-code-ch="7"><bdi dir="ltr">Ch 7</bdi></button>
           <button type="button" class="filter-chip" data-code-ch="8"><bdi dir="ltr">Ch 8</bdi></button>
+          <button type="button" class="filter-chip" data-code-ch="9"><bdi dir="ltr">Ch 9</bdi></button>
         </div>
       </div>
 
@@ -151,7 +154,8 @@
         <div class="chip-group" id="quizSetTabs">
           <button type="button" class="filter-chip active" data-qset="1">الاختبار الأول (15 سؤال · <bdi dir="ltr">Ch 5–6</bdi>)</button>
           <button type="button" class="filter-chip" data-qset="2">الاختبار الثاني (15 سؤال · <bdi dir="ltr">Ch 7–8</bdi>)</button>
-          <button type="button" class="filter-chip" data-qset="all">كل الأسئلة معاً (30 سؤال)</button>
+          <button type="button" class="filter-chip" data-qset="3">الاختبار الثالث (10 أسئلة · <bdi dir="ltr">Ch 9</bdi>)</button>
+          <button type="button" class="filter-chip" data-qset="all">كل الأسئلة معاً (40 سؤال)</button>
         </div>
         <div class="chip-group" id="quizKindFilters">
           <button type="button" class="filter-chip active" data-qkind="all">كل الأنواع</button>
@@ -185,19 +189,19 @@
           <div class="exam-select-card selected" data-exam-id="1">
             <div class="exam-card-head">
               <span class="chapter-tag">EXAM 01</span>
-              <span class="exam-badge-count">30 سؤال متنوع</span>
+              <span class="exam-badge-count">35 سؤال متنوع</span>
             </div>
             <h3>الامتحان الشامل الأول</h3>
-            <p>30 سؤالاً متنوعاً على الفصول من 5 إلى 8 (اختياري، صح أم خطأ، أكمل الكود، وأسئلة ديزاين) بأفكار مستقلة عن الاختبارات التدريبية.</p>
+            <p>35 سؤالاً متنوعاً على الفصول من 5 إلى 9 (اختياري، صح أم خطأ، أكمل الكود، وأسئلة ديزاين و <bdi dir="ltr">Entity Framework</bdi>) بأفكار مستقلة عن الاختبارات التدريبية.</p>
           </div>
 
           <div class="exam-select-card" data-exam-id="2">
             <div class="exam-card-head">
               <span class="chapter-tag">EXAM 02</span>
-              <span class="exam-badge-count">30 سؤال متنوع</span>
+              <span class="exam-badge-count">35 سؤال متنوع</span>
             </div>
             <h3>الامتحان الشامل الثاني</h3>
-            <p>30 سؤالاً بأفكار وتطبيقات مختلفة على جميع أدوات المنهج مع تصحيح تلقائي وشرح كامل لكل إجابة.</p>
+            <p>35 سؤالاً بأفكار وتطبيقات مختلفة على جميع أدوات الفصول من 5 إلى 9 مع تصحيح تلقائي وشرح كامل لكل إجابة.</p>
           </div>
         </div>
 
@@ -237,7 +241,7 @@
     <section id="summaryView" class="view-panel">
       <div class="quiz-header-card" style="margin-bottom:20px;">
         <div>
-          <h2 style="margin:0 0 6px;">الملخص السريع لجميع الأدوات (21 أداة)</h2>
+          <h2 style="margin:0 0 6px;">الملخص السريع لجميع الأدوات (25 أداة ومفهوم)</h2>
           <p style="margin:0;color:var(--ink2);font-size:0.94rem;">
             مراجعة مركّزة لكل أداة: وظيفتها باختصار وأهم خصائصها وأحداثها ودوالها في عجالة، مرتبة حسب الفصول.
           </p>

@@ -36,7 +36,7 @@
     });
   }
 
-  /* ---------- 2. FLASHCARDS DATA (20 Strict Course Cards, Ch 5–8) ---------- */
+  /* ---------- 2. FLASHCARDS DATA (27 Strict Course Cards, Ch 5–9) ---------- */
   const FLASHCARDS = [
     { id: "fc-1", ch: 5, front: "ما الفرق بين خاصية Name وخاصية Text في أي أداة WinForms؟", back: "Name هو الاسم البرمجي للأداة المستخدم داخل كود C# (مثل btnSave)، بينما Text هو النص الظاهر للمستخدم على الشاشة." },
     { id: "fc-2", ch: 5, front: "ما الخاصية المسؤولة عن إخفاء أزرار التصغير والتكبير والإغلاق في Form؟", back: "ControlBox = false; تخفي أزرار شريط العنوان بالكامل (Minimize, Maximize, Close)." },
@@ -57,7 +57,14 @@
     { id: "fc-17", ch: 7, front: "كيف نعرف التبويب النشط حالياً داخل TabControl؟", back: "عبر خاصية SelectedIndex (رقم التبويب يبدأ من 0) أو SelectedTab." },
     { id: "fc-18", ch: 8, front: "ما الصيغة الصحيحة لخاصية Filter في OpenFileDialog؟", back: "تكتب كأزواج مفصولة بعلامة | مثل: \"Text Files (*.txt)|*.txt|All Files (*.*)|*.*\"" },
     { id: "fc-19", ch: 8, front: "ما الخاصية التي تتحكم في طريقة عرض الصورة داخل PictureBox؟", back: "SizeMode ومن أشهر قيمها: StretchImage (تمدد لملء الإطار) و Zoom (تحافظ على أبعاد الصورة دون تشويه)." },
-    { id: "fc-20", ch: 8, front: "ما الـ Namespace اللازم لاستخدام StreamReader و StreamWriter؟", back: "using System.IO; — وتُستخدم StreamWriter للكتابة في ملف و StreamReader لقراءة محتواه مع إغلاقها بـ Close()." }
+    { id: "fc-20", ch: 8, front: "ما الـ Namespace اللازم لاستخدام StreamReader و StreamWriter؟", back: "using System.IO; — وتُستخدم StreamWriter للكتابة في ملف و StreamReader لقراءة محتواه مع إغلاقها بـ Close()." },
+    { id: "fc-21", ch: 9, front: "ما نوع خاصية Value في NumericUpDown وكيف نحفظها في عمود gpa من نوع float؟", back: "خاصية Value نوعها decimal، لذا نعمل لها Cast بـ (double)numericUpDown1.Value، ونضبط DecimalPlaces = 2 لعرض رقمين عشريين." },
+    { id: "fc-22", ch: 9, front: "كيف نعرض التاريخ في DateTimePicker بصيغة dd/MM/yyyy؟", back: "نضبط خاصيتين معاً: Format = DateTimePickerFormat.Custom ثم CustomFormat = \"dd/MM/yyyy\" (حرف MM كابيتال للشهور)." },
+    { id: "fc-23", ch: 9, front: "لماذا نكتب if (e.RowIndex != -1) داخل حدث dataGridView1_CellClick؟", back: "لأن الضغط على رأس العمود (Column Header) يعطي e.RowIndex = -1، والشرط يمنع حدوث Crash عند الوصول لـ Rows[e.RowIndex]." },
+    { id: "fc-24", ch: 9, front: "ما الفرق بين mainen.tblStudents.Add(obj) و mainen.SaveChanges()؟", back: "Add(obj) يضيف الكائن في الذاكرة فقط بحالة Added، بينما SaveChanges() هي التي ترسل أمر SQL INSERT الفعلي لـ SQL Server وترجع عدد الصفوف المتأثرة." },
+    { id: "fc-25", ch: 9, front: "لماذا لا نستدعي Add() عند تعديل طالب (Update) في Entity Framework؟", back: "لأن الكائن الذي نجلبه بـ mainen.tblStudents.Find(id) يكون متتبَّعاً (Tracked) تلقائياً من DbContext، فبمجرد تعديل خصائصه واستدعاء SaveChanges() يُرسل SQL UPDATE." },
+    { id: "fc-26", ch: 9, front: "ماذا تعني علامة الاستفهام (?) في double? gpa و DateTime? date داخل كلاس tblStudent؟", back: "تعني Nullable<T> أي أن الخاصية تقبل قيمة null لتتوافق مع الأعمدة التي تسمح بـ NULL في SQL Server." },
+    { id: "fc-27", ch: 9, front: "كيف نبحث عن طالب بالاسم (SQL LIKE '%...%') باستخدام Entity Framework؟", back: "عبر LINQ: mainen.tblStudents.Where(s => s.name.Contains(txtSearch.Text)).ToList() ثم نربط الناتج بـ dataGridView1.DataSource." }
   ];
 
   /* ---------- 3. BOOKMARKS SYSTEM (localStorage) ---------- */
@@ -599,6 +606,107 @@
         }
         return { ok: true, msg: "إجابة نموذجية! تم فتح مربع الحوار والتحقق من OK وعرض FileName." };
       }
+    },
+    {
+      id: "cs-11",
+      ch: 9,
+      title: "عرض جميع الطلاب في DataGridView (Read)",
+      prompt: "باستخدام كائن DbContext المسمى mainen وجدول tblStudents، اكتب كود C# لجلب كل الطلاب عبر ToList() وعرضهم داخل dataGridView1.DataSource.",
+      starter: "",
+      hint: "يمكنك كتابتها في سطرين (var list = mainen.tblStudents.ToList(); dataGridView1.DataSource = list;) أو في سطر واحد مباشرة.",
+      solution: "var list = mainen.tblStudents.ToList();\ndataGridView1.DataSource = list;",
+      validate(raw) {
+        const s = normCSharp(raw);
+        if (!s) return { ok: false, msg: "اكتب الكود أولاً." };
+        if (!/;\s*$/.test(s)) return { ok: false, msg: "لا تنسَ الفاصلة المنقوطة (;) في نهاية كل سطر." };
+        if (!/mainen\s*\.\s*tblStudents\s*\.\s*ToList\s*\(\s*\)/i.test(s)) {
+          return { ok: false, msg: "تأكد من استخدام mainen.tblStudents.ToList() لجلب الصفوف من الجدول." };
+        }
+        if (!/dataGridView1\s*\.\s*DataSource\s*=/i.test(s)) {
+          return { ok: false, msg: "تأكد من ربط القائمة بخاصية dataGridView1.DataSource = ..." };
+        }
+        return { ok: true, msg: "ممتاز! تم تنفيذ SELECT * عبر ToList() وعرض الطلاب في DataGridView." };
+      }
+    },
+    {
+      id: "cs-12",
+      ch: 9,
+      title: "إضافة طالب جديد وحفظه في قاعدة البيانات (Create)",
+      prompt: "أنشئ كائناً جديداً من tblStudent، اضبط خاصية name بقيمة textBox1.Text، أضفه إلى mainen.tblStudents باستخدام Add(...)، ثم احفظ التغييرات باستدعاء mainen.SaveChanges().",
+      starter: "",
+      hint: "أنشئ كائناً (tblStudent obj = new tblStudent();)، ثم obj.name = textBox1.Text; ثم mainen.tblStudents.Add(obj); ثم mainen.SaveChanges();",
+      solution: "tblStudent obj = new tblStudent();\nobj.name = textBox1.Text;\nmainen.tblStudents.Add(obj);\nmainen.SaveChanges();",
+      validate(raw) {
+        const s = normCSharp(raw);
+        if (!s) return { ok: false, msg: "اكتب الكود أولاً." };
+        if (!/;\s*$/.test(s)) return { ok: false, msg: "تأكد من إنهاء جمل C# بفاصلة منقوطة (;)." };
+        const m = s.match(/(?:tblStudent|var)\s+([A-Za-z_]\w*)\s*=\s*new\s+tblStudent\s*\(\s*\)/i);
+        if (!m) return { ok: false, msg: "تأكد من إنشاء كائن جديد من tblStudent مثل: tblStudent obj = new tblStudent();" };
+        const v = m[1];
+        const nameRe = new RegExp(`\\b${v}\\s*\\.\\s*name\\s*=\\s*textBox1\\s*\\.\\s*Text`, "i");
+        if (!nameRe.test(s)) return { ok: false, msg: `تأكد من تعيين ${v}.name = textBox1.Text;` };
+        const addRe = new RegExp(`mainen\\s*\\.\\s*tblStudents\\s*\\.\\s*Add\\s*\\(\\s*${v}\\s*\\)`, "i");
+        if (!addRe.test(s)) return { ok: false, msg: `تأكد من استدعاء mainen.tblStudents.Add(${v});` };
+        if (!/mainen\s*\.\s*SaveChanges\s*\(\s*\)/i.test(s)) {
+          return { ok: false, msg: "لا تنسَ mainen.SaveChanges(); لإرسال أمر INSERT فعلياً إلى SQL Server!" };
+        }
+        return { ok: true, msg: "رائع! تم إنشاء الكائن وإضافته وحفظه بنجاح عبر SaveChanges()." };
+      }
+    },
+    {
+      id: "cs-13",
+      ch: 9,
+      title: "تعديل اسم طالب موجود عبر Find و SaveChanges (Update)",
+      prompt: "اقرأ رقم الطالب من txtId.Text وحوّله إلى int (باستخدام int.Parse)، ابحث عنه بـ mainen.tblStudents.Find(id)، عدّل خاصية name بقيمة textBox1.Text، ثم استدعِ mainen.SaveChanges().",
+      starter: "",
+      hint: "int id = int.Parse(txtId.Text); ثم var obj = mainen.tblStudents.Find(id); ثم obj.name = textBox1.Text; ثم mainen.SaveChanges(); (بدون Add!).",
+      solution: "int id = int.Parse(txtId.Text);\nvar obj = mainen.tblStudents.Find(id);\nobj.name = textBox1.Text;\nmainen.SaveChanges();",
+      validate(raw) {
+        const s = normCSharp(raw);
+        if (!s) return { ok: false, msg: "اكتب الكود أولاً." };
+        if (!/;\s*$/.test(s)) return { ok: false, msg: "تأكد من إنهاء كل جملة بفاصلة منقوطة (;)." };
+        if (/mainen\s*\.\s*tblStudents\s*\.\s*Add\s*\(/i.test(s)) {
+          return { ok: false, msg: "تنبيه! في عملية Update لا نستدعي Add() لأن الكائن موجود ومتتبّع تلقائياً بعد Find(id)." };
+        }
+        const hasParse = /(int|Int32)\s*\.\s*Parse\s*\(\s*txtId\s*\.\s*Text\s*\)|Convert\s*\.\s*ToInt32\s*\(\s*txtId\s*\.\s*Text\s*\)/i.test(s);
+        if (!hasParse) return { ok: false, msg: "تأكد من تحويل txtId.Text إلى رقم صحيح باستخدام int.Parse(txtId.Text) (أو Convert.ToInt32)." };
+        if (!/mainen\s*\.\s*tblStudents\s*\.\s*Find\s*\(/i.test(s)) {
+          return { ok: false, msg: "تأكد من البحث عن الطالب باستخدام mainen.tblStudents.Find(id)." };
+        }
+        if (!/\.\s*name\s*=\s*textBox1\s*\.\s*Text/i.test(s)) {
+          return { ok: false, msg: "تأكد من تعديل خاصية الاسم مثل: obj.name = textBox1.Text;" };
+        }
+        if (!/mainen\s*\.\s*SaveChanges\s*\(\s*\)/i.test(s)) {
+          return { ok: false, msg: "لا تنسَ mainen.SaveChanges(); لتنفيذ أمر SQL UPDATE." };
+        }
+        return { ok: true, msg: "إجابة نموذجية! Find + تعديل الخاصية + SaveChanges بدون Add()." };
+      }
+    },
+    {
+      id: "cs-14",
+      ch: 9,
+      title: "حذف طالب من قاعدة البيانات عبر Find و Remove (Delete)",
+      prompt: "اقرأ رقم الطالب من txtId.Text باستخدام int.Parse، ابحث عنه عبر mainen.tblStudents.Find(id)، احذفه باستخدام mainen.tblStudents.Remove(...)، ثم استدعِ mainen.SaveChanges().",
+      starter: "",
+      hint: "int id = int.Parse(txtId.Text); ثم var obj = mainen.tblStudents.Find(id); ثم mainen.tblStudents.Remove(obj); ثم mainen.SaveChanges();",
+      solution: "int id = int.Parse(txtId.Text);\nvar obj = mainen.tblStudents.Find(id);\nmainen.tblStudents.Remove(obj);\nmainen.SaveChanges();",
+      validate(raw) {
+        const s = normCSharp(raw);
+        if (!s) return { ok: false, msg: "اكتب الكود أولاً." };
+        if (!/;\s*$/.test(s)) return { ok: false, msg: "تأكد من إنهاء كل جملة بفاصلة منقوطة (;)." };
+        const hasParse = /(int|Int32)\s*\.\s*Parse\s*\(\s*txtId\s*\.\s*Text\s*\)|Convert\s*\.\s*ToInt32\s*\(\s*txtId\s*\.\s*Text\s*\)/i.test(s);
+        if (!hasParse) return { ok: false, msg: "تأكد من تحويل txtId.Text إلى int باستخدام int.Parse(txtId.Text) (أو Convert.ToInt32)." };
+        if (!/mainen\s*\.\s*tblStudents\s*\.\s*Find\s*\(/i.test(s)) {
+          return { ok: false, msg: "تأكد من جلب الطالب أولاً عبر mainen.tblStudents.Find(id)." };
+        }
+        if (!/mainen\s*\.\s*tblStudents\s*\.\s*Remove\s*\(/i.test(s)) {
+          return { ok: false, msg: "تأكد من استدعاء mainen.tblStudents.Remove(obj);" };
+        }
+        if (!/mainen\s*\.\s*SaveChanges\s*\(\s*\)/i.test(s)) {
+          return { ok: false, msg: "لا تنسَ mainen.SaveChanges(); لتنفيذ أمر SQL DELETE." };
+        }
+        return { ok: true, msg: "ممتاز! تم إيجاد الطالب وحذفه بـ Remove و SaveChanges بنجاح." };
+      }
     }
   ];
 
@@ -622,6 +730,31 @@
       case "cs-8": return { items: ["Red", "Green", "Blue"], selectedIdx: 1 };
       case "cs-9": return { value: 20, max: 100, step: 20 };
       case "cs-10": return { path: "(No file selected)" };
+      case "cs-11": return { loaded: false, rows: [] };
+      case "cs-12": return {
+        newName: "Youssef Tarek",
+        rows: [
+          { id: 1, name: "Ahmed Ali", gpa: "3.65" },
+          { id: 2, name: "Sara Hassan", gpa: "3.88" }
+        ]
+      };
+      case "cs-13": return {
+        targetId: "2",
+        newName: "Sara Mahmoud",
+        rows: [
+          { id: 1, name: "Ahmed Ali", gpa: "3.65" },
+          { id: 2, name: "Sara Hassan", gpa: "3.88" }
+        ],
+        status: "Ready to Update id = 2"
+      };
+      case "cs-14": return {
+        targetId: "1",
+        rows: [
+          { id: 1, name: "Ahmed Ali", gpa: "3.65" },
+          { id: 2, name: "Sara Hassan", gpa: "3.88" }
+        ],
+        status: "Ready to Delete id = 1"
+      };
       default: return {};
     }
   }
@@ -730,6 +863,45 @@
 
     if (id === "cs-10" && validOk) {
       st.path = "C:\\Users\\Student\\Documents\\report.pdf";
+      return;
+    }
+
+    if (id === "cs-11" && validOk) {
+      st.loaded = true;
+      st.rows = [
+        { id: 1, name: "Ahmed Ali", gpa: "3.65" },
+        { id: 2, name: "Sara Hassan", gpa: "3.88" },
+        { id: 3, name: "Omar Adel", gpa: "3.25" }
+      ];
+      return;
+    }
+
+    if (id === "cs-12" && validOk) {
+      const nextId = st.rows.length ? Math.max(...st.rows.map(r => r.id)) + 1 : 1;
+      const nm = (st.newName || "").trim() || "New Student";
+      st.rows.push({ id: nextId, name: nm, gpa: "3.50" });
+      return;
+    }
+
+    if (id === "cs-13" && validOk) {
+      const target = parseInt(st.targetId, 10);
+      const row = st.rows.find(r => r.id === target);
+      if (row) {
+        row.name = (st.newName || "").trim() || row.name;
+        st.status = `Updated id=${target} via SaveChanges() ✓`;
+      } else {
+        st.status = `Find(${target}) returned null`;
+      }
+      return;
+    }
+
+    if (id === "cs-14" && validOk) {
+      const target = parseInt(st.targetId, 10);
+      const before = st.rows.length;
+      st.rows = st.rows.filter(r => r.id !== target);
+      st.status = st.rows.length < before
+        ? `Deleted id=${target} via Remove + SaveChanges ✓`
+        : `Find(${target}) returned null`;
     }
   }
 
@@ -843,6 +1015,74 @@
         <div style="padding:5px 8px;width:92%;background:#FFF;border:1px solid #7A7A7A;font-size:0.75rem;word-break:break-all;text-align:left;" dir="ltr">${escapeHtml(st.path)}</div>
       `;
       trayHtml = `<div style="background:#E6E7EA;border-top:1px solid #C5C8CE;padding:4px 8px;font-size:0.72rem;color:#1F2937;direction:ltr;">📂 openFileDialog1</div>`;
+    } else if (id === "cs-11") {
+      formTitle = "Student Manager (Show)";
+      bodyHtml = `
+        <span class="wf-ctrl-tag" style="align-self:flex-start;">dataGridView1</span>
+        <div class="wf-dgv-wrap" style="max-height:110px;">
+          <table class="wf-dgv">
+            <thead><tr><th>id</th><th>name</th><th>gpa</th></tr></thead>
+            <tbody>
+              ${st.rows.length
+                ? st.rows.map(r => `<tr><td>${r.id}</td><td>${escapeHtml(r.name)}</td><td>${r.gpa}</td></tr>`).join("")
+                : `<tr><td colspan="3" style="text-align:center;color:#64748B;">(DataSource = null)</td></tr>`}
+            </tbody>
+          </table>
+        </div>
+        <div style="font-size:0.72rem;color:${st.loaded ? "#047857" : "#475569"};font-weight:700;" dir="ltr">${st.loaded ? "ToList() bound 3 rows ✓" : "Run code to bind DataSource"}</div>
+      `;
+    } else if (id === "cs-12") {
+      formTitle = "Student Manager (Save)";
+      bodyHtml = `
+        <div style="display:flex;align-items:center;gap:6px;width:100%;direction:ltr;">
+          <span class="wf-ctrl-tag">textBox1</span>
+          <input type="text" dir="ltr" class="wf-ctrl-input" data-cp-input="cs-12-name" value="${escapeHtml(st.newName)}" style="flex:1;" />
+        </div>
+        <div class="wf-dgv-wrap" style="max-height:92px;">
+          <table class="wf-dgv">
+            <thead><tr><th>id</th><th>name</th><th>gpa</th></tr></thead>
+            <tbody>
+              ${st.rows.map(r => `<tr><td>${r.id}</td><td>${escapeHtml(r.name)}</td><td>${r.gpa}</td></tr>`).join("")}
+            </tbody>
+          </table>
+        </div>
+      `;
+    } else if (id === "cs-13") {
+      formTitle = "Student Manager (Update)";
+      bodyHtml = `
+        <div style="display:flex;gap:5px;width:100%;direction:ltr;">
+          <input type="text" dir="ltr" class="wf-ctrl-input" data-cp-input="cs-13-id" value="${escapeHtml(st.targetId)}" style="width:48px;" title="txtId" />
+          <input type="text" dir="ltr" class="wf-ctrl-input" data-cp-input="cs-13-name" value="${escapeHtml(st.newName)}" style="flex:1;" title="textBox1" />
+        </div>
+        <div class="wf-dgv-wrap" style="max-height:86px;">
+          <table class="wf-dgv">
+            <thead><tr><th>id</th><th>name</th><th>gpa</th></tr></thead>
+            <tbody>
+              ${st.rows.map(r => `<tr><td>${r.id}</td><td>${escapeHtml(r.name)}</td><td>${r.gpa}</td></tr>`).join("")}
+            </tbody>
+          </table>
+        </div>
+        <div style="font-size:0.71rem;color:#047857;font-weight:700;" dir="ltr">${escapeHtml(st.status)}</div>
+      `;
+    } else if (id === "cs-14") {
+      formTitle = "Student Manager (Delete)";
+      bodyHtml = `
+        <div style="display:flex;align-items:center;gap:6px;width:100%;direction:ltr;">
+          <span class="wf-ctrl-tag">txtId</span>
+          <input type="text" dir="ltr" class="wf-ctrl-input" data-cp-input="cs-14-id" value="${escapeHtml(st.targetId)}" style="width:68px;" />
+        </div>
+        <div class="wf-dgv-wrap" style="max-height:86px;">
+          <table class="wf-dgv">
+            <thead><tr><th>id</th><th>name</th><th>gpa</th></tr></thead>
+            <tbody>
+              ${st.rows.length
+                ? st.rows.map(r => `<tr><td>${r.id}</td><td>${escapeHtml(r.name)}</td><td>${r.gpa}</td></tr>`).join("")
+                : `<tr><td colspan="3" style="text-align:center;color:#64748B;">(Empty table)</td></tr>`}
+            </tbody>
+          </table>
+        </div>
+        <div style="font-size:0.71rem;color:#047857;font-weight:700;" dir="ltr">${escapeHtml(st.status)}</div>
+      `;
     }
 
     return `
@@ -937,6 +1177,10 @@
         else if (tag === "cs-2-n2") getPreviewState("cs-2").n2 = inp.value;
         else if (tag === "cs-3-pw") getPreviewState("cs-3").val = inp.value;
         else if (tag === "cs-7-in") getPreviewState("cs-7").input = inp.value;
+        else if (tag === "cs-12-name") getPreviewState("cs-12").newName = inp.value;
+        else if (tag === "cs-13-id") getPreviewState("cs-13").targetId = inp.value;
+        else if (tag === "cs-13-name") getPreviewState("cs-13").newName = inp.value;
+        else if (tag === "cs-14-id") getPreviewState("cs-14").targetId = inp.value;
       });
     });
 
