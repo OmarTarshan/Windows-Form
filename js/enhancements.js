@@ -373,8 +373,10 @@
   /* ---------- 5. PRACTICAL C# CODING CHALLENGES (Smart Flexible Validator) ---------- */
   function normCSharp(code) {
     return code
+      .replace(/\/\*[\s\S]*?\*\//g, "")
       .replace(/\/\/[^\n]*/g, "")
       .replace(/\s+/g, " ")
+      .replace(/\s*;\s*/g, "; ")
       .replace(/\bthis\s*\.\s*/g, "")
       .trim();
   }
@@ -405,23 +407,30 @@
       ch: 5,
       title: "جمع رقمين من TextBox وعرض النتيجة في Label",
       prompt: "اقرأ رقمين من txtNum1 و txtNum2 (باستخدام int.Parse أو Convert.ToInt32 أو double.Parse)، واجمعهما ثم اعرض الناتج في lblResult.Text.",
-      hint: "حوّل النص لرقم بـ int.Parse(txtNum1.Text) أو Convert.ToInt32(txtNum1.Text)، ثم حوّل الناتج لنص بـ .ToString() أو Convert.ToString(...).",
-      solution: "int a = Convert.ToInt32(txtNum1.Text);\nint b = Convert.ToInt32(txtNum2.Text);\nlblResult.Text = (a + b).ToString();",
+      hint: "حوّل النص لرقم بـ int.Parse(txtNum1.Text) (أو double.Parse / Convert.ToInt32)، ثم حوّل الناتج لنص بـ .ToString() أو Convert.ToString(...).",
+      solution: "int a = int.Parse(txtNum1.Text);\nint b = int.Parse(txtNum2.Text);\nlblResult.Text = (a + b).ToString();",
       validate(raw) {
         const s = normCSharp(raw);
         if (!s) return { ok: false, msg: "اكتب الكود أولاً." };
+        if (!/;\s*$/.test(s)) return { ok: false, msg: "تأكد من إنهاء جمل C# بفاصلة منقوطة (;)." };
         if (!/txtNum1\s*\.\s*Text/i.test(s) || !/txtNum2\s*\.\s*Text/i.test(s)) {
           return { ok: false, msg: "تأكد من قراءة الخاصية .Text من كل من txtNum1 و txtNum2." };
         }
-        if (!/(int\.Parse|double\.Parse|float\.Parse|decimal\.Parse|Convert\.ToInt32|Convert\.ToDouble)/i.test(s)) {
-          return { ok: false, msg: "يجب تحويل النص إلى رقم باستخدام int.Parse أو Convert.ToInt32 (أو double.Parse) حتى لا يتم دمج النصوص بدلاً من جمعها." };
+        const hasParse = /\b(int|Int16|Int32|Int64|short|long|double|float|Single|decimal)\s*\.\s*(Try)?Parse\s*\(/i.test(s)
+          || /\bConvert\s*\.\s*To(Int16|Int32|Int64|Double|Single|Decimal)\s*\(/i.test(s);
+        if (!hasParse) {
+          return { ok: false, msg: "يجب تحويل النص إلى رقم باستخدام int.Parse أو Convert.ToInt32 (أو double.Parse / float.Parse) حتى لا يتم دمج النصوص بدلاً من جمعها." };
         }
         if (!/\+/.test(s)) return { ok: false, msg: "تأكد من وجود عملية الجمع (+)." };
         if (!/lblResult\s*\.\s*Text\s*=/i.test(s)) {
           return { ok: false, msg: "تأكد من عرض النتيجة داخل lblResult.Text = ..." };
         }
-        if (!/(\.ToString\s*\(\s*\)|Convert\.ToString|\$\"|""\s*\+|\+\s*"")/i.test(s)) {
-          return { ok: false, msg: "لا تنسَ تحويل الناتج الرقمي إلى نص باستخدام .ToString() قبل وضعه في lblResult.Text." };
+        const hasToStr = /\.\s*ToString\s*\([^)]*\)/i.test(s)
+          || /\bConvert\s*\.\s*ToString\s*\(/i.test(s)
+          || /\$\"/.test(s)
+          || /""\s*\+|\+\s*""/.test(s);
+        if (!hasToStr) {
+          return { ok: false, msg: "لا تنسَ تحويل الناتج الرقمي إلى نص باستخدام .ToString() أو Convert.ToString(...) قبل وضعه في lblResult.Text." };
         }
         return { ok: true, msg: "إجابة رائعة! تم التحويل والجمع والعرض في lblResult.Text بطريقة صحيحة." };
       }
@@ -487,7 +496,7 @@
         if (!/if\s*\(\s*chkAgree\s*\.\s*Checked(\s*==\s*true)?\s*\)/i.test(s)) {
           return { ok: false, msg: "تأكد من كتابة شرط if (chkAgree.Checked) أو if (chkAgree.Checked == true)." };
         }
-        if (!/MessageBox\s*\.\s*Show\s*\(\s*"Approved"\s*\)\s*;/i.test(s)) {
+        if (!/MessageBox\s*\.\s*Show\s*\(\s*"Approved"(?:\s*,[^)]*)?\s*\)\s*;/i.test(s)) {
           return { ok: false, msg: 'تأكد من استدعاء MessageBox.Show("Approved"); بفاصلة منقوطة.' };
         }
         return { ok: true, msg: "صحيح 100%! تم التحقق من CheckBox وعرض MessageBox بنجاح." };
