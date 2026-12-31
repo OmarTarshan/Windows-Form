@@ -119,13 +119,15 @@ const TOOLS = [
     methods: ["this.Hide()", "this.Show()", "this.Close()"],
     designProps: { Name: "Form1", Text: "Form1", BackColor: "Control", StartPosition: "CenterScreen", ControlBox: "True", Opacity: "100%" },
     codeLines: [
-      { txt: "private void Form1_Click(object sender, EventArgs e) {", spot: "wf1-btn", tag: "زر التنفيذ" },
+      { txt: "private void btnApplyTheme_Click(object sender, EventArgs e) {", spot: "wf1-btn", tag: "زر Apply Theme" },
       { txt: '    this.Text = "Welcome to IT202";', spot: "wf1-title-text", tag: "نص عنوان الفورم" },
       { txt: "    this.BackColor = Color.LightSkyBlue;", spot: "wf1-body", tag: "خلفية الفورم" },
-      { txt: "    this.ControlBox = false; // in KeyPress", spot: "wf1-caps", tag: "أزرار التحكم" },
+      { txt: "}" },
+      { txt: "private void btnToggleControlBox_Click(object sender, EventArgs e) {", spot: "wf1-ctrlbox", tag: "زر ControlBox" },
+      { txt: "    this.ControlBox = !this.ControlBox;", spot: "wf1-caps", tag: "إظهار/إخفاء أزرار التحكم" },
       { txt: "}" }
     ],
-    codeExplain: "عند الضغط على الفورم يتغير عنوانها ولون خلفيتها، وفي حدث KeyPress يمكن إخفاء أزرار التحكم عبر ControlBox.",
+    codeExplain: "زر Apply Form Theme يغيّر عنوان الفورم ولون خلفيتها، بينما زر Hide / Show ControlBox يبدّل حالة أزرار التحكم (الإغلاق والتكبير والتصغير) بشكل مستقل عبر ControlBox.",
     demoType: "form",
     tray: null,
     how: "افتح نافذة Properties (F4) للفورم واضبط StartPosition = CenterScreen، ودبل كليك عليها لكتابة كود حدث Load.",
@@ -295,9 +297,11 @@ const TOOLS = [
     methods: ["timer1.Start()"],
     designProps: { Name: "rb1Sec", Text: "1 second", Checked: "True", Event: "CheckedChanged" },
     codeLines: [
-      { txt: "if (rb1Sec.Checked) timer1.Interval = 1000;", spot: "wf8-rb1", tag: "خيار 1 ثانية" },
-      { txt: "else if (rb3Sec.Checked) timer1.Interval = 3000;", spot: "wf8-rb3", tag: "خيار 3 ثواني" },
-      { txt: "timer1.Start();", spot: "wf8-tray", tag: "أداة Timer أسفل الفورم" }
+      { txt: "private void btnStartTransition_Click(object sender, EventArgs e) {", spot: "wf8-go", tag: "زر Start Transition" },
+      { txt: "    if (rb1Sec.Checked) timer1.Interval = 1000;", spot: "wf8-rb1", tag: "خيار 1 ثانية" },
+      { txt: "    else if (rb3Sec.Checked) timer1.Interval = 3000;", spot: "wf8-rb3", tag: "خيار 3 ثواني" },
+      { txt: "    timer1.Start();", spot: "wf8-tray", tag: "تشغيل التايمر" },
+      { txt: "}" }
     ],
     codeExplain: "يحدد قيمة Interval حسب الـ RadioButton المختار ثم يشغل التايمر للانتقال إلى Form2.",
     demoType: "radiobutton",
@@ -363,9 +367,11 @@ const TOOLS = [
     methods: ["Items.Add", "Items.Remove"],
     designProps: { Name: "comboBox1", Text: "Choose a Color...", DropDownStyle: "DropDownList", AutoCompleteMode: "SuggestAppend" },
     codeLines: [
-      { txt: 'comboBox1.Text = "Choose a Color...";', spot: "wf11-cmb", tag: "نص البداية" },
-      { txt: "private void comboBox1_SelectedIndexChanged(...) {", spot: "wf11-cmb", tag: "القائمة المنسدلة" },
-      { txt: '    if (comboBox1.Text == "Blue") this.BackColor = Color.LightBlue;', spot: "wf11-body", tag: "لون الخلفية" },
+      { txt: "private void comboBox1_SelectedIndexChanged(object sender, EventArgs e) {", spot: "wf11-cmb", tag: "تغيير الاختيار" },
+      { txt: '    if (comboBox1.Text == "Red") this.BackColor = Color.LightCoral;', spot: "wf11-body", tag: "أحمر" },
+      { txt: '    else if (comboBox1.Text == "Blue") this.BackColor = Color.LightBlue;', spot: "wf11-body", tag: "أزرق" },
+      { txt: '    else if (comboBox1.Text == "Green") this.BackColor = Color.LightGreen;', spot: "wf11-body", tag: "أخضر" },
+      { txt: '    else if (comboBox1.Text == "Yellow") this.BackColor = Color.LightYellow;', spot: "wf11-body", tag: "أصفر" },
       { txt: "}" }
     ],
     codeExplain: "حدث SelectedIndexChanged يعمل تلقائياً عند تغيير الاختيار فيغير لون الفورم مباشرة.",
@@ -405,9 +411,10 @@ const TOOLS = [
     methods: ["PerformStep()"],
     designProps: { Name: "progressBar1", Minimum: "0", Maximum: "100", Step: "15", Style: "Blocks" },
     codeLines: [
-      { txt: "progressBar1.Minimum = 0; progressBar1.Maximum = 7;", spot: "wf13-pb", tag: "حدود الشريط (7 أيام)" },
-      { txt: "progressBar1.Step = 1;", spot: "wf13-counter", tag: "خطوة واحدة لكل يوم" },
-      { txt: "progressBar1.PerformStep();", spot: "wf13-btn", tag: "تنفيذ الخطوة" }
+      { txt: "private void btnAddDay_Click(object sender, EventArgs e) {", spot: "wf13-btn", tag: "زر Add Day" },
+      { txt: "    progressBar1.Minimum = 0; progressBar1.Maximum = 7; progressBar1.Step = 1;", spot: "wf13-pb", tag: "إعداد الشريط" },
+      { txt: "    progressBar1.PerformStep();", spot: "wf13-counter", tag: "التقدم خطوة واحدة" },
+      { txt: "}" }
     ],
     codeExplain: "لأن أيام الأسبوع 7 أيام، نضبط Maximum = 7 و Step = 1، ومع كل ضغطة يضاف يوم للقائمة ويتقدم الشريط خطوة واحدة بـ PerformStep().",
     demoType: "progressbar",
@@ -443,7 +450,9 @@ const TOOLS = [
     methods: ["panel1.Enabled = false"],
     designProps: { Name: "panel1", Enabled: "True", BorderStyle: "FixedSingle", AutoScroll: "False" },
     codeLines: [
-      { txt: "panel1.Enabled = chkEnablePanel.Checked;", spot: "wf15-panel", tag: "حاوية Panel" }
+      { txt: "private void chkEnablePanel_CheckedChanged(object sender, EventArgs e) {", spot: "wf15-chk", tag: "مربع التفعيل" },
+      { txt: "    panel1.Enabled = chkEnablePanel.Checked;", spot: "wf15-panel", tag: "حاوية Panel" },
+      { txt: "}" }
     ],
     codeExplain: "تغيير حالة Enabled للـ Panel يتحكم فوراً في تفعيل أو تعطيل كل العناصر بداخلها.",
     demoType: "panel",
@@ -496,10 +505,12 @@ const TOOLS = [
     methods: ["ShowDialog()"],
     designProps: { Name: "openFileDialog1", Filter: "PDF|*.pdf|Images|*.jpg", FileName: "(None)" },
     codeLines: [
-      { txt: 'openFileDialog1.Filter = "PDF Files|*.pdf|Image Files|*.bmp;*.jpg";', spot: "wf18-tray", tag: "أداة OpenFileDialog" },
-      { txt: "if (openFileDialog1.ShowDialog() == DialogResult.OK)", spot: "wf18-btn", tag: "زر Browse" },
-      { txt: "    lblPath.Text = openFileDialog1.FileName;", spot: "wf18-lbl", tag: "عرض المسار" },
-      { txt: 'else lblPath.Text = "No file selected!";', spot: "wf18-cancel", tag: "زر الإلغاء" }
+      { txt: "private void btnBrowse_Click(object sender, EventArgs e) {", spot: "wf18-btn", tag: "زر اختيار الملف" },
+      { txt: '    openFileDialog1.Filter = "PDF Files|*.pdf|Image Files|*.bmp;*.jpg";', spot: "wf18-tray", tag: "فلتر الامتدادات" },
+      { txt: "    if (openFileDialog1.ShowDialog() == DialogResult.OK)", spot: "wf18-btn", tag: "عند الضغط OK" },
+      { txt: "        lblPath.Text = openFileDialog1.FileName;", spot: "wf18-lbl", tag: "عرض المسار" },
+      { txt: '    else lblPath.Text = "No file selected!";', spot: "wf18-cancel", tag: "عند الضغط Cancel" },
+      { txt: "}" }
     ],
     codeExplain: "يعرض مسار الملف المختار عند الضغط على OK، ويعرض رسالة عدم الاختيار عند الضغط على Cancel.",
     demoType: "openfile",
@@ -516,9 +527,11 @@ const TOOLS = [
     methods: ["ShowDialog()"],
     designProps: { Name: "saveFileDialog1", Filter: "JPEG|*.jpg|BMP|*.bmp", DefaultExt: "jpg" },
     codeLines: [
-      { txt: 'saveFileDialog1.Filter = "JPEG Image|*.jpg|Bitmap|*.bmp";', spot: "wf19-tray", tag: "أداة SaveFileDialog" },
-      { txt: "if (saveFileDialog1.ShowDialog() == DialogResult.OK)", spot: "wf19-btn", tag: "زر Save" },
-      { txt: "    this.BackgroundImage.Save(saveFileDialog1.FileName);", spot: "wf19-out", tag: "مسار الحفظ" }
+      { txt: "private void btnSave_Click(object sender, EventArgs e) {", spot: "wf19-btn", tag: "زر الحفظ" },
+      { txt: '    saveFileDialog1.Filter = "JPEG Image|*.jpg|Bitmap|*.bmp";', spot: "wf19-tray", tag: "فلتر الامتدادات" },
+      { txt: "    if (saveFileDialog1.ShowDialog() == DialogResult.OK)", spot: "wf19-btn", tag: "عند الضغط Save" },
+      { txt: "        this.BackgroundImage.Save(saveFileDialog1.FileName);", spot: "wf19-out", tag: "حفظ الملف" },
+      { txt: "}" }
     ],
     codeExplain: "بعد اختيار اسم الملف والضغط على Save، يحفظ صورة الخلفية في المسار الذي حدده المستخدم.",
     demoType: "savefile",
@@ -556,15 +569,18 @@ const TOOLS = [
     methods: ["ReadToEnd()", "Write", "Close()"],
     designProps: { Namespace: "System.IO", Stream: "FileStream", Reader: "StreamReader", Writer: "StreamWriter" },
     codeLines: [
-      { txt: "private void btnRead_Click(object sender, EventArgs e) {", spot: "wf21-read", tag: "زر القراءة" },
-      { txt: '    FileStream fs = new FileStream("note.txt", FileMode.Open, FileAccess.Read);', spot: "wf21-read", tag: "فتح للقراءة" },
-      { txt: "    StreamReader sr = new StreamReader(fs); txtEditor.Text = sr.ReadToEnd();", spot: "wf21-txt", tag: "قراءة النص" },
-      { txt: "    sr.Close(); fs.Close();", spot: "wf21-status", tag: "إغلاق الـ Stream" },
-      { txt: "}" },
-      { txt: "private void btnWrite_Click(object sender, EventArgs e) {", spot: "wf21-write", tag: "زر الكتابة" },
+      { txt: "private void btnSave_Click(object sender, EventArgs e) {", spot: "wf21-write", tag: "زر Save to File" },
       { txt: '    FileStream fs = new FileStream("note.txt", FileMode.Create, FileAccess.Write);', spot: "wf21-write", tag: "فتح للكتابة" },
       { txt: "    StreamWriter sw = new StreamWriter(fs); sw.Write(txtEditor.Text);", spot: "wf21-txt", tag: "كتابة النص" },
       { txt: "    sw.Close(); fs.Close();", spot: "wf21-status", tag: "إغلاق الـ Stream" },
+      { txt: "}" },
+      { txt: "private void btnClear_Click(object sender, EventArgs e) {", spot: "wf21-clear", tag: "زر Clear Text" },
+      { txt: "    txtEditor.Clear();", spot: "wf21-txt", tag: "مسح المربع" },
+      { txt: "}" },
+      { txt: "private void btnLoad_Click(object sender, EventArgs e) {", spot: "wf21-read", tag: "زر Load from File" },
+      { txt: '    FileStream fs = new FileStream("note.txt", FileMode.Open, FileAccess.Read);', spot: "wf21-read", tag: "فتح للقراءة" },
+      { txt: "    StreamReader sr = new StreamReader(fs); txtEditor.Text = sr.ReadToEnd();", spot: "wf21-txt", tag: "قراءة النص" },
+      { txt: "    sr.Close(); fs.Close();", spot: "wf21-status", tag: "إغلاق الـ Stream" },
       { txt: "}" }
     ],
     codeExplain: "يفتح الملف للقراءة، ينسخ محتواه بالكامل إلى TextBox باستخدام ReadToEnd()، ثم يغلق الـ Reader والـ FileStream.",
@@ -764,7 +780,7 @@ function buildWinFormBody(t) {
           <div style="font-size:0.84rem;color:#333;text-align:center;">اضغط على أي زر لتجربة خصائص الفورم مباشرة</div>
           <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center;">
             <button type="button" id="wf1-btn" class="wf-ctrl-btn" data-demo="f1-click">Apply Form Theme</button>
-            <button type="button" class="wf-ctrl-btn" data-demo="f1-ctrlbox">Hide / Show ControlBox</button>
+            <button type="button" id="wf1-ctrlbox" class="wf-ctrl-btn" data-demo="f1-ctrlbox">Hide / Show ControlBox</button>
           </div>
         `,
         status: "تغيير Text و BackColor و ControlBox"
@@ -1046,8 +1062,8 @@ function buildWinFormBody(t) {
         body: `
           <textarea id="wf21-txt" class="wf-ctrl-input" rows="2" style="width:92%;resize:none;" aria-label="محتوى الملف النصي">${state.demo.fileText}</textarea>
           <div style="display:flex;gap:6px;direction:ltr;">
-            <button type="button" class="wf-ctrl-btn" data-demo="io-w">Save to File</button>
-            <button type="button" class="wf-ctrl-btn" data-demo="io-clear">Clear Text</button>
+            <button type="button" id="wf21-write" class="wf-ctrl-btn" data-demo="io-w">Save to File</button>
+            <button type="button" id="wf21-clear" class="wf-ctrl-btn" data-demo="io-clear">Clear Text</button>
             <button type="button" id="wf21-read" class="wf-ctrl-btn" data-demo="io-r">Load from File</button>
           </div>
           <div id="wf21-status" class="ltr" style="font-size:0.75rem;color:#059669;font-weight:700;min-height:20px;">sr.Close(); fs.Close(); ✓</div>
