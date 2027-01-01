@@ -1390,6 +1390,86 @@ const CHAPTER_DESCRIPTIONS = {
   9: "بناء نظام إدارة الطلاب مع SQL Server و Entity Framework: أدوات NumericUpDown و DateTimePicker و DataGridView وعمليات CRUD كاملة."
 };
 
+const CHAPTER_PDFS = {
+  5: {
+    id: "pdf-ch5",
+    file: "pdf/IT202_Ch05_Summary_AR.pdf",
+    filename: "IT202_Ch05_Summary_AR.pdf",
+    title: "مذكرة ملخص الفصل الخامس (Chapter 5)",
+    meta: "4 صفحات · Visual Studio · Form · Button · Label · TextBox + أسئلة امتحان"
+  },
+  6: {
+    id: "pdf-ch6",
+    file: "pdf/IT202_Ch06_Summary_AR.pdf",
+    filename: "IT202_Ch06_Summary_AR.pdf",
+    title: "مذكرة ملخص الفصل السادس (Chapter 6)",
+    meta: "4 صفحات · Multi-Form · Timer · CheckBox · RadioButton · Menus · ComboBox"
+  },
+  7: {
+    id: "pdf-ch7",
+    file: "pdf/IT202_Ch07_Summary_AR.pdf",
+    filename: "IT202_Ch07_Summary_AR.pdf",
+    title: "مذكرة ملخص الفصل السابع (Chapter 7)",
+    meta: "4 صفحات · ComboBox Add/Remove · ProgressBar · ToolTip · Panel · GroupBox · TabControl"
+  },
+  8: {
+    id: "pdf-ch8",
+    file: "pdf/IT202_Ch08_Summary_AR.pdf",
+    filename: "IT202_Ch08_Summary_AR.pdf",
+    title: "مذكرة ملخص الفصل الثامن (Chapter 8)",
+    meta: "4 صفحات · Open/SaveFileDialog · PictureBox · System.IO Files"
+  },
+  9: {
+    id: "pdf-ch9",
+    file: "pdf/IT202_Ch09_Summary_AR.pdf",
+    filename: "IT202_Ch09_Summary_AR.pdf",
+    title: "مذكرة ملخص الفصل التاسع (Chapter 9)",
+    meta: "4 صفحات · NumericUpDown · DateTimePicker · DataGridView · Entity Framework CRUD"
+  }
+};
+
+const MASTER_PDF = {
+  id: "pdf-master",
+  file: "pdf/IT202_Master_Full_Course_Revision_AR.pdf",
+  filename: "IT202_Master_Full_Course_Revision_AR.pdf",
+  title: "المراجعة النهائية الشاملة للمنهج كاملاً (Chapters 5–9)",
+  meta: "6 صفحات · جميع الأدوات والخصائص والأحداث والأكواد والمصائد الامتحانية + بنك أسئلة ليلة الامتحان"
+};
+
+function renderPdfBar(pdfInfo, accentClass) {
+  if (!pdfInfo) return "";
+  return `
+    <div class="pdf-bar ${accentClass}" data-pdf-bar="${pdfInfo.id}">
+      <div class="pdf-bar-head">
+        <div class="pdf-bar-info">
+          <span class="pdf-icon-badge" aria-hidden="true">PDF</span>
+          <div>
+            <div class="pdf-bar-title">${escapeHtml(pdfInfo.title)}</div>
+            <div class="pdf-bar-meta">${escapeHtml(pdfInfo.meta)}</div>
+          </div>
+        </div>
+        <div class="pdf-bar-actions">
+          <button type="button" class="pdf-btn pdf-btn-preview" data-pdf-toggle="${pdfInfo.id}" data-pdf-src="${pdfInfo.file}" aria-expanded="false">
+            <span>👁️</span>
+            <span class="pdf-toggle-label">معاينة PDF هنا</span>
+          </button>
+          <a class="pdf-btn pdf-btn-open" href="${pdfInfo.file}" target="_blank" rel="noopener noreferrer">
+            <span>↗</span>
+            <span>فتح في نافذة جديدة</span>
+          </a>
+          <a class="pdf-btn pdf-btn-dl" href="${pdfInfo.file}" download="${pdfInfo.filename}">
+            <span>⬇</span>
+            <span>تحميل PDF</span>
+          </a>
+        </div>
+      </div>
+      <div class="pdf-preview-wrap" id="preview-${pdfInfo.id}" style="display:none;">
+        <iframe class="pdf-preview-frame" title="${escapeHtml(pdfInfo.title)}" loading="lazy"></iframe>
+      </div>
+    </div>
+  `;
+}
+
 function renderTools() {
   const container = document.getElementById("toolsContainer");
   const q = state.search.trim().toLowerCase();
@@ -1470,6 +1550,7 @@ function renderTools() {
           <h2>${CHAPTER_NAMES[currentCh]}</h2>
           <span class="chapter-pill">CHAPTER 0${currentCh}</span>
         </div>
+        ${renderPdfBar(CHAPTER_PDFS[currentCh], `ch-${currentCh}`)}
       `;
     }
 
@@ -2365,7 +2446,7 @@ function renderSummaryTable() {
   const container = document.getElementById("summaryContainer");
   if (!container) return;
 
-  let html = "";
+  let html = renderPdfBar(MASTER_PDF, "master");
   [5, 6, 7, 8, 9].forEach(ch => {
     const chTools = TOOLS.filter(t => t.ch === ch);
     html += `
@@ -2505,6 +2586,33 @@ if (backToTopBtn) {
     window.scrollTo({ top: 0, behavior: "smooth" });
   });
 }
+
+document.addEventListener("click", (e) => {
+  const btn = e.target.closest("[data-pdf-toggle]");
+  if (!btn) return;
+  const id = btn.dataset.pdfToggle;
+  const src = btn.dataset.pdfSrc;
+  const wrap = document.getElementById(`preview-${id}`);
+  if (!wrap) return;
+  const isOpen = wrap.style.display !== "none";
+  if (isOpen) {
+    wrap.style.display = "none";
+    btn.classList.remove("active");
+    btn.setAttribute("aria-expanded", "false");
+    const lbl = btn.querySelector(".pdf-toggle-label");
+    if (lbl) lbl.textContent = "معاينة PDF هنا";
+  } else {
+    const iframe = wrap.querySelector("iframe");
+    if (iframe && !iframe.getAttribute("src")) {
+      iframe.setAttribute("src", src);
+    }
+    wrap.style.display = "block";
+    btn.classList.add("active");
+    btn.setAttribute("aria-expanded", "true");
+    const lbl = btn.querySelector(".pdf-toggle-label");
+    if (lbl) lbl.textContent = "إخفاء المعاينة";
+  }
+});
 
 renderTools();
 renderQuiz();
