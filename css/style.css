@@ -1889,9 +1889,7 @@ tr:hover td {
 }
 
 .sticky-switcher {
-  position: sticky;
-  top: 72px;
-  z-index: 40;
+  position: static;
 }
 
 /* Chapter Cards Grid on "الكل" (All) */
@@ -2858,14 +2856,129 @@ tr:hover td {
 .pdf-preview-wrap {
   width: 100%;
   border-top: var(--border);
-  background: #1e293b;
+  padding: 12px;
+  background: var(--surface);
 }
-.pdf-preview-frame {
-  display: block;
+.wf-pdf-viewer {
+  border: var(--border);
+  border-radius: 10px;
+  overflow: hidden;
+  background: var(--card);
   width: 100%;
+  max-width: 100%;
+}
+.wf-pdf-viewer.is-fullscreen {
+  position: fixed;
+  inset: 12px;
+  z-index: 95;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.55);
+}
+.wf-pdf-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 12px;
+  background: var(--surface);
+  border-bottom: var(--border);
+}
+.wf-pdf-title {
+  font-size: 0.86rem;
+  font-weight: 800;
+  color: var(--ink);
+}
+.wf-pdf-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+.wf-pdf-ctrl-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px 10px;
+  background: var(--card);
+  color: var(--ink);
+  border: var(--border);
+  border-radius: 6px;
+  font-family: 'Cairo', 'JetBrains Mono', sans-serif;
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+.wf-pdf-ctrl-btn:hover {
+  background: var(--ch5-soft);
+}
+.wf-pdf-pill {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.76rem;
+  font-weight: 700;
+  padding: 3px 8px;
+  background: var(--card);
+  color: var(--ink);
+  border: 1.5px solid var(--muted);
+  border-radius: 6px;
+  direction: ltr;
+}
+.wf-pdf-stage {
   height: 700px;
-  border: none;
-  background: #1e293b;
+  overflow-y: auto;
+  overflow-x: auto;
+  padding: 14px;
+  background: #E2E8F0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  direction: ltr;
+}
+[data-theme="dark"] .wf-pdf-stage {
+  background: #0D1117;
+}
+.wf-pdf-viewer.is-fullscreen .wf-pdf-stage {
+  height: auto;
+  flex: 1;
+}
+.wf-pdf-page-slot {
+  position: relative;
+  background: #FFFFFF;
+  border: 1.5px solid #0F172A;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 4px 16px rgba(15, 23, 42, 0.16);
+  flex-shrink: 0;
+}
+.wf-pdf-page-slot canvas {
+  display: block;
+}
+.wf-pdf-page-num {
+  position: absolute;
+  bottom: 8px;
+  right: 10px;
+  background: rgba(15, 23, 42, 0.78);
+  color: #FFFFFF;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.7rem;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: 999px;
+}
+.wf-pdf-loading,
+.wf-pdf-error {
+  padding: 28px 16px;
+  text-align: center;
+  font-weight: 700;
+  font-size: 0.9rem;
+  color: var(--ink);
+  direction: rtl;
+}
+[data-theme="dark"] .wf-pdf-loading,
+[data-theme="dark"] .wf-pdf-error {
+  color: #E2E8F0;
 }
 
 @media (max-width: 720px) {
@@ -2881,8 +2994,9 @@ tr:hover td {
     padding: 8px 10px;
     font-size: 0.8rem;
   }
-  .pdf-preview-frame {
+  .wf-pdf-stage {
     height: 520px;
+    padding: 10px;
   }
 }
 

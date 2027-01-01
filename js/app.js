@@ -1395,35 +1395,35 @@ const CHAPTER_PDFS = {
     id: "pdf-ch5",
     file: "pdf/IT202_Ch05_Summary_AR.pdf",
     filename: "IT202_Ch05_Summary_AR.pdf",
-    title: "مذكرة ملخص الفصل الخامس (Chapter 5)",
+    title: "ملخص الفصل الخامس (Chapter 5) — PDF",
     meta: "4 صفحات · Visual Studio · Form · Button · Label · TextBox + أسئلة امتحان"
   },
   6: {
     id: "pdf-ch6",
     file: "pdf/IT202_Ch06_Summary_AR.pdf",
     filename: "IT202_Ch06_Summary_AR.pdf",
-    title: "مذكرة ملخص الفصل السادس (Chapter 6)",
+    title: "ملخص الفصل السادس (Chapter 6) — PDF",
     meta: "4 صفحات · Multi-Form · Timer · CheckBox · RadioButton · Menus · ComboBox"
   },
   7: {
     id: "pdf-ch7",
     file: "pdf/IT202_Ch07_Summary_AR.pdf",
     filename: "IT202_Ch07_Summary_AR.pdf",
-    title: "مذكرة ملخص الفصل السابع (Chapter 7)",
+    title: "ملخص الفصل السابع (Chapter 7) — PDF",
     meta: "4 صفحات · ComboBox Add/Remove · ProgressBar · ToolTip · Panel · GroupBox · TabControl"
   },
   8: {
     id: "pdf-ch8",
     file: "pdf/IT202_Ch08_Summary_AR.pdf",
     filename: "IT202_Ch08_Summary_AR.pdf",
-    title: "مذكرة ملخص الفصل الثامن (Chapter 8)",
+    title: "ملخص الفصل الثامن (Chapter 8) — PDF",
     meta: "4 صفحات · Open/SaveFileDialog · PictureBox · System.IO Files"
   },
   9: {
     id: "pdf-ch9",
     file: "pdf/IT202_Ch09_Summary_AR.pdf",
     filename: "IT202_Ch09_Summary_AR.pdf",
-    title: "مذكرة ملخص الفصل التاسع (Chapter 9)",
+    title: "ملخص الفصل التاسع (Chapter 9) — PDF",
     meta: "4 صفحات · NumericUpDown · DateTimePicker · DataGridView · Entity Framework CRUD"
   }
 };
@@ -1432,14 +1432,15 @@ const MASTER_PDF = {
   id: "pdf-master",
   file: "pdf/IT202_Master_Full_Course_Revision_AR.pdf",
   filename: "IT202_Master_Full_Course_Revision_AR.pdf",
-  title: "المراجعة النهائية الشاملة للمنهج كاملاً (Chapters 5–9)",
+  title: "الملخص الشامل للمنهج كاملاً (Chapters 5–9) — PDF",
   meta: "6 صفحات · جميع الأدوات والخصائص والأحداث والأكواد والمصائد الامتحانية + بنك أسئلة ليلة الامتحان"
 };
 
-function renderPdfBar(pdfInfo, accentClass) {
+function renderPdfBar(pdfInfo, accentClass, customId) {
   if (!pdfInfo) return "";
+  const uid = customId || pdfInfo.id;
   return `
-    <div class="pdf-bar ${accentClass}" data-pdf-bar="${pdfInfo.id}">
+    <div class="pdf-bar ${accentClass}" data-pdf-bar="${uid}">
       <div class="pdf-bar-head">
         <div class="pdf-bar-info">
           <span class="pdf-icon-badge" aria-hidden="true">PDF</span>
@@ -1449,13 +1450,13 @@ function renderPdfBar(pdfInfo, accentClass) {
           </div>
         </div>
         <div class="pdf-bar-actions">
-          <button type="button" class="pdf-btn pdf-btn-preview" data-pdf-toggle="${pdfInfo.id}" data-pdf-src="${pdfInfo.file}" aria-expanded="false">
+          <button type="button" class="pdf-btn pdf-btn-preview" data-pdf-toggle="${uid}" data-pdf-src="${pdfInfo.file}" aria-expanded="false">
             <span>👁️</span>
             <span class="pdf-toggle-label">معاينة PDF هنا</span>
           </button>
           <a class="pdf-btn pdf-btn-open" href="${pdfInfo.file}" target="_blank" rel="noopener noreferrer">
             <span>↗</span>
-            <span>فتح في نافذة جديدة</span>
+            <span>فتح في تبويب جديد</span>
           </a>
           <a class="pdf-btn pdf-btn-dl" href="${pdfInfo.file}" download="${pdfInfo.filename}">
             <span>⬇</span>
@@ -1463,8 +1464,24 @@ function renderPdfBar(pdfInfo, accentClass) {
           </a>
         </div>
       </div>
-      <div class="pdf-preview-wrap" id="preview-${pdfInfo.id}" style="display:none;">
-        <iframe class="pdf-preview-frame" title="${escapeHtml(pdfInfo.title)}" loading="lazy"></iframe>
+      <div class="pdf-preview-wrap" id="preview-${uid}" style="display:none;">
+        <div class="wf-pdf-viewer" id="wf-shell-${uid}">
+          <div class="wf-pdf-toolbar">
+            <strong class="wf-pdf-title">${escapeHtml(pdfInfo.title)}</strong>
+            <div class="wf-pdf-controls">
+              <button type="button" class="wf-pdf-ctrl-btn" data-wfpdf-act="prev" data-wfpdf-id="${uid}">السابق</button>
+              <span class="wf-pdf-pill" id="wf-page-${uid}">1 / -</span>
+              <button type="button" class="wf-pdf-ctrl-btn" data-wfpdf-act="next" data-wfpdf-id="${uid}">التالي</button>
+              <button type="button" class="wf-pdf-ctrl-btn" data-wfpdf-act="zout" data-wfpdf-id="${uid}">−</button>
+              <button type="button" class="wf-pdf-ctrl-btn" data-wfpdf-act="zfit" data-wfpdf-id="${uid}" id="wf-zoom-${uid}">100%</button>
+              <button type="button" class="wf-pdf-ctrl-btn" data-wfpdf-act="zin" data-wfpdf-id="${uid}">+</button>
+              <button type="button" class="wf-pdf-ctrl-btn" data-wfpdf-act="fs" data-wfpdf-id="${uid}" id="wf-fs-${uid}">⛶ توسيع</button>
+            </div>
+          </div>
+          <div class="wf-pdf-stage" id="wf-stage-${uid}">
+            <div class="wf-pdf-loading">جاري تحميل صفحات الملخص...</div>
+          </div>
+        </div>
       </div>
     </div>
   `;
@@ -1477,6 +1494,7 @@ function renderTools() {
   if (state.chFilter === "all" && !q) {
     const chapters = [5, 6, 7, 8, 9];
     container.innerHTML = `
+      ${renderPdfBar(MASTER_PDF, "master", "pdf-master-all")}
       <div class="chapter-cards-grid">
         ${chapters.map(ch => {
           const chTools = TOOLS.filter(t => t.ch === ch);
@@ -2446,7 +2464,7 @@ function renderSummaryTable() {
   const container = document.getElementById("summaryContainer");
   if (!container) return;
 
-  let html = renderPdfBar(MASTER_PDF, "master");
+  let html = renderPdfBar(MASTER_PDF, "master", "pdf-master-sum");
   [5, 6, 7, 8, 9].forEach(ch => {
     const chTools = TOOLS.filter(t => t.ch === ch);
     html += `
@@ -2587,30 +2605,230 @@ if (backToTopBtn) {
   });
 }
 
-document.addEventListener("click", (e) => {
-  const btn = e.target.closest("[data-pdf-toggle]");
-  if (!btn) return;
-  const id = btn.dataset.pdfToggle;
-  const src = btn.dataset.pdfSrc;
-  const wrap = document.getElementById(`preview-${id}`);
-  if (!wrap) return;
-  const isOpen = wrap.style.display !== "none";
-  if (isOpen) {
-    wrap.style.display = "none";
-    btn.classList.remove("active");
-    btn.setAttribute("aria-expanded", "false");
-    const lbl = btn.querySelector(".pdf-toggle-label");
-    if (lbl) lbl.textContent = "معاينة PDF هنا";
-  } else {
-    const iframe = wrap.querySelector("iframe");
-    if (iframe && !iframe.getAttribute("src")) {
-      iframe.setAttribute("src", src);
+/* ---------- INLINE FULL-WIDTH PDF.JS VIEWER (ZERO THUMBNAIL SIDEBAR) ---------- */
+if (typeof Promise.withResolvers !== "function") {
+  Promise.withResolvers = function () {
+    let resolve, reject;
+    const promise = new Promise((res, rej) => { resolve = res; reject = rej; });
+    return { promise, resolve, reject };
+  };
+}
+
+let wfPdfJsPromise = null;
+const wfPdfDocCache = new Map();
+const wfPdfInstances = new Map();
+
+async function loadWfPdfJs() {
+  if (!wfPdfJsPromise) {
+    wfPdfJsPromise = import("https://cdn.jsdelivr.net/npm/pdfjs-dist@4.8.69/build/pdf.min.mjs").then((lib) => {
+      lib.GlobalWorkerOptions.workerSrc = "https://cdn.jsdelivr.net/npm/pdfjs-dist@4.8.69/build/pdf.worker.min.mjs";
+      return lib;
+    });
+  }
+  return wfPdfJsPromise;
+}
+
+async function getWfPdfDoc(pdfUrl) {
+  if (wfPdfDocCache.has(pdfUrl)) return wfPdfDocCache.get(pdfUrl);
+  const lib = await loadWfPdfJs();
+  const res = await fetch(pdfUrl);
+  if (!res.ok) throw new Error(`HTTP ${res.status}`);
+  const bytes = new Uint8Array(await res.arrayBuffer());
+  const doc = await lib.getDocument({
+    data: bytes,
+    cMapUrl: "https://cdn.jsdelivr.net/npm/pdfjs-dist@4.8.69/cmaps/",
+    cMapPacked: true,
+    standardFontDataUrl: "https://cdn.jsdelivr.net/npm/pdfjs-dist@4.8.69/standard_fonts/",
+    useSystemFonts: true
+  }).promise;
+  wfPdfDocCache.set(pdfUrl, doc);
+  return doc;
+}
+
+function getWfPdfInst(uid, src) {
+  let inst = wfPdfInstances.get(uid);
+  if (!inst) {
+    inst = { uid, src, zoom: 1.0, curPage: 1, numPages: 0, seq: 0, isFs: false, observer: null, tasks: new Map() };
+    wfPdfInstances.set(uid, inst);
+  } else if (src) {
+    inst.src = src;
+  }
+  return inst;
+}
+
+async function renderWfPdf(uid, preserveScroll = false) {
+  const inst = wfPdfInstances.get(uid);
+  const stage = document.getElementById(`wf-stage-${uid}`);
+  const pageLbl = document.getElementById(`wf-page-${uid}`);
+  const zoomLbl = document.getElementById(`wf-zoom-${uid}`);
+  if (!inst || !stage) return;
+
+  const seq = ++inst.seq;
+  if (inst.observer) { inst.observer.disconnect(); inst.observer = null; }
+  inst.tasks.forEach(t => { try { t.cancel(); } catch {} });
+  inst.tasks.clear();
+
+  const prevRatio = preserveScroll && stage.scrollHeight > 0
+    ? (stage.scrollTop + stage.clientHeight * 0.25) / stage.scrollHeight
+    : 0;
+
+  if (!preserveScroll && !stage.querySelector(".wf-pdf-page-slot")) {
+    stage.innerHTML = `<div class="wf-pdf-loading">جاري تحميل صفحات الملخص...</div>`;
+  }
+
+  try {
+    const doc = await getWfPdfDoc(inst.src);
+    if (seq !== inst.seq) return;
+    inst.numPages = doc.numPages;
+    if (pageLbl) pageLbl.textContent = `${inst.curPage} / ${doc.numPages}`;
+    if (zoomLbl) zoomLbl.textContent = `${Math.round(inst.zoom * 100)}%`;
+
+    const firstPage = await doc.getPage(1);
+    const vp1 = firstPage.getViewport({ scale: 1 });
+    const cs = window.getComputedStyle(stage);
+    const padX = (parseFloat(cs.paddingLeft) || 0) + (parseFloat(cs.paddingRight) || 0);
+    const availW = Math.max(260, stage.clientWidth - padX - 8);
+    const effScale = Math.min(3.5, Math.max(0.4, (availW / vp1.width) * inst.zoom));
+
+    const baseDims = [];
+    for (let p = 1; p <= doc.numPages; p++) {
+      const pg = await doc.getPage(p);
+      const v = pg.getViewport({ scale: 1 });
+      baseDims.push({ width: v.width, height: v.height });
     }
-    wrap.style.display = "block";
-    btn.classList.add("active");
-    btn.setAttribute("aria-expanded", "true");
-    const lbl = btn.querySelector(".pdf-toggle-label");
-    if (lbl) lbl.textContent = "إخفاء المعاينة";
+    if (seq !== inst.seq) return;
+
+    let slots = Array.from(stage.querySelectorAll(".wf-pdf-page-slot"));
+    if (slots.length !== doc.numPages) {
+      stage.innerHTML = "";
+      slots = [];
+      for (let p = 1; p <= doc.numPages; p++) {
+        const slot = document.createElement("div");
+        slot.className = "wf-pdf-page-slot";
+        slot.dataset.page = String(p);
+        const badge = document.createElement("span");
+        badge.className = "wf-pdf-page-num";
+        badge.textContent = String(p);
+        slot.appendChild(badge);
+        stage.appendChild(slot);
+        slots.push(slot);
+      }
+    }
+
+    slots.forEach((slot, idx) => {
+      const d = baseDims[idx] || baseDims[0];
+      const cssW = Math.floor(d.width * effScale);
+      const cssH = Math.floor(d.height * effScale);
+      slot.style.width = `${cssW}px`;
+      slot.style.height = `${cssH}px`;
+      const c = slot.querySelector("canvas");
+      if (c) { c.style.width = `${cssW}px`; c.style.height = `${cssH}px`; }
+      slot.dataset.renderedScale = "";
+    });
+
+    if (preserveScroll && prevRatio > 0) {
+      stage.scrollTop = Math.max(0, prevRatio * stage.scrollHeight - stage.clientHeight * 0.25);
+    }
+
+    const renderPageSlot = async (pNum, slot) => {
+      if (seq !== inst.seq) return;
+      const scaleKey = effScale.toFixed(3);
+      if (slot.dataset.renderedScale === scaleKey) return;
+      try {
+        const pg = await doc.getPage(pNum);
+        if (seq !== inst.seq) return;
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        const vp = pg.getViewport({ scale: effScale });
+        let canvas = slot.querySelector("canvas");
+        if (!canvas) {
+          canvas = document.createElement("canvas");
+          slot.insertBefore(canvas, slot.firstChild);
+        }
+        canvas.width = Math.floor(vp.width * dpr);
+        canvas.height = Math.floor(vp.height * dpr);
+        canvas.style.width = `${Math.floor(vp.width)}px`;
+        canvas.style.height = `${Math.floor(vp.height)}px`;
+        const ctx = canvas.getContext("2d");
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        ctx.direction = "ltr";
+        const task = pg.render({ canvasContext: ctx, viewport: vp });
+        inst.tasks.set(pNum, task);
+        await task.promise;
+        if (seq === inst.seq) slot.dataset.renderedScale = scaleKey;
+      } catch {}
+    };
+
+    if (typeof IntersectionObserver !== "undefined") {
+      inst.observer = new IntersectionObserver((entries) => {
+        entries.forEach((en) => {
+          if (en.isIntersecting) {
+            renderPageSlot(Number(en.target.dataset.page), en.target);
+          }
+        });
+      }, { root: stage, rootMargin: "420px 0px" });
+      slots.forEach(s => inst.observer.observe(s));
+    } else {
+      slots.forEach(s => renderPageSlot(Number(s.dataset.page), s));
+    }
+  } catch {
+    if (seq === inst.seq) {
+      stage.innerHTML = `<div class="wf-pdf-error">تعذّر عرض الملف مباشرة داخل الصفحة. استخدم زر «فتح في تبويب جديد» أو «تحميل PDF» أعلاه.</div>`;
+    }
+  }
+}
+
+document.addEventListener("click", (e) => {
+  const toggleBtn = e.target.closest("[data-pdf-toggle]");
+  if (toggleBtn) {
+    const uid = toggleBtn.dataset.pdfToggle;
+    const src = toggleBtn.dataset.pdfSrc;
+    const wrap = document.getElementById(`preview-${uid}`);
+    if (!wrap) return;
+    const isOpen = wrap.style.display !== "none";
+    const lbl = toggleBtn.querySelector(".pdf-toggle-label");
+    if (isOpen) {
+      wrap.style.display = "none";
+      toggleBtn.classList.remove("active");
+      toggleBtn.setAttribute("aria-expanded", "false");
+      if (lbl) lbl.textContent = "معاينة PDF هنا";
+      const shell = document.getElementById(`wf-shell-${uid}`);
+      if (shell) shell.classList.remove("is-fullscreen");
+    } else {
+      wrap.style.display = "block";
+      toggleBtn.classList.add("active");
+      toggleBtn.setAttribute("aria-expanded", "true");
+      if (lbl) lbl.textContent = "إخفاء المعاينة";
+      getWfPdfInst(uid, src);
+      requestAnimationFrame(() => renderWfPdf(uid, false));
+    }
+    return;
+  }
+
+  const ctrl = e.target.closest("[data-wfpdf-act]");
+  if (!ctrl) return;
+  const act = ctrl.dataset.wfpdfAct;
+  const uid = ctrl.dataset.wfpdfId;
+  const inst = wfPdfInstances.get(uid);
+  const stage = document.getElementById(`wf-stage-${uid}`);
+  const pageLbl = document.getElementById(`wf-page-${uid}`);
+  if (!inst || !stage) return;
+
+  if (act === "prev" || act === "next") {
+    if (!inst.numPages) return;
+    inst.curPage = Math.max(1, Math.min(inst.numPages, inst.curPage + (act === "next" ? 1 : -1)));
+    if (pageLbl) pageLbl.textContent = `${inst.curPage} / ${inst.numPages}`;
+    const el = stage.querySelector(`[data-page="${inst.curPage}"]`);
+    if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+  } else if (act === "zout" || act === "zin" || act === "zfit") {
+    inst.zoom = act === "zfit" ? 1.0 : Math.min(2.0, Math.max(0.5, +(inst.zoom + (act === "zin" ? 0.15 : -0.15)).toFixed(2)));
+    renderWfPdf(uid, true);
+  } else if (act === "fs") {
+    const shell = document.getElementById(`wf-shell-${uid}`);
+    const fsBtn = document.getElementById(`wf-fs-${uid}`);
+    inst.isFs = !inst.isFs;
+    if (shell) shell.classList.toggle("is-fullscreen", inst.isFs);
+    if (fsBtn) fsBtn.textContent = inst.isFs ? "✕ تصغير" : "⛶ توسيع";
+    setTimeout(() => renderWfPdf(uid, true), 60);
   }
 });
 
