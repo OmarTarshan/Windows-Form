@@ -1,6 +1,3 @@
-/* =========================================================
-   IT202 Windows Forms — Theme, Bookmarks, Flashcards & C# Coding Lab
-   ========================================================= */
 (function () {
   const THEME_KEY = "it202_theme_v1";
   const BM_KEY = "it202_bookmarks_v1";
@@ -19,7 +16,6 @@
     try { localStorage.setItem(key, JSON.stringify(val)); } catch {}
   }
 
-  /* ---------- 1. THEME TOGGLE (Light Default + Crisp Dark Mode) ---------- */
   let currentTheme = safeLoad(THEME_KEY, "light");
   function applyTheme() {
     document.documentElement.setAttribute("data-theme", currentTheme);
@@ -36,7 +32,6 @@
     });
   }
 
-  /* ---------- 2. FLASHCARDS DATA (27 Strict Course Cards, Ch 5–9) ---------- */
   const FLASHCARDS = [
     { id: "fc-1", ch: 5, front: "ما الفرق بين خاصية Name وخاصية Text في أي أداة WinForms؟", back: "Name هو الاسم البرمجي للأداة المستخدم داخل كود C# (مثل btnSave)، بينما Text هو النص الظاهر للمستخدم على الشاشة." },
     { id: "fc-2", ch: 5, front: "ما الخاصية المسؤولة عن إخفاء أزرار التصغير والتكبير والإغلاق في Form؟", back: "ControlBox = false; تخفي أزرار شريط العنوان بالكامل (Minimize, Maximize, Close)." },
@@ -67,7 +62,6 @@
     { id: "fc-27", ch: 9, front: "كيف نبحث عن طالب بالاسم (SQL LIKE '%...%') باستخدام Entity Framework؟", back: "عبر LINQ: mainen.tblStudents.Where(s => s.name.Contains(txtSearch.Text)).ToList() ثم نربط الناتج بـ dataGridView1.DataSource." }
   ];
 
-  /* ---------- 3. BOOKMARKS SYSTEM (localStorage) ---------- */
   let bookmarks = safeLoad(BM_KEY, { tools: [], flashcards: [], questions: [] });
   if (!Array.isArray(bookmarks.tools)) bookmarks.tools = [];
   if (!Array.isArray(bookmarks.flashcards)) bookmarks.flashcards = [];
@@ -123,7 +117,6 @@
     if (fcFilter === "saved") renderFlashcards();
   });
 
-  /* ---------- SAVED MODAL ---------- */
   let savedTab = "all";
   function renderSavedModal() {
     const body = document.getElementById("savedModalBody");
@@ -230,7 +223,6 @@
     });
   });
 
-  /* ---------- 4. FLASHCARDS ENGINE ---------- */
   let fcFilter = "all";
   let fcIdx = 0;
   let fcFlipped = false;
@@ -377,7 +369,6 @@
     });
   });
 
-  /* ---------- 5. PRACTICAL C# CODING CHALLENGES (Smart Flexible Validator) ---------- */
   function normCSharp(code) {
     return code
       .replace(/\/\*[\s\S]*?\*\//g, "")
@@ -1169,7 +1160,6 @@
       }
     });
 
-    // Interactive preview bindings
     container.querySelectorAll("[data-cp-input]").forEach(inp => {
       inp.addEventListener("input", () => {
         const tag = inp.dataset.cpInput;
@@ -1257,7 +1247,6 @@
     });
   });
 
-  // Initial render
   renderFlashcards();
   renderCodingChallenges();
   syncStarsUI();

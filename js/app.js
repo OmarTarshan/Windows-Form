@@ -1992,7 +1992,6 @@ function attachToolInteractions() {
     });
   }
 
-  // Chapter 9 — Tool 22: NumericUpDown
   const nudRead = document.querySelector('[data-demo="nud-read"]');
   const nudReset = document.querySelector('[data-demo="nud-reset"]');
   if (nudRead && nudReset) {
@@ -2006,7 +2005,6 @@ function attachToolInteractions() {
     });
   }
 
-  // Chapter 9 — Tool 23: DateTimePicker
   const dtpRead = document.querySelector('[data-demo="dtp-read"]');
   const dtpFmt = document.querySelector('[data-demo="dtp-fmt"]');
   if (dtpRead && dtpFmt) {
@@ -2024,7 +2022,6 @@ function attachToolInteractions() {
     });
   }
 
-  // Chapter 9 — Tool 24: DataGridView
   const dgv24Show = document.querySelector('[data-demo="dgv24-show"]');
   const dgv24Tbody = document.getElementById("wf24-tbody");
   const dgv24Hdr = document.querySelector('[data-demo="dgv24-hdr"]');
@@ -2064,7 +2061,6 @@ function attachToolInteractions() {
     }
   }
 
-  // Chapter 9 — Tool 25: Entity Framework CRUD (Student Manager)
   const efTbody = document.getElementById("wf25-tbody");
   if (efTbody) {
     const renderEfGrid = (list) => {
@@ -2605,7 +2601,6 @@ if (backToTopBtn) {
   });
 }
 
-/* ---------- INLINE FULL-WIDTH PDF.JS VIEWER (ZERO THUMBNAIL SIDEBAR) ---------- */
 if (typeof Promise.withResolvers !== "function") {
   Promise.withResolvers = function () {
     let resolve, reject;
